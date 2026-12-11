@@ -7504,7 +7504,7 @@ function applyStatusTransitions(m,snap,curTab){
   }
   if(cleanup.length)setTimeout(()=>cleanup.forEach(fn=>fn()),1350);
 }
-function R(a){if(R._in){R._again=a||R._again||false;return}R._in=true;try{if(!tabOk(tab))tab="dash";if(tab!="hist")hseenV=null;const hy=document.getElementById("dash-hyps");if(hy)dashHypsOpen=hy.open;if(typeof window.__closeBulkOverlayUi==="function")window.__closeBulkOverlayUi();if(typeof window.__clearDashDragKbd==="function")window.__clearDashDragKbd();const NN=["fc","tp","prod","liv","stk","bud"];window.__renderNav();const y=scrollY,m=$("#m"),stSnap=capStatusSnap(m,tab);hent=!!a;const gfHtml=GFBAR(),vh=GFW(tab,()=>view[tab]());if(gfHtml){if(/<\/header>/i.test(vh))m.innerHTML=vh.replace(/<\/header>/i,"</header>"+gfHtml);else if(/<div class="bar[^"]*">[\s\S]*?<\/div>/i.test(vh))m.innerHTML=vh.replace(/(<div class="bar[^"]*">[\s\S]*?<\/div>)/i,"$1"+gfHtml);else m.innerHTML=gfHtml+vh}else m.innerHTML=vh;m.dataset.renderedTab=tab;m.classList.remove("anim");if(a&&!NN.includes(tab)){void m.offsetWidth;m.classList.add("anim")}applyStatusTransitions(m,stSnap,tab);if(typeof window.__applyKpiCount==="function")window.__applyKpiCount(m,tab);
+function R(a){if(R._in){R._again=a||R._again||false;return}R._in=true;try{if(!tabOk(tab))tab="dash";if(tab!="hist")hseenV=null;const hy=document.getElementById("dash-hyps");if(hy)dashHypsOpen=hy.open;if(typeof window.__closeBulkOverlayUi==="function")window.__closeBulkOverlayUi();if(typeof window.__clearDashDragKbd==="function")window.__clearDashDragKbd();if(typeof window.__clearWlDragKbd==="function")window.__clearWlDragKbd();const NN=["fc","tp","prod","liv","stk","bud"];window.__renderNav();const y=scrollY,m=$("#m"),stSnap=capStatusSnap(m,tab);hent=!!a;const gfHtml=GFBAR(),vh=GFW(tab,()=>view[tab]());if(gfHtml){if(/<\/header>/i.test(vh))m.innerHTML=vh.replace(/<\/header>/i,"</header>"+gfHtml);else if(/<div class="bar[^"]*">[\s\S]*?<\/div>/i.test(vh))m.innerHTML=vh.replace(/(<div class="bar[^"]*">[\s\S]*?<\/div>)/i,"$1"+gfHtml);else m.innerHTML=gfHtml+vh}else m.innerHTML=vh;m.dataset.renderedTab=tab;m.classList.remove("anim");if(a&&!NN.includes(tab)){void m.offsetWidth;m.classList.add("anim")}applyStatusTransitions(m,stSnap,tab);if(typeof window.__applyKpiCount==="function")window.__applyKpiCount(m,tab);
 m.querySelectorAll(".card[id^=\"o-\"]>.fx,.card[id^=\"d-\"]>.fx").forEach(f=>{const c=f.querySelector(".fxs.is-step-just-done")||f.querySelector(".fxs.cur");if(c)f.scrollLeft=Math.max(0,c.offsetLeft-(f.clientWidth-c.offsetWidth)/2)});
 if(typeof syncActiveLinks==="function")syncActiveLinks();
 const sl=document.querySelector("#nav .tsb-item[aria-selected=true], #nav [aria-selected=true]");if(sl)sl.scrollIntoView({inline:"nearest",block:"nearest"});scrollTo(0,y);if(scr){const e=document.getElementById(hl);if(e)e.scrollIntoView({block:"center"});scr=false}
@@ -13692,6 +13692,7 @@ main#m .card.tw tr:hover td {
 #m.vm-grid[data-v=liv] .saas-deliv-list .saas-ord {
   margin-bottom: 0;
 }
+#m.vm-grid[data-v=ord] .saas-ord-list,
 #m.vm-grid[data-v=liv] .saas-deliv-list {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr));
@@ -25337,6 +25338,155 @@ body.is-dash-dragging-any *{
   .dash-widget,.dash-widget.is-dash-dropped,.dash-widget-grip,.dash-grip-dots,.dash-widget-chev,.dash-widget-body{transition:none!important;animation:none!important}
 }
 
+/* ---------- 18B. WIDGETS RÉORGANISABLES COMMANDES & LIVRAISONS (SANS POIGNÉE) ---------- */
+.wl-widget{
+  cursor:grab;
+  touch-action:pan-y;
+}
+.wl-widget > .wl-widget-bar{
+  cursor:grab;
+}
+.wl-widget[data-wl-open="true"] > .wl-widget-bar{
+  border-bottom:1px solid color-mix(in srgb,var(--saas-bd,var(--ln)) 78%,transparent);
+  border-radius:var(--cr,14px) var(--cr,14px) 0 0;
+}
+.wl-widget[data-wl-open="true"]:hover > .wl-widget-bar,
+.wl-widget[data-wl-open="true"]:focus-within > .wl-widget-bar{
+  border-bottom-color:color-mix(in srgb,var(--p) 22%,var(--saas-bd,var(--ln)));
+}
+.wl-widget[data-wl-open="false"]:not(.is-collapsing) > .wl-widget-bar{
+  border-bottom-color:transparent;
+  border-radius:var(--cr,14px);
+}
+.wl-widget[data-wl-open="false"]:not(.is-collapsing):hover > .wl-widget-bar,
+.wl-widget[data-wl-open="false"]:not(.is-collapsing):focus-within > .wl-widget-bar{
+  border-bottom-color:transparent;
+}
+.wl-widget-chev{
+  border:0;
+  padding:0;
+  font:inherit;
+  cursor:pointer;
+}
+.wl-widget-bar:hover .wl-widget-chev,
+.wl-widget-chev:hover{
+  color:var(--p);
+  background:color-mix(in srgb,var(--p) 10%,transparent);
+}
+.wl-widget-chev:focus-visible{
+  outline:2px solid var(--p);
+  outline-offset:2px;
+}
+.wl-widget[data-wl-open="true"]:not(.is-collapsing) > .wl-widget-bar .wl-widget-chev{
+  transform:rotate(0deg);
+}
+.wl-widget[data-wl-open="false"] > .wl-widget-bar .wl-widget-chev,
+.wl-widget.is-collapsing > .wl-widget-bar .wl-widget-chev{
+  transform:rotate(-90deg);
+}
+.wl-widget[data-wl-open="false"]:not(.is-collapsing):not(.is-expanding) > .wl-widget-body{
+  display:none;
+}
+.wl-widget button,
+.wl-widget a,
+.wl-widget select,
+.wl-widget label,
+.wl-widget summary,
+.wl-widget [role="button"],
+.wl-widget [role="tab"],
+.wl-widget [role="menuitem"],
+.wl-widget [data-go],
+.wl-widget [data-ord-tog],
+.wl-widget [data-ord-cost-detail],
+.wl-widget input[type="checkbox"],
+.wl-widget input[type="radio"]{
+  cursor:pointer;
+}
+.wl-widget input:not([type="checkbox"]):not([type="radio"]):not([type="button"]):not([type="submit"]),
+.wl-widget textarea,
+.wl-widget [contenteditable]{
+  cursor:text;
+}
+.wl-widget .tw,
+.wl-widget .tw2,
+.wl-widget .fx{
+  touch-action:pan-x pan-y;
+}
+.wl-widget.is-dash-dragging,
+.wl-widget.is-dash-dragging *,
+body.is-wl-touch-dragging,
+body.is-wl-touch-dragging *{
+  cursor:grabbing!important;
+}
+body.is-wl-touch-dragging{
+  overscroll-behavior:none;
+  touch-action:none;
+}
+.wl-widget-body-in > .saas-ord-filt,
+.wl-widget-body-in > .saas-ord-qg,
+.wl-widget-body-in > .saas-ord-auto,
+.wl-widget-body-in > .saas-trc-dash,
+.wl-widget-body-in > .saas-lotcost-sec,
+.wl-widget-body-in > .saas-sms-bar,
+.wl-widget-body-in > .saas-tw{
+  border:0!important;
+  box-shadow:none!important;
+  border-radius:0 0 var(--cr,14px) var(--cr,14px)!important;
+  margin:0!important;
+  background:transparent;
+}
+.wl-widget-body-in > .saas-ord-auto.is-on{
+  background:color-mix(in srgb,var(--ok) 6%,transparent);
+}
+.wl-widget-body-in > .wl-flow-wrap{
+  padding:12px 14px 14px;
+}
+.wl-widget-body-in > .wl-flow-wrap > .saas-ord-sec-hd{
+  margin-top:0;
+}
+.wl-widget-body-in > .wl-flow-wrap > .saas-ord-list > .saas-ord:last-child,
+.wl-widget-body-in > .wl-flow-wrap > .saas-deliv-list > .saas-ord:last-child{
+  margin-bottom:0;
+}
+.wl-widget-body-in > .wl-alerts-wrap{
+  padding:12px 14px;
+  display:grid;
+  gap:10px;
+}
+.wl-widget-body-in > .wl-alerts-wrap > .al{
+  margin:0!important;
+}
+#m.vm-grid[data-v=liv] .wl-widget-body-in > .saas-tw{
+  padding:12px;
+}
+@media(max-width:640px){
+  .wl-layout-bar{
+    gap:8px;
+  }
+  .wl-layout-bar .dash-layout-actions{
+    width:100%;
+    margin-left:0;
+    display:flex;
+    flex-wrap:wrap;
+    gap:6px;
+  }
+  .wl-layout-bar .dash-layout-actions .btn{
+    flex:1 1 auto;
+    justify-content:center;
+  }
+  .wl-widget-body-in > .wl-flow-wrap,
+  .wl-widget-body-in > .wl-alerts-wrap{
+    padding:10px;
+  }
+  .wl-widget-chev{
+    width:34px;
+    height:34px;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .wl-widget,.wl-widget-bar,.wl-widget-chev,.wl-widget-body{transition:none!important;animation:none!important}
+}
+
 /* ---------- 19. WHATSAPP DIRECT CLIENTS (TIERS) ---------- */
 .cli-wa-btn{
   display:inline-flex;
@@ -29576,6 +29726,38 @@ body.is-dash-dragging-any *{
       ? window.__renderOrdBulkPriceHtml(list)
       : "";
 
+    const kpisHtml = saasKpis([
+      { label: "Lots affichés", value: n(list.length), sub: n(activeCount) + " en cours · " + n(S.orders.length) + " total" },
+      { label: "Poids net / stock", value: n(totalNetKg) + " kg", sub: n(totalKg) + " kg brut · " + n(readyKg) + " kg en stock" },
+      { label: "Total livraisons", value: f(totFacture), sub: "Facturé clients : " + f(totClientCa) },
+      { label: "Montant encaissé", value: f(totEnc), sub: totClientCa > 0 ? n(recPctAll) + " % recouvré" : "En attente de livraison", tone: totClientCa > 0 && totEnc >= totClientCa ? "ok" : "" },
+      { label: "Reste à encaisser", value: f(totCre), sub: (totLate ? n(totLate) + " en retard · " : "") + "Achats & Docker : " + f(dueBuy), tone: totLate > 0 ? "no" : totCre > 0 ? "wa" : "ok", go: "fin||" }
+    ], "c5");
+    const flowBodyHtml =
+      '<div class="wl-flow-wrap">' +
+        '<div class="saas-ord-sec-hd"><h3>Workflow des lots &amp; manutention dynamique</h3>' + expAllBtn + '</div>' +
+        (cards
+          ? '<div class="saas-ord-list">' + cards + '</div>'
+          : (hasFilter && S.orders.length
+              ? saasEmpty('<path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/>', "Aucun lot pour ces filtres", "Modifiez la recherche ou réinitialisez les filtres pour afficher vos lots.", '<button type="button" class="btn g" data-ord-rst>Réinitialiser les filtres</button>')
+              : saasEmpty('<path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/>', "Aucune commande", "Créez votre première commande pour démarrer le circuit achat → décorticage → stockage → livraison.", '<button type="button" class="btn" data-a="new">+ Nouvelle commande</button>'))) +
+      '</div>';
+    const trCompareHtml = buildTransportCompareDash(list, { context: "ord" });
+    const lotCostHtml = buildOrdLotCostSection(list);
+    const ordWidgets = {
+      kpis: { label: "Indicateurs clés", html: kpisHtml },
+      filt: { label: "Recherche et filtres des commandes", html: filterBar },
+      qg: { label: "Aperçu rapide des lots sélectionnés", html: quickGlanceHtml },
+      auto: { label: "Automatisation Décorticage → Transport", html: ordAutoBar },
+      flow: { label: "Workflow des lots & manutention dynamique", html: flowBodyHtml },
+      trc: { label: "Comparatif des coûts de transport par lot", html: trCompareHtml },
+      ov: { label: "Suivi commandes, livraisons et encaissements", html: overviewTable },
+      cost: { label: "Analyse détaillée des coûts et marge nette réelle", html: lotCostHtml }
+    };
+    const ordMainHtml = typeof window.__renderWlSection === "function"
+      ? window.__renderWlSection("ord", ordWidgets)
+      : (kpisHtml + filterBar + quickGlanceHtml + ordAutoBar + flowBodyHtml + trCompareHtml + overviewTable + lotCostHtml);
+
     return (
       '<div class="saas-page">' +
         saasHeader({
@@ -29589,24 +29771,8 @@ body.is-dash-dragging-any *{
             '<button type="button" class="btn g" data-a="dnew">+ Nouvelle livraison</button>' +
             '<button type="button" class="btn" data-a="new">+ Nouvelle commande</button>'
         }) +
-        saasKpis([
-          { label: "Lots affichés", value: n(list.length), sub: n(activeCount) + " en cours · " + n(S.orders.length) + " total" },
-          { label: "Poids net / stock", value: n(totalNetKg) + " kg", sub: n(totalKg) + " kg brut · " + n(readyKg) + " kg en stock" },
-          { label: "Total livraisons", value: f(totFacture), sub: "Facturé clients : " + f(totClientCa) },
-          { label: "Montant encaissé", value: f(totEnc), sub: totClientCa > 0 ? n(recPctAll) + " % recouvré" : "En attente de livraison", tone: totClientCa > 0 && totEnc >= totClientCa ? "ok" : "" },
-          { label: "Reste à encaisser", value: f(totCre), sub: (totLate ? n(totLate) + " en retard · " : "") + "Achats & Docker : " + f(dueBuy), tone: totLate > 0 ? "no" : totCre > 0 ? "wa" : "ok", go: "fin||" }
-        ], "c5") +
-        filterBar +
-        quickGlanceHtml +
         bulkPanelHtml +
-        ordAutoBar +
-        '<div class="saas-ord-sec-hd"><h3>Workflow des lots &amp; manutention dynamique</h3>' + expAllBtn + '</div>' +
-        (cards || (hasFilter && S.orders.length
-          ? saasEmpty('<path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/>', "Aucun lot pour ces filtres", "Modifiez la recherche ou réinitialisez les filtres pour afficher vos lots.", '<button type="button" class="btn g" data-ord-rst>Réinitialiser les filtres</button>')
-          : saasEmpty('<path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/>', "Aucune commande", "Créez votre première commande pour démarrer le circuit achat → décorticage → stockage → livraison.", '<button type="button" class="btn" data-a="new">+ Nouvelle commande</button>'))) +
-        buildTransportCompareDash(list, { context: "ord" }) +
-        overviewTable +
-        buildOrdLotCostSection(list) +
+        ordMainHtml +
       '</div>'
     );
   };
@@ -32983,6 +33149,47 @@ body.is-dash-dragging-any *{
     const smsBarHtml = typeof window.__renderLivSmsBannerHtml === "function"
       ? window.__renderLivSmsBannerHtml()
       : "";
+    const cliAlertsRaw = cliAl().map(ah).join("");
+    const cliAlertsHtml = cliAlertsRaw ? '<div class="wl-alerts-wrap">' + cliAlertsRaw + '</div>' : "";
+    const livKpisHtml = saasKpis([
+      { label: "Livraisons affichées", value: n(list.length) + ' <small class="mut">/ ' + n(S.deliv.length) + '</small>', sub: n(cLate) + ' en retard · ' + n(cPaid) + ' soldée(s)' },
+      { label: "Volume livré", value: n(listKg) + ' kg', sub: n(S.trips.length) + ' tournée(s) · Frais ' + f(k.fl) },
+      { label: "Total facturé", value: f(listDue), sub: 'Global : ' + f(k.ca) },
+      { label: "Montant encaissé", value: f(listPaid), tone: "ok", sub: n(recPct) + ' % encaissé sur la sélection' },
+      { label: "Reste à encaisser", value: f(listRest), tone: listLateCount ? "no" : listRest > 0 ? "wa" : "ok", sub: listLateCount ? n(listLateCount) + ' retard(s) · ' + f(k.ret) : 'Aucune créance échue en retard' }
+    ], "c5");
+    const delivFlowHtml =
+      '<div class="wl-flow-wrap">' +
+        '<div class="saas-ord-sec-hd"><h3>Suivi des livraisons &amp; encaissements</h3>' + expAllBtn + '</div>' +
+        (delCards
+          ? '<div class="saas-deliv-list">' + delCards + '</div>'
+          : saasEmpty('<path d="M2 6h11v10H2z"/><path d="M13 10h5l3 3v3h-8z"/>', "Aucune livraison trouvée", hasFilter ? "Aucune livraison ne correspond aux filtres sélectionnés." : "Enregistrez votre première livraison depuis un lot en stock.", hasFilter ? '<button type="button" class="btn g" data-liv-rst>Réinitialiser les filtres</button> <button type="button" class="btn" data-a="dnew">+ Nouvelle livraison</button>' : '<button type="button" class="btn" data-a="dnew">+ Nouvelle livraison</button>')) +
+      '</div>';
+    const ordTrackHtml =
+      '<section class="saas-tw saas-ord-ov" aria-label="Suivi des commandes et livraisons par lot">' +
+        '<div class="saas-tw-hd"><div><h3>Suivi des commandes &amp; livraisons par lot</h3><small class="mut">Vue consolidée par commande : client, produit, lot, étape actuelle, avancement des livraisons et historique complet des paiements.</small></div><span class="saas-tw-cnt">' + n(ordTrackList.length) + ' commande(s)</span></div>' +
+        (ordTrackRows
+          ? '<div class="tw2"><table><thead><tr><th>Date &amp; Lot</th><th>Client &amp; Fournisseur</th><th>Produit</th><th class="n">Poids</th><th>Étape actuelle</th><th>Livraison</th><th class="c">Statut</th><th class="n">Montant total</th><th class="n">Payé</th><th class="n">Restant</th><th class="ra">Actions &amp; Historique</th></tr></thead><tbody>' + ordTrackRows + '</tbody></table></div>'
+          : saasInlineEmpty('<path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/>', "Aucune commande dans ce filtre", "Modifiez ou réinitialisez les filtres pour afficher le suivi des commandes.", hasFilter ? '<button type="button" class="btn g s" data-liv-rst>Réinitialiser les filtres</button>' : '')) +
+      '</section>';
+    const tripsHtml =
+      '<div class="saas-tw"><div class="saas-tw-hd"><div><h3>Courses et frais de livraison</h3><small class="mut">Tournées groupées et particulières avec affectation des coûts</small></div><span class="saas-tw-cnt">' + n(S.trips.length) + ' tournée(s)</span></div>' +
+        (tripRows
+          ? '<div class="tw"><table><thead><tr><th>Date</th><th>Type</th><th>Lieu</th><th>Clients</th><th>Camion &amp; chauffeur</th><th class="n">Coût</th><th class="ra">Action</th></tr></thead><tbody>' + tripRows + '</tbody></table></div>'
+          : saasInlineEmpty('<path d="M2 6h11v10H2z"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/>', "Aucune course enregistrée", "Les tournées créées lors des livraisons apparaîtront ici.")) +
+      '</div>';
+    const livWidgets = {
+      alerts: { label: "Alertes clients & échéances", html: cliAlertsHtml },
+      kpis: { label: "Indicateurs clés", html: livKpisHtml },
+      filt: { label: "Recherche et filtres des livraisons", html: filterBar },
+      sms: { label: "Service SMS automatique", html: smsBarHtml },
+      deliv: { label: "Suivi des livraisons & encaissements", html: delivFlowHtml },
+      ov: { label: "Suivi des commandes & livraisons par lot", html: ordTrackHtml },
+      trips: { label: "Courses et frais de livraison", html: tripsHtml }
+    };
+    const livMainHtml = typeof window.__renderWlSection === "function"
+      ? window.__renderWlSection("liv", livWidgets)
+      : (cliAlertsRaw + livKpisHtml + filterBar + smsBarHtml + delivFlowHtml + ordTrackHtml + tripsHtml);
 
     return (
       '<div class="saas-page">' +
@@ -32995,31 +33202,7 @@ body.is-dash-dragging-any *{
             '<button type="button" class="btn g" data-go="ord||">Commandes &amp; lots →</button>' +
             '<button type="button" class="btn" data-a="dnew">+ Nouvelle livraison</button>'
         }) +
-        cliAl().map(ah).join("") +
-        saasKpis([
-          { label: "Livraisons affichées", value: n(list.length) + ' <small class="mut">/ ' + n(S.deliv.length) + '</small>', sub: n(cLate) + ' en retard · ' + n(cPaid) + ' soldée(s)' },
-          { label: "Volume livré", value: n(listKg) + ' kg', sub: n(S.trips.length) + ' tournée(s) · Frais ' + f(k.fl) },
-          { label: "Total facturé", value: f(listDue), sub: 'Global : ' + f(k.ca) },
-          { label: "Montant encaissé", value: f(listPaid), tone: "ok", sub: n(recPct) + ' % encaissé sur la sélection' },
-          { label: "Reste à encaisser", value: f(listRest), tone: listLateCount ? "no" : listRest > 0 ? "wa" : "ok", sub: listLateCount ? n(listLateCount) + ' retard(s) · ' + f(k.ret) : 'Aucune créance échue en retard' }
-        ], "c5") +
-        filterBar +
-        smsBarHtml +
-        '<div class="saas-ord-sec-hd"><h3>Suivi des livraisons &amp; encaissements</h3>' + expAllBtn + '</div>' +
-        (delCards
-          ? '<div class="saas-deliv-list">' + delCards + '</div>'
-          : saasEmpty('<path d="M2 6h11v10H2z"/><path d="M13 10h5l3 3v3h-8z"/>', "Aucune livraison trouvée", hasFilter ? "Aucune livraison ne correspond aux filtres sélectionnés." : "Enregistrez votre première livraison depuis un lot en stock.", hasFilter ? '<button type="button" class="btn g" data-liv-rst>Réinitialiser les filtres</button> <button type="button" class="btn" data-a="dnew">+ Nouvelle livraison</button>' : '<button type="button" class="btn" data-a="dnew">+ Nouvelle livraison</button>')) +
-        '<section class="saas-tw saas-ord-ov" style="margin-top:18px;margin-bottom:18px" aria-label="Suivi des commandes et livraisons par lot">' +
-          '<div class="saas-tw-hd"><div><h3>Suivi des commandes &amp; livraisons par lot</h3><small class="mut">Vue consolidée par commande : client, produit, lot, étape actuelle, avancement des livraisons et historique complet des paiements.</small></div><span class="saas-tw-cnt">' + n(ordTrackList.length) + ' commande(s)</span></div>' +
-          (ordTrackRows
-            ? '<div class="tw2"><table><thead><tr><th>Date &amp; Lot</th><th>Client &amp; Fournisseur</th><th>Produit</th><th class="n">Poids</th><th>Étape actuelle</th><th>Livraison</th><th class="c">Statut</th><th class="n">Montant total</th><th class="n">Payé</th><th class="n">Restant</th><th class="ra">Actions &amp; Historique</th></tr></thead><tbody>' + ordTrackRows + '</tbody></table></div>'
-            : saasInlineEmpty('<path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/>', "Aucune commande dans ce filtre", "Modifiez ou réinitialisez les filtres pour afficher le suivi des commandes.", hasFilter ? '<button type="button" class="btn g s" data-liv-rst>Réinitialiser les filtres</button>' : '')) +
-        '</section>' +
-        '<div class="saas-tw" style="margin-top:18px"><div class="saas-tw-hd"><div><h3>Courses et frais de livraison</h3><small class="mut">Tournées groupées et particulières avec affectation des coûts</small></div><span class="saas-tw-cnt">' + n(S.trips.length) + ' tournée(s)</span></div>' +
-          (tripRows
-            ? '<div class="tw"><table><thead><tr><th>Date</th><th>Type</th><th>Lieu</th><th>Clients</th><th>Camion &amp; chauffeur</th><th class="n">Coût</th><th class="ra">Action</th></tr></thead><tbody>' + tripRows + '</tbody></table></div>'
-            : saasInlineEmpty('<path d="M2 6h11v10H2z"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/>', "Aucune course enregistrée", "Les tournées créées lors des livraisons apparaîtront ici.")) +
-        '</div>' +
+        livMainHtml +
       '</div>'
     );
   };
@@ -41499,6 +41682,794 @@ body.is-dash-dragging-any *{
   };
 
   /* ==========================================================================
+     4D-BIS. WIDGETS RÉORGANISABLES COMMANDES (ord) & LIVRAISONS (liv)
+     ========================================================================== */
+  const WL_VIEWS = {
+    ord: {
+      layoutKey: "gge-ord-layout-v1",
+      collapseKey: "gge-ord-collapsed-v1",
+      defaultOrder: ["kpis", "filt", "qg", "auto", "flow", "trc", "ov", "cost"],
+      stackId: "wl-stack-ord",
+      liveId: "wl-live-status-ord",
+      hint: "Glissez un bloc pour le déplacer · cliquez sur la flèche pour réduire ou étendre"
+    },
+    liv: {
+      layoutKey: "gge-liv-layout-v1",
+      collapseKey: "gge-liv-collapsed-v1",
+      defaultOrder: ["alerts", "kpis", "filt", "sms", "deliv", "ov", "trips"],
+      stackId: "wl-stack-liv",
+      liveId: "wl-live-status-liv",
+      hint: "Glissez un bloc pour le déplacer · cliquez sur la flèche pour réduire ou étendre"
+    }
+  };
+  const WL_NO_DRAG_SEL = 'button, a, input, select, textarea, label, summary, [contenteditable="true"], [contenteditable=""], [role="button"], [role="tab"], [role="menuitem"], [role="checkbox"], [role="switch"], [data-go], [data-a], [data-ord-tog], [data-ord-cost-detail], [data-ord-cost-lot], [data-lot-pop], [data-ox], [data-dx], [data-qdoc], .ui-help-dot, .bulk-dd-btn';
+
+  function getWlCfg(vk) {
+    return WL_VIEWS[vk] || null;
+  }
+
+  function normalizeWlOrder(vk, arr) {
+    const cfg = getWlCfg(vk);
+    if (!cfg) return [];
+    const out = [];
+    const seen = new Set();
+    if (Array.isArray(arr)) {
+      arr.forEach((k) => {
+        if (cfg.defaultOrder.includes(k) && !seen.has(k)) {
+          seen.add(k);
+          out.push(k);
+        }
+      });
+    }
+    cfg.defaultOrder.forEach((k) => {
+      if (!seen.has(k)) {
+        seen.add(k);
+        out.push(k);
+      }
+    });
+    return out;
+  }
+
+  function getWlOrder(vk) {
+    const cfg = getWlCfg(vk);
+    if (!cfg) return [];
+    try {
+      const parsed = JSON.parse(localStorage.getItem(cfg.layoutKey) || "null");
+      return normalizeWlOrder(vk, parsed);
+    } catch (_) {
+      return cfg.defaultOrder.slice();
+    }
+  }
+
+  function saveWlOrder(vk, order) {
+    const cfg = getWlCfg(vk);
+    if (!cfg) return [];
+    const norm = normalizeWlOrder(vk, order);
+    try { localStorage.setItem(cfg.layoutKey, JSON.stringify(norm)); } catch (_) {}
+    syncWlChrome(vk, norm);
+    return norm;
+  }
+
+  function saveWlVisibleOrder(vk, visibleOrder) {
+    const cur = getWlOrder(vk);
+    const visSet = new Set(visibleOrder);
+    let idx = 0;
+    const merged = cur.map((k) => (visSet.has(k) && idx < visibleOrder.length ? visibleOrder[idx++] : k));
+    return saveWlOrder(vk, merged);
+  }
+
+  function getWlCollapsedSet(vk) {
+    const cfg = getWlCfg(vk);
+    if (!cfg) return new Set();
+    try {
+      const parsed = JSON.parse(localStorage.getItem(cfg.collapseKey) || "[]");
+      if (!Array.isArray(parsed)) return new Set();
+      return new Set(parsed.filter((k) => cfg.defaultOrder.includes(k)));
+    } catch (_) {
+      return new Set();
+    }
+  }
+
+  function saveWlCollapsedSet(vk, set) {
+    const cfg = getWlCfg(vk);
+    if (!cfg) return new Set();
+    const arr = cfg.defaultOrder.filter((k) => set && set.has(k));
+    try { localStorage.setItem(cfg.collapseKey, JSON.stringify(arr)); } catch (_) {}
+    syncWlChrome(vk);
+    return set;
+  }
+
+  function isWlDefaultState(vk, orderOpt) {
+    const cfg = getWlCfg(vk);
+    if (!cfg) return true;
+    const norm = orderOpt || getWlOrder(vk);
+    const colSet = getWlCollapsedSet(vk);
+    return norm.join(",") === cfg.defaultOrder.join(",") && colSet.size === 0;
+  }
+
+  function syncWlChrome(vk, orderOpt) {
+    const cfg = getWlCfg(vk);
+    if (!cfg) return;
+    const stack = document.getElementById(cfg.stackId);
+    const colBtn = document.querySelector('[data-wl-collapse-all="' + vk + '"]');
+    const expBtn = document.querySelector('[data-wl-expand-all="' + vk + '"]');
+    const rstBtn = document.querySelector('[data-wl-layout-reset="' + vk + '"]');
+    if (stack) {
+      const widgets = [...stack.querySelectorAll(":scope > .wl-widget")];
+      const openCount = widgets.filter((w) => w.dataset.wlOpen !== "false" && !w.classList.contains("is-collapsing")).length;
+      if (colBtn) colBtn.disabled = widgets.length === 0 || openCount === 0;
+      if (expBtn) expBtn.disabled = widgets.length === 0 || openCount === widgets.length;
+    }
+    if (rstBtn) {
+      rstBtn.disabled = isWlDefaultState(vk, orderOpt);
+    }
+  }
+
+  function syncWlAllChromes() {
+    Object.keys(WL_VIEWS).forEach((vk) => syncWlChrome(vk));
+  }
+
+  window.__getWlWidgetOrder = getWlOrder;
+  window.__getWlCollapsedSet = getWlCollapsedSet;
+  window.__renderWlSection = function (vk, widgetDefs) {
+    const cfg = getWlCfg(vk);
+    if (!cfg || !widgetDefs) return "";
+    const order = getWlOrder(vk);
+    const collapsed = getWlCollapsedSet(vk);
+    const chevSvg = '<svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>';
+    const dragHintSvg = '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 1.5l2.2 2.2H8.8v3.5h3.5V5.8L14.5 8l-2.2 2.2V8.8H8.8v3.5h1.4L8 14.5l-2.2-2.2h1.4V8.8H3.7v1.4L1.5 8l2.2-2.2v1.4h3.5V3.7H5.8z"/></svg>';
+
+    const activeKeys = order.filter((wk) => !!(widgetDefs[wk] && widgetDefs[wk].html));
+    const openCount = activeKeys.filter((wk) => !collapsed.has(wk)).length;
+    const allCollapsed = activeKeys.length > 0 && openCount === 0;
+    const allExpanded = activeKeys.length > 0 && openCount === activeKeys.length;
+    const isDefault = isWlDefaultState(vk, order);
+
+    const widgetsHtml = activeKeys.map((wk) => {
+      const def = widgetDefs[wk];
+      const isOpen = !collapsed.has(wk);
+      const bodyId = "wl-body-" + vk + "-" + wk;
+      const titleId = "wl-title-" + vk + "-" + wk;
+      const lbl = def.label || wk;
+      return (
+        '<section class="dash-widget wl-widget" data-wl-view="' + escTxt(vk) + '" data-wl-widget="' + escTxt(wk) + '" data-wl-open="' + (isOpen ? "true" : "false") + '" aria-labelledby="' + escTxt(titleId) + '">' +
+          '<div class="dash-widget-bar wl-widget-bar" tabindex="0" role="group" aria-label="' + escTxt(lbl) + ' — Glisser pour déplacer, Entrée ou Espace puis flèches pour déplacer au clavier">' +
+            '<div class="dash-widget-head-l">' +
+              '<span class="dash-widget-title" id="' + escTxt(titleId) + '">' + escTxt(lbl) + '</span>' +
+              '<span class="dash-widget-kbd-hint" hidden>· ↑/↓ déplacer · Entrée valider · Échap annuler</span>' +
+            '</div>' +
+            '<div class="dash-widget-actions">' +
+              '<button type="button" class="dash-widget-chev wl-widget-chev" data-wl-toggle="1" aria-expanded="' + (isOpen ? "true" : "false") + '" aria-controls="' + escTxt(bodyId) + '" aria-label="' + (isOpen ? "Réduire " : "Étendre ") + escTxt(lbl) + '" title="' + (isOpen ? "Réduire" : "Étendre") + '">' + chevSvg + '</button>' +
+            '</div>' +
+          '</div>' +
+          '<div class="dash-widget-body wl-widget-body" id="' + escTxt(bodyId) + '"' + (isOpen ? "" : " hidden") + '>' +
+            '<div class="dash-widget-body-in wl-widget-body-in">' + def.html + '</div>' +
+          '</div>' +
+        '</section>'
+      );
+    }).join("");
+
+    return (
+      '<div class="dash-layout-bar wl-layout-bar" data-wl-bar="' + escTxt(vk) + '">' +
+        '<span class="dash-layout-hint">' + dragHintSvg + '<span>' + escTxt(cfg.hint) + '</span></span>' +
+        '<div class="dash-layout-actions">' +
+          '<button type="button" class="btn g s" data-wl-collapse-all="' + escTxt(vk) + '"' + (allCollapsed ? " disabled" : "") + '>Tout réduire</button>' +
+          '<button type="button" class="btn g s" data-wl-expand-all="' + escTxt(vk) + '"' + (allExpanded ? " disabled" : "") + '>Tout étendre</button>' +
+          '<button type="button" class="btn g s" data-wl-layout-reset="' + escTxt(vk) + '"' + (isDefault ? " disabled" : "") + '>Réinitialiser la disposition</button>' +
+        '</div>' +
+      '</div>' +
+      '<div id="' + escTxt(cfg.liveId) + '" class="sr-only" aria-live="polite"></div>' +
+      '<div class="dash-widgets-stack wl-widgets-stack" id="' + escTxt(cfg.stackId) + '" data-wl-view="' + escTxt(vk) + '">' + widgetsHtml + '</div>'
+    );
+  };
+
+  const wlFoldAnims = new WeakMap();
+  let wlDrag = null;
+  let wlKbd = null;
+  let wlAutoScrollRaf = 0;
+  let wlLastClientY = 0;
+  let wlSuppressClickUntil = 0;
+
+  function announceWlStatus(vk, msg) {
+    const cfg = getWlCfg(vk);
+    if (!cfg) return;
+    const el = document.getElementById(cfg.liveId);
+    if (el) el.textContent = msg || "";
+  }
+
+  function refreshWlWidgetContent(widget) {
+    if (!widget) return;
+    const vk = widget.dataset ? widget.dataset.wlView : "";
+    const wk = widget.dataset ? widget.dataset.wlWidget : "";
+    requestAnimationFrame(() => {
+      if (vk === "ord" && wk === "cost" && typeof window.__mountOrdLotCostChart === "function") {
+        window.__mountOrdLotCostChart();
+      }
+      window.dispatchEvent(new Event("resize"));
+    });
+  }
+
+  function cancelWlFoldAnim(widget) {
+    const prev = wlFoldAnims.get(widget);
+    if (prev) {
+      prev();
+      wlFoldAnims.delete(widget);
+    }
+  }
+
+  function setWlWidgetOpen(widget, nextOpen, opts) {
+    if (!widget) return;
+    const o = opts || {};
+    const vk = widget.dataset ? widget.dataset.wlView : "";
+    const wk = widget.dataset ? widget.dataset.wlWidget : "";
+    if (!vk || !wk) return;
+    const barEl = widget.querySelector(":scope > .wl-widget-bar");
+    const btn = barEl ? barEl.querySelector("[data-wl-toggle]") : null;
+    const body = widget.querySelector(":scope > .wl-widget-body");
+    const title = widget.querySelector(".dash-widget-title")?.textContent || "Widget";
+    const colSet = getWlCollapsedSet(vk);
+    if (nextOpen) colSet.delete(wk);
+    else colSet.add(wk);
+
+    cancelWlFoldAnim(widget);
+    if (btn) {
+      btn.setAttribute("aria-expanded", nextOpen ? "true" : "false");
+      btn.setAttribute("aria-label", (nextOpen ? "Réduire " : "Étendre ") + title);
+      btn.setAttribute("title", nextOpen ? "Réduire" : "Étendre");
+    }
+
+    if (!body || prefersReducedDashMotion()) {
+      widget.classList.remove("is-collapsing", "is-expanding");
+      if (body) {
+        body.style.height = "";
+        body.style.opacity = "";
+        body.hidden = !nextOpen;
+      }
+      widget.dataset.wlOpen = nextOpen ? "true" : "false";
+      saveWlCollapsedSet(vk, colSet);
+      if (nextOpen) refreshWlWidgetContent(widget);
+      if (!o.silent) announceWlStatus(vk, title + (nextOpen ? " étendu." : " réduit."));
+      return;
+    }
+
+    if (nextOpen) {
+      const startH = (!body.hidden && widget.classList.contains("is-collapsing")) ? body.getBoundingClientRect().height : 0;
+      body.hidden = false;
+      widget.dataset.wlOpen = "true";
+      widget.classList.remove("is-collapsing");
+      widget.classList.add("is-expanding");
+      body.style.height = Math.round(startH) + "px";
+      body.style.opacity = startH > 0 ? "1" : "0";
+      saveWlCollapsedSet(vk, colSet);
+      refreshWlWidgetContent(widget);
+
+      void body.offsetHeight;
+      const targetH = body.scrollHeight;
+      let done = false;
+      let timer = 0;
+      const finish = () => {
+        if (done) return;
+        done = true;
+        clearTimeout(timer);
+        body.removeEventListener("transitionend", onEnd);
+        wlFoldAnims.delete(widget);
+        widget.classList.remove("is-expanding");
+        body.style.height = "";
+        body.style.opacity = "";
+        refreshWlWidgetContent(widget);
+      };
+      const onEnd = (ev) => {
+        if (ev.target === body && ev.propertyName === "height") finish();
+      };
+      body.addEventListener("transitionend", onEnd);
+      timer = setTimeout(finish, 280);
+      wlFoldAnims.set(widget, () => {
+        done = true;
+        clearTimeout(timer);
+        body.removeEventListener("transitionend", onEnd);
+      });
+      body.style.height = targetH + "px";
+      body.style.opacity = "1";
+      if (!o.silent) announceWlStatus(vk, title + " étendu.");
+    } else {
+      if (body.hidden && !widget.classList.contains("is-expanding")) {
+        widget.dataset.wlOpen = "false";
+        saveWlCollapsedSet(vk, colSet);
+        return;
+      }
+      const startH = body.getBoundingClientRect().height || body.scrollHeight;
+      widget.classList.remove("is-expanding");
+      widget.classList.add("is-collapsing");
+      body.style.height = Math.round(startH) + "px";
+      body.style.opacity = "1";
+      saveWlCollapsedSet(vk, colSet);
+
+      void body.offsetHeight;
+      let done = false;
+      let timer = 0;
+      const finish = () => {
+        if (done) return;
+        done = true;
+        clearTimeout(timer);
+        body.removeEventListener("transitionend", onEnd);
+        wlFoldAnims.delete(widget);
+        widget.dataset.wlOpen = "false";
+        widget.classList.remove("is-collapsing");
+        body.hidden = true;
+        body.style.height = "";
+        body.style.opacity = "";
+      };
+      const onEnd = (ev) => {
+        if (ev.target === body && ev.propertyName === "height") finish();
+      };
+      body.addEventListener("transitionend", onEnd);
+      timer = setTimeout(finish, 280);
+      wlFoldAnims.set(widget, () => {
+        done = true;
+        clearTimeout(timer);
+        body.removeEventListener("transitionend", onEnd);
+      });
+      body.style.height = "0px";
+      body.style.opacity = "0";
+      if (!o.silent) announceWlStatus(vk, title + " réduit.");
+    }
+  }
+
+  function animateWlFlip(stack, mutateFn) {
+    if (!stack || typeof mutateFn !== "function") return;
+    if (prefersReducedDashMotion()) {
+      mutateFn();
+      return;
+    }
+    const items = [...stack.querySelectorAll(":scope > .wl-widget:not(.is-dash-dragging), :scope > .dash-drop-slot")];
+    const before = new Map();
+    items.forEach((el) => before.set(el, el.getBoundingClientRect().top));
+    mutateFn();
+    const afterItems = [...stack.querySelectorAll(":scope > .wl-widget:not(.is-dash-dragging), :scope > .dash-drop-slot")];
+    const moving = [];
+    afterItems.forEach((el) => {
+      const oldTop = before.get(el);
+      if (oldTop === undefined) return;
+      const dy = oldTop - el.getBoundingClientRect().top;
+      if (Math.abs(dy) >= 1) {
+        el.style.transition = "none";
+        el.style.transform = "translate3d(0," + Math.round(dy) + "px,0)";
+        moving.push(el);
+      }
+    });
+    if (!moving.length) return;
+    void stack.offsetHeight;
+    moving.forEach((el) => {
+      el.style.transition = "transform .24s cubic-bezier(.22,1,.36,1)";
+      el.style.transform = "translate3d(0,0,0)";
+      const clean = () => {
+        el.style.transition = "";
+        el.style.transform = "";
+      };
+      el.addEventListener("transitionend", clean, { once: true });
+      setTimeout(clean, 280);
+    });
+  }
+
+  function clearWlHold() {
+    if (wlDrag && wlDrag.timer) {
+      clearTimeout(wlDrag.timer);
+      wlDrag.timer = null;
+    }
+    if (wlDrag && wlDrag.widget) wlDrag.widget.classList.remove("is-dash-hold-arm");
+  }
+
+  function stopWlAutoScroll() {
+    if (wlAutoScrollRaf) {
+      cancelAnimationFrame(wlAutoScrollRaf);
+      wlAutoScrollRaf = 0;
+    }
+  }
+
+  function tickWlAutoScroll() {
+    wlAutoScrollRaf = 0;
+    if (!wlDrag || !wlDrag.active) return;
+    const h = window.innerHeight || 720;
+    let delta = 0;
+    if (wlLastClientY < 84) delta = -Math.max(4, Math.round((84 - wlLastClientY) * 0.24));
+    else if (wlLastClientY > h - 84) delta = Math.max(4, Math.round((wlLastClientY - (h - 84)) * 0.24));
+    if (delta !== 0) {
+      window.scrollBy(0, delta);
+      updateWlDropSlot(wlDrag, wlLastClientY);
+      wlAutoScrollRaf = requestAnimationFrame(tickWlAutoScroll);
+    }
+  }
+
+  function startWlKbdGrab(widget, bar) {
+    if (wlKbd) commitWlKbdGrab(true);
+    const stack = widget && widget.closest(".wl-widgets-stack");
+    const vk = stack && stack.dataset ? stack.dataset.wlView : "";
+    if (!stack || !widget || !bar || !vk) return;
+    const title = widget.querySelector(".dash-widget-title")?.textContent || "Widget";
+    wlKbd = {
+      widget,
+      bar,
+      stack,
+      viewKey: vk,
+      title,
+      origNext: widget.nextElementSibling
+    };
+    widget.classList.add("is-dash-kbd-grab");
+    bar.setAttribute("aria-grabbed", "true");
+    const hint = widget.querySelector(".dash-widget-kbd-hint");
+    if (hint) hint.hidden = false;
+    const widgets = [...stack.querySelectorAll(":scope > .wl-widget")];
+    const pos = widgets.indexOf(widget) + 1;
+    announceWlStatus(vk, title + " saisi en position " + pos + " sur " + widgets.length + ". Flèches haut et bas pour déplacer, Entrée pour valider, Échap pour annuler.");
+  }
+
+  function commitWlKbdGrab(saveIt) {
+    if (!wlKbd) return;
+    const st = wlKbd;
+    wlKbd = null;
+    st.widget.classList.remove("is-dash-kbd-grab");
+    st.bar.removeAttribute("aria-grabbed");
+    const hint = st.widget.querySelector(".dash-widget-kbd-hint");
+    if (hint) hint.hidden = true;
+    if (saveIt) {
+      const visibleOrder = [...st.stack.querySelectorAll(":scope > .wl-widget")].map((el) => el.dataset.wlWidget);
+      saveWlVisibleOrder(st.viewKey, visibleOrder);
+      st.widget.classList.add("is-dash-dropped");
+      setTimeout(() => st.widget.classList.remove("is-dash-dropped"), 550);
+      refreshWlWidgetContent(st.widget);
+      const pos = visibleOrder.indexOf(st.widget.dataset.wlWidget) + 1;
+      announceWlStatus(st.viewKey, st.title + " déposé en position " + pos + ".");
+    } else {
+      animateWlFlip(st.stack, () => {
+        if (st.origNext && st.origNext.parentNode === st.stack) st.stack.insertBefore(st.widget, st.origNext);
+        else st.stack.appendChild(st.widget);
+      });
+      syncWlChrome(st.viewKey);
+      announceWlStatus(st.viewKey, "Déplacement annulé pour " + st.title + ".");
+    }
+    if (document.body.contains(st.bar)) st.bar.focus({ preventScroll: true });
+  }
+
+  function moveWlKbdWidget(dir, directBar) {
+    const bar = directBar || (wlKbd && wlKbd.bar);
+    const widget = (wlKbd && wlKbd.widget) || (bar && bar.closest(".wl-widgets-stack > .wl-widget"));
+    const stack = (wlKbd && wlKbd.stack) || (widget && widget.closest(".wl-widgets-stack"));
+    const vk = (wlKbd && wlKbd.viewKey) || (stack && stack.dataset ? stack.dataset.wlView : "");
+    if (!widget || !stack || !vk) return;
+    const title = (wlKbd && wlKbd.title) || widget.querySelector(".dash-widget-title")?.textContent || "Widget";
+    const widgets = [...stack.querySelectorAll(":scope > .wl-widget")];
+    const idx = widgets.indexOf(widget);
+    if (idx < 0) return;
+    let targetIdx = idx;
+    if (dir === "up") targetIdx = Math.max(0, idx - 1);
+    else if (dir === "down") targetIdx = Math.min(widgets.length - 1, idx + 1);
+    else if (dir === "home") targetIdx = 0;
+    else if (dir === "end") targetIdx = widgets.length - 1;
+    if (targetIdx === idx) return;
+
+    animateWlFlip(stack, () => {
+      if (targetIdx < idx) {
+        stack.insertBefore(widget, widgets[targetIdx]);
+      } else {
+        const after = widgets[targetIdx].nextElementSibling;
+        if (after) stack.insertBefore(widget, after);
+        else stack.appendChild(widget);
+      }
+    });
+    if (!wlKbd) {
+      const visibleOrder = [...stack.querySelectorAll(":scope > .wl-widget")].map((el) => el.dataset.wlWidget);
+      saveWlVisibleOrder(vk, visibleOrder);
+      widget.classList.add("is-dash-dropped");
+      setTimeout(() => widget.classList.remove("is-dash-dropped"), 550);
+      refreshWlWidgetContent(widget);
+    } else {
+      syncWlChrome(vk);
+    }
+    if (bar && document.body.contains(bar)) {
+      bar.focus({ preventScroll: true });
+      const r = widget.getBoundingClientRect();
+      if (r.top < 24 || r.bottom > window.innerHeight - 24) {
+        widget.scrollIntoView({ block: "nearest", behavior: prefersReducedDashMotion() ? "auto" : "smooth" });
+      }
+    }
+    announceWlStatus(vk, title + " déplacé en position " + (targetIdx + 1) + " sur " + widgets.length + ".");
+  }
+
+  function startActiveWlDrag(st, clientX, clientY) {
+    if (!st || st.active) return;
+    if (wlKbd) commitWlKbdGrab(true);
+    st.active = true;
+    wlSuppressClickUntil = Date.now() + 5000;
+    const w = st.widget;
+    const stack = st.stack;
+    w.classList.remove("is-dash-hold-arm");
+    const rect = w.getBoundingClientRect();
+    st.rect = rect;
+    st.startY = clientY;
+    wlLastClientY = clientY;
+    const lbl = w.querySelector(".dash-widget-title")?.textContent || "Widget";
+    const slot = document.createElement("div");
+    slot.className = "dash-drop-slot";
+    slot.style.height = Math.max(54, Math.min(116, Math.round(rect.height * 0.42))) + "px";
+    slot.innerHTML = '<span>Déposer ici · ' + escTxt(lbl) + '</span>';
+    stack.insertBefore(slot, w);
+    st.slot = slot;
+    w.style.width = rect.width + "px";
+    w.style.position = "fixed";
+    w.style.left = rect.left + "px";
+    w.style.top = rect.top + "px";
+    w.style.margin = "0";
+    w.classList.add("is-dash-dragging");
+    document.body.classList.add("is-dash-dragging-any");
+    if (st.pointerType === "touch") document.body.classList.add("is-wl-touch-dragging");
+    document.body.style.userSelect = "none";
+  }
+
+  function updateWlDropSlot(st, clientY) {
+    if (!st || !st.active || !st.slot) return;
+    wlLastClientY = clientY;
+    const dy = clientY - st.startY;
+    st.widget.style.transform = "translate3d(0," + Math.round(dy) + "px,0) scale(1.012)";
+    const siblings = [...st.stack.querySelectorAll(":scope > .wl-widget")].filter((el) => el !== st.widget);
+    let targetRef = null;
+    for (const sib of siblings) {
+      const r = sib.getBoundingClientRect();
+      const mid = r.top + r.height / 2;
+      if (clientY < mid) {
+        targetRef = sib;
+        break;
+      }
+    }
+    const needMove = targetRef ? st.slot.nextElementSibling !== targetRef : st.stack.lastElementChild !== st.slot;
+    if (needMove) {
+      animateWlFlip(st.stack, () => {
+        if (targetRef) st.stack.insertBefore(st.slot, targetRef);
+        else st.stack.appendChild(st.slot);
+      });
+    }
+    const h = window.innerHeight || 720;
+    if ((clientY < 84 || clientY > h - 84) && !wlAutoScrollRaf) {
+      wlAutoScrollRaf = requestAnimationFrame(tickWlAutoScroll);
+    }
+  }
+
+  function finishWlDrag(commit) {
+    if (!wlDrag) return;
+    const st = wlDrag;
+    clearWlHold();
+    stopWlAutoScroll();
+    wlDrag = null;
+    document.body.classList.remove("is-dash-dragging-any", "is-wl-touch-dragging");
+    document.body.style.userSelect = "";
+    if (!st.active) return;
+    wlSuppressClickUntil = Date.now() + 340;
+    const w = st.widget;
+    w.classList.remove("is-dash-dragging");
+    w.style.width = "";
+    w.style.position = "";
+    w.style.left = "";
+    w.style.top = "";
+    w.style.margin = "";
+    w.style.transform = "";
+    if (commit && st.slot && st.slot.parentNode === st.stack) {
+      animateWlFlip(st.stack, () => {
+        st.stack.insertBefore(w, st.slot);
+        st.slot.remove();
+      });
+      const visibleOrder = [...st.stack.querySelectorAll(":scope > .wl-widget")].map((el) => el.dataset.wlWidget);
+      saveWlVisibleOrder(st.viewKey, visibleOrder);
+      w.classList.add("is-dash-dropped");
+      setTimeout(() => w.classList.remove("is-dash-dropped"), 600);
+      refreshWlWidgetContent(w);
+      const lbl = w.querySelector(".dash-widget-title")?.textContent || "Widget";
+      const pos = visibleOrder.indexOf(w.dataset.wlWidget) + 1;
+      announceWlStatus(st.viewKey, lbl + " déposé en position " + pos + ".");
+    } else {
+      animateWlFlip(st.stack, () => {
+        if (st.slot && st.slot.parentNode) st.slot.remove();
+        if (st.origNext && st.origNext.parentNode === st.stack) st.stack.insertBefore(w, st.origNext);
+        else st.stack.appendChild(w);
+      });
+    }
+  }
+
+  document.addEventListener("pointerdown", (e) => {
+    if (e.button !== undefined && e.button !== 0 && e.pointerType === "mouse") return;
+    const widget = e.target && e.target.closest && e.target.closest(".wl-widgets-stack > .wl-widget");
+    if (!widget) return;
+    if (e.target.closest && e.target.closest(WL_NO_DRAG_SEL)) return;
+    const stack = widget.closest(".wl-widgets-stack");
+    const vk = (widget.dataset && widget.dataset.wlView) || (stack && stack.dataset ? stack.dataset.wlView : "");
+    if (!stack || !vk) return;
+
+    wlDrag = {
+      pointerId: e.pointerId,
+      pointerType: e.pointerType || "mouse",
+      widget,
+      stack,
+      viewKey: vk,
+      origNext: widget.nextElementSibling,
+      downX: e.clientX,
+      downY: e.clientY,
+      startY: e.clientY,
+      active: false,
+      slot: null,
+      timer: null
+    };
+    if (wlDrag.pointerType === "touch") {
+      wlDrag.timer = setTimeout(() => {
+        if (wlDrag && !wlDrag.active) {
+          widget.classList.add("is-dash-hold-arm");
+          startActiveWlDrag(wlDrag, wlDrag.downX, wlDrag.downY);
+        }
+      }, 240);
+    }
+  });
+
+  document.addEventListener("pointermove", (e) => {
+    if (!wlDrag || e.pointerId !== wlDrag.pointerId) return;
+    if (!wlDrag.active) {
+      const dist = Math.hypot(e.clientX - wlDrag.downX, e.clientY - wlDrag.downY);
+      if (wlDrag.pointerType === "touch") {
+        if (dist > 8) {
+          clearWlHold();
+          wlDrag = null;
+          return;
+        }
+      } else if (dist >= 6) {
+        try { window.getSelection && window.getSelection().removeAllRanges(); } catch (_) {}
+        startActiveWlDrag(wlDrag, e.clientX, e.clientY);
+      }
+    }
+    if (wlDrag && wlDrag.active) {
+      e.preventDefault();
+      updateWlDropSlot(wlDrag, e.clientY);
+    }
+  }, { passive: false });
+
+  document.addEventListener("pointerup", (e) => {
+    if (!wlDrag || e.pointerId !== wlDrag.pointerId) return;
+    finishWlDrag(true);
+  });
+  document.addEventListener("pointercancel", (e) => {
+    if (!wlDrag || e.pointerId !== wlDrag.pointerId) return;
+    finishWlDrag(false);
+  });
+  document.addEventListener("dragstart", (e) => {
+    if (e.target && e.target.closest && e.target.closest(".wl-widgets-stack > .wl-widget") && !e.target.closest(WL_NO_DRAG_SEL)) {
+      e.preventDefault();
+    }
+  });
+  document.addEventListener("click", (e) => {
+    if (Date.now() < wlSuppressClickUntil && e.target && e.target.closest && e.target.closest(".wl-widgets-stack")) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
+  }, true);
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && wlDrag && wlDrag.active) {
+      e.preventDefault();
+      finishWlDrag(false);
+      return;
+    }
+    const bar = e.target && e.target.closest && e.target.closest(".wl-widgets-stack > .wl-widget > .wl-widget-bar");
+    if (wlKbd) {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        commitWlKbdGrab(false);
+        return;
+      }
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        commitWlKbdGrab(true);
+        return;
+      }
+      if (e.key === "ArrowUp" || e.key === "ArrowLeft") {
+        e.preventDefault();
+        moveWlKbdWidget("up");
+        return;
+      }
+      if (e.key === "ArrowDown" || e.key === "ArrowRight") {
+        e.preventDefault();
+        moveWlKbdWidget("down");
+        return;
+      }
+      if (e.key === "Home") {
+        e.preventDefault();
+        moveWlKbdWidget("home");
+        return;
+      }
+      if (e.key === "End") {
+        e.preventDefault();
+        moveWlKbdWidget("end");
+        return;
+      }
+    } else if (bar && e.target === bar) {
+      if (e.altKey && (e.key === "ArrowUp" || e.key === "ArrowLeft")) {
+        e.preventDefault();
+        moveWlKbdWidget("up", bar);
+        return;
+      }
+      if (e.altKey && (e.key === "ArrowDown" || e.key === "ArrowRight")) {
+        e.preventDefault();
+        moveWlKbdWidget("down", bar);
+        return;
+      }
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        const widget = bar.closest(".wl-widgets-stack > .wl-widget");
+        if (widget) startWlKbdGrab(widget, bar);
+      }
+    }
+  });
+  document.addEventListener("focusout", (e) => {
+    if (!wlKbd) return;
+    const nextFocus = e.relatedTarget;
+    if (nextFocus && wlKbd.bar && wlKbd.bar === nextFocus) return;
+    setTimeout(() => {
+      if (wlKbd && document.activeElement !== wlKbd.bar) {
+        commitWlKbdGrab(true);
+      }
+    }, 0);
+  });
+
+  document.addEventListener("click", (e) => {
+    const tog = e.target.closest && e.target.closest(".wl-widgets-stack [data-wl-toggle]");
+    if (tog) {
+      e.preventDefault();
+      const widget = tog.closest(".wl-widgets-stack > .wl-widget");
+      if (widget) {
+        const isCurrentlyOpen = widget.dataset.wlOpen !== "false" && !widget.classList.contains("is-collapsing");
+        setWlWidgetOpen(widget, !isCurrentlyOpen);
+      }
+      return;
+    }
+    const colAll = e.target.closest && e.target.closest("[data-wl-collapse-all]");
+    if (colAll) {
+      if (wlKbd) commitWlKbdGrab(true);
+      const vk = colAll.dataset.wlCollapseAll;
+      const cfg = getWlCfg(vk);
+      const stack = cfg && document.getElementById(cfg.stackId);
+      if (!stack) return;
+      [...stack.querySelectorAll(":scope > .wl-widget")].forEach((w) => {
+        setWlWidgetOpen(w, false, { silent: true });
+      });
+      announceWlStatus(vk, "Tous les blocs ont été réduits.");
+      return;
+    }
+    const expAll = e.target.closest && e.target.closest("[data-wl-expand-all]");
+    if (expAll) {
+      if (wlKbd) commitWlKbdGrab(true);
+      const vk = expAll.dataset.wlExpandAll;
+      const cfg = getWlCfg(vk);
+      const stack = cfg && document.getElementById(cfg.stackId);
+      if (!stack) return;
+      [...stack.querySelectorAll(":scope > .wl-widget")].forEach((w) => {
+        setWlWidgetOpen(w, true, { silent: true });
+      });
+      announceWlStatus(vk, "Tous les blocs ont été étendus.");
+      return;
+    }
+    const rst = e.target.closest && e.target.closest("[data-wl-layout-reset]");
+    if (rst) {
+      const vk = rst.dataset.wlLayoutReset;
+      const cfg = getWlCfg(vk);
+      if (!cfg) return;
+      if (wlKbd) wlKbd = null;
+      saveWlCollapsedSet(vk, new Set());
+      saveWlOrder(vk, cfg.defaultOrder);
+      if (typeof R === "function") R();
+      announceWlStatus(vk, "Disposition par défaut rétablie.");
+      if (typeof window.saasToast === "function") window.saasToast("Disposition par défaut rétablie.", "ok", 2800);
+    }
+  });
+  window.__clearWlDragKbd = () => {
+    wlKbd = null;
+    if (wlDrag) finishWlDrag(false);
+  };
+
+  /* ==========================================================================
      4E. BOUTON WHATSAPP DIRECT SUR LA LISTE CLIENTS (VUE TIERS)
      ========================================================================== */
   let cliWaState = { clientId: null, kind: "pay", delivId: "" };
@@ -43813,6 +44784,7 @@ body.is-dash-dragging-any *{
   syncAllFloatingButtons();
   syncConsultUi();
   syncDashOrderChrome();
+  syncWlAllChromes();
   if (typeof window.__annotateGlossaryTooltips === "function") {
     window.__annotateGlossaryTooltips(document.body);
   }
