@@ -474,7 +474,10 @@ export function renderWarehouseFifoChart(
     if (xExtent[0].getTime() === xExtent[1].getTime()) {
       const prev = new Date(xExtent[0].getTime());
       prev.setDate(prev.getDate() - 1);
+      const next = new Date(xExtent[1].getTime());
+      next.setDate(next.getDate() + 1);
       xExtent[0] = prev;
+      xExtent[1] = next;
     }
     const spanDays = Math.max(
       1,
@@ -640,6 +643,28 @@ export function renderWarehouseFifoChart(
           .attr('stroke', col)
           .attr('stroke-width', 2.2)
           .attr('d', lineGen(ptsWithVal) || '');
+      });
+    }
+
+    if (points.length === 1) {
+      const p0 = points[0];
+      const cx0 = xScale(p0.dateObj);
+      let acc = 0;
+      activeNames.forEach((zn) => {
+        const val = p0.zoneValues[zn] || 0;
+        const yVal = uiState!.mode === 'stacked' ? acc + val : val;
+        acc += val;
+        if (val > 0 || activeNames.length === 1) {
+          plotGroup
+            .append('circle')
+            .attr('class', 'stk-d3-single-dot')
+            .attr('cx', cx0)
+            .attr('cy', yScale(yVal))
+            .attr('r', 5)
+            .attr('fill', zoneColorMap.get(zn) || '#4f46e5')
+            .attr('stroke', 'var(--sf, #ffffff)')
+            .attr('stroke-width', 2);
+        }
       });
     }
 

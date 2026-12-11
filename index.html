@@ -3432,7 +3432,8 @@ br_hdr_show:"auto",br_sub_hdr_txt:"",br_sub_hdr_mode:"inline",br_sub_sep:" — "
 br_tag_show:true,br_tag_txt:"Commande · décorticage · transport · réception · stockage · livraison · paiement · finances",br_tag_c:"",br_tag_fs:100,
 stb_on:true,stb_ff:"def",stb_bg:"",stb_tr:0,stb_blur:0,stb_pos:"top",consultMode:false,
 fab_on:true,fab_pos:"tr",fab_ox:18,fab_oy:12,fab_act:"menu",fab_ic:"bolt",fab_disp:"icon",fab_lbl:"Actions",fab_st:"accent",fab_sz:44,fab_r:12,fab_o:100,fab_bg:"",fab_fg:"",fab_mob:true,fab_mi_ord:true,fab_mi_deliv:true,fab_mi_calc:true,fab_mi_search:true,fab_mi_alerts:true,fab_mi_bk:true,fab_mi_top:true,fab_mi_set:true,
-omc_btn_disp:"icon",omc_btn_lbl:"Calculateur marge",omc_btn_scope:"ops",omc_btn_pos:"br",omc_btn_ox:18,omc_btn_oy:18,omc_btn_ic:"calc",omc_btn_st:"surface",omc_btn_sz:42,omc_btn_r:11,omc_btn_o:100,omc_btn_bg:"",omc_btn_fg:"",omc_btn_badge:true,omc_btn_always:false};
+omc_btn_on:true,omc_btn_disp:"icon",omc_btn_lbl:"Calculateur de marge",omc_btn_scope:"ops",omc_btn_pos:"br",omc_btn_ox:18,omc_btn_oy:18,omc_btn_ic:"calc",omc_btn_st:"surface",omc_btn_sz:42,omc_btn_r:11,omc_btn_o:100,omc_btn_bg:"",omc_btn_fg:"",omc_btn_badge:true,omc_btn_always:false,omc_btn_drag:false,omc_pages:["ord","mt"],
+tip_on:true,tip_disp:"icon",tip_delay:110,tip_dur:0,tip_anim:"fade",tip_pos:"auto",tip_fs:12.5,tip_mw:350,tip_detail:"detailed"};
 const brMigrate=o=>{
   if(!o||typeof o!=="object")return o;
   if(o.br_sub_txt===undefined&&(o.br_gest_txt!==undefined||o.br_epic_txt!==undefined||o.br_gest_show!==undefined||o.br_epic_show!==undefined)){
@@ -3445,10 +3446,13 @@ const brMigrate=o=>{
   }
   return o;
 };
-let P=Object.assign({},D);
-try{const r=JSON.parse(localStorage.getItem(KEY)||localStorage.getItem(OLD)||"{}");Object.assign(P,r);brMigrate(P);if(r&&Object.keys(r).length&&(!r.nvm||r.nvm<2)&&r.nva=="right")P.nva="left";if(r&&Object.keys(r).length&&(!r.nvm||r.nvm<3)){if(r.nvl==="show"&&r.nvh===44&&r.nvw===44){P.nvl=D.nvl;P.nvh=D.nvh;P.nvw=D.nvw}}if(r&&Object.keys(r).length&&(!r.hdmig||r.hdmig<2)){if(r.hh===64)P.hh=D.hh;if(r.hdbs===40)P.hdbs=D.hdbs;if(r.hdis===22)P.hdis=D.hdis;if(r.hdr===20)P.hdr=D.hdr}if(r&&Object.keys(r).length&&!r.gfmig)P.gft=true;if(r&&Object.keys(r).length&&!r.sbmig){if(!r.sbs||r.sbs==="icons")P.sbs="grouped"}if(r&&Object.keys(r).length&&(!r.sbmig||r.sbmig<3)){if(r.sbfs==null||r.sbfs===100)P.sbfs=D.sbfs;else P.sbfs=Math.max(12,Math.min(150,Math.round(12*r.sbfs/100)));if(r.sbbs===44)P.sbbs=D.sbbs;if(r.sbis===22)P.sbis=D.sbis;if(r.sbw===400)P.sbw=D.sbw;if(r.sbgw==null)P.sbgw=(r.sblw_cust&&r.sblw>=150)?Math.max(150,Math.min(360,r.sblw)):D.sbgw;if(!r.sblw_cust)P.sblw=P.sbs==="text"?170:68}if(P.hdlw==null)P.hdlw=D.hdlw;if(P.sblw==null)P.sblw=D.sblw;if(P.sbgw==null)P.sbgw=D.sbgw;P.nvm=3;P.hdmig=2;P.gfmig=1;P.sbmig=3}catch(e){}
+const OMC_PAGE_CHOICES=[["dash","Tableau de bord"],["pp","Produits"],["ord","Commandes"],["stk","Stock"],["liv","Livraisons et paiements"],["fc","Fournisseurs et clients"],["tp","Transporteur"],["mt","Manutention & Transport"],["prod","Mes produits"],["cout","Coûts par produit"],["fin","Finances"],["bud","Gestion budget"],["tre","Trésorerie"],["ana","Analyse"],["qd","Gestion quotidienne"],["eq","Fiabilité et équipe"],["rp","Rapports"],["hs","Saisons HS/BS"],["hist","Historique"]];
+const OMC_ALL_PAGE_IDS=OMC_PAGE_CHOICES.map(x=>x[0]);
+const normOmcPages=v=>Array.isArray(v)?v.filter(x=>OMC_ALL_PAGE_IDS.includes(x)):D.omc_pages.slice();
+let P=Object.assign({},D,{omc_pages:D.omc_pages.slice()});
+try{const r=JSON.parse(localStorage.getItem(KEY)||localStorage.getItem(OLD)||"{}");Object.assign(P,r);brMigrate(P);if(r&&Object.keys(r).length&&(!r.nvm||r.nvm<2)&&r.nva=="right")P.nva="left";if(r&&Object.keys(r).length&&(!r.nvm||r.nvm<3)){if(r.nvl==="show"&&r.nvh===44&&r.nvw===44){P.nvl=D.nvl;P.nvh=D.nvh;P.nvw=D.nvw}}if(r&&Object.keys(r).length&&(!r.hdmig||r.hdmig<2)){if(r.hh===64)P.hh=D.hh;if(r.hdbs===40)P.hdbs=D.hdbs;if(r.hdis===22)P.hdis=D.hdis;if(r.hdr===20)P.hdr=D.hdr}if(r&&Object.keys(r).length&&!r.gfmig)P.gft=true;if(r&&Object.keys(r).length&&!r.sbmig){if(!r.sbs||r.sbs==="icons")P.sbs="grouped"}if(r&&Object.keys(r).length&&(!r.sbmig||r.sbmig<3)){if(r.sbfs==null||r.sbfs===100)P.sbfs=D.sbfs;else P.sbfs=Math.max(12,Math.min(150,Math.round(12*r.sbfs/100)));if(r.sbbs===44)P.sbbs=D.sbbs;if(r.sbis===22)P.sbis=D.sbis;if(r.sbw===400)P.sbw=D.sbw;if(r.sbgw==null)P.sbgw=(r.sblw_cust&&r.sblw>=150)?Math.max(150,Math.min(360,r.sblw)):D.sbgw;if(!r.sblw_cust)P.sblw=P.sbs==="text"?170:68}if(P.hdlw==null)P.hdlw=D.hdlw;if(P.sblw==null)P.sblw=D.sblw;if(P.sbgw==null)P.sbgw=D.sbgw;if(r.omc_btn_on===undefined)P.omc_btn_on=r.omc_btn_scope!=="off";if(r.omc_btn_drag===undefined)P.omc_btn_drag=r.omc_btn_pos==="free";if(!Array.isArray(r.omc_pages)){P.omc_pages=r.omc_btn_scope==="all"?OMC_ALL_PAGE_IDS.slice():["ord","mt"]}else{P.omc_pages=normOmcPages(r.omc_pages)}P.nvm=3;P.hdmig=2;P.gfmig=1;P.sbmig=3}catch(e){}
 P.win=Object.assign({},D.win,P.win);
-const FLOOR={fs:10,lh:1,lszv:70,dbp:2,tbfs:70,tbpy:2,tbpx:4,tbtw:8,nh:40,hh:35,hdw:400,hdlw:35,sbw:430,sblw:35,sbgw:150,sbfs:12,sbbs:25,sbis:20,sbbh:35,sbbw:40,sbbf:8,ct:80,bz:10};
+const FLOOR={fs:10,lh:1,lszv:70,dbp:2,tbfs:70,tbpy:2,tbpx:4,tbtw:8,nh:40,hh:35,hdw:400,hdlw:35,sbw:430,sblw:35,sbgw:150,sbfs:12,sbbs:25,sbis:20,sbbh:35,sbbw:40,sbbf:8,ct:80,bz:10,tip_fs:11,tip_mw:220};
 const effP=()=>{const o=Object.assign({},P);for(const k in FLOOR)if(+o[k]<FLOOR[k])o[k]=FLOOR[k];return o};
 const save=()=>{try{posFix(P)}catch(e){}try{localStorage.setItem(KEY,JSON.stringify(P));return true}catch(e){return false}};
 window.__resizeImg=(file,maxSz,keepAlpha,cb,errCb)=>{
@@ -3512,7 +3516,8 @@ const BK_KEYS=["bk_on","bk_fx","bk1c","bk1a","bk1x","bk1y","bk1w","bk1h","bk1s",
 const BR_KEYS=["br_logo_show","br_logo_type","br_logo_img","br_logo_bg","br_logo_fg","br_logo_sz","br_logo_r","br_logo_hdr","br_grain_show","br_grain_txt","br_grain_c","br_grain_fs","br_grain_fw","br_sub_show","br_sub_txt","br_sub_c","br_sub_fs","br_sub_fw","br_hdr_show","br_sub_hdr_txt","br_sub_hdr_mode","br_sub_sep","br_sub_style","br_sub_bg","br_sub_r","br_sub_case","br_sub_it","br_sub_ls","br_sub_op","br_tag_show","br_tag_txt","br_tag_c","br_tag_fs"];
 const STB_KEYS=["stb_on","stb_ff","stb_bg","stb_tr","stb_blur","stb_pos"];
 const FAB_KEYS=["fab_on","fab_pos","fab_ox","fab_oy","fab_act","fab_ic","fab_disp","fab_lbl","fab_st","fab_sz","fab_r","fab_o","fab_bg","fab_fg","fab_mob","fab_mi_ord","fab_mi_deliv","fab_mi_calc","fab_mi_search","fab_mi_alerts","fab_mi_bk","fab_mi_top","fab_mi_set"];
-const OMC_BTN_KEYS=["omc_btn_disp","omc_btn_lbl","omc_btn_scope","omc_btn_pos","omc_btn_ox","omc_btn_oy","omc_btn_ic","omc_btn_st","omc_btn_sz","omc_btn_r","omc_btn_o","omc_btn_bg","omc_btn_fg","omc_btn_badge","omc_btn_always"];
+const OMC_BTN_KEYS=["omc_btn_on","omc_btn_disp","omc_btn_lbl","omc_btn_scope","omc_btn_pos","omc_btn_ox","omc_btn_oy","omc_btn_ic","omc_btn_st","omc_btn_sz","omc_btn_r","omc_btn_o","omc_btn_bg","omc_btn_fg","omc_btn_badge","omc_btn_always","omc_btn_drag","omc_pages"];
+const TIP_KEYS=["tip_on","tip_disp","tip_delay","tip_dur","tip_anim","tip_pos","tip_fs","tip_mw","tip_detail"];
 const BR_ICONS={
   cube:'<path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/>',
   grain:'<path d="M12 21V8"/><path d="M12 8c-2.8 0-4.5-1.7-4.5-4.5C10.3 3.5 12 5.2 12 8zM12 8c2.8 0 4.5-1.7 4.5-4.5C13.7 3.5 12 5.2 12 8z"/><path d="M12 13.5c-2.8 0-4.5-1.7-4.5-4.5 2.8 0 4.5 1.7 4.5 4.5zM12 13.5c2.8 0 4.5-1.7 4.5-4.5-2.8 0-4.5 1.7-4.5 4.5z"/><path d="M12 19c-2.8 0-4.5-1.7-4.5-4.5 2.8 0 4.5 1.7 4.5 4.5zM12 19c2.8 0 4.5-1.7 4.5-4.5-2.8 0-4.5 1.7-4.5 4.5z"/>',
@@ -3902,17 +3907,33 @@ function apply(){posFix(P);const p=effP(),sv=(k,x)=>root.style.setProperty(k,x),
   else{root.style.removeProperty("--qfab-bg");if(p.fab_fg)sv("--qfab-fg",p.fab_fg);else root.style.removeProperty("--qfab-fg")}
   root.dataset.qfabOn=fOn?"1":"0";root.dataset.qfabPos=fPos;root.dataset.qfabSt=fSt;root.dataset.qfabDisp=fDisp;root.dataset.qfabMob=p.fab_mob===false?"0":"1";
 
-  const oScope=["ops","all","off"].includes(p.omc_btn_scope)?p.omc_btn_scope:"ops";
+  const oOn=p.omc_btn_on!==false&&p.omc_btn_scope!=="off";
+  const oScope=["ops","all","custom","off"].includes(p.omc_btn_scope)?p.omc_btn_scope:"ops";
   const oDisp=["icon","icon_text","icon_net"].includes(p.omc_btn_disp)?p.omc_btn_disp:"icon";
   const oPos=["br","tr","bl","tl","free"].includes(p.omc_btn_pos)?p.omc_btn_pos:"br";
+  const oDrag=!!(p.omc_btn_drag||oPos==="free");
   const oSt=["surface","accent","glass","outline"].includes(p.omc_btn_st)?p.omc_btn_st:"surface";
   const oSz=clp(p.omc_btn_sz==null?42:p.omc_btn_sz,34,60),oRad=clp(p.omc_btn_r==null?11:p.omc_btn_r,0,30),oOp=clp(p.omc_btn_o==null?100:p.omc_btn_o,40,100);
   const oOx=clp(p.omc_btn_ox==null?18:p.omc_btn_ox,8,64),oOy=clp(p.omc_btn_oy==null?18:p.omc_btn_oy,8,80);
-  sv("--omc-btn-sz",oSz+"px");sv("--omc-btn-r",oRad+"px");sv("--omc-btn-o",(oOp/100).toFixed(2));
+  sv("--omc-btn-sz",oSz+"px");sv("--omc-ic-sz",Math.round(oSz*0.45)+"px");sv("--omc-btn-r",oRad+"px");sv("--omc-btn-o",(oOp/100).toFixed(2));
   sv("--omc-btn-ox",oOx+"px");sv("--omc-btn-oy",oOy+"px");
   if(p.omc_btn_bg){sv("--omc-btn-bg",p.omc_btn_bg);sv("--omc-btn-fg",p.omc_btn_fg||onc(p.omc_btn_bg))}
   else{root.style.removeProperty("--omc-btn-bg");if(p.omc_btn_fg)sv("--omc-btn-fg",p.omc_btn_fg);else root.style.removeProperty("--omc-btn-fg")}
-  root.dataset.omcBtnScope=oScope;root.dataset.omcBtnDisp=oDisp;root.dataset.omcBtnPos=oPos;root.dataset.omcBtnSt=oSt;
+  root.dataset.omcBtnOn=oOn?"1":"0";root.dataset.omcBtnScope=oOn?oScope:"off";root.dataset.omcBtnDisp=oDisp;root.dataset.omcBtnPos=oPos;root.dataset.omcBtnDrag=oDrag?"1":"0";root.dataset.omcBtnSt=oSt;
+
+  const tOn=p.tip_on!==false;
+  const tDisp=p.tip_disp==="icon_text"?"icon_text":"icon";
+  const tAnim=["none","fade","slide"].includes(p.tip_anim)?p.tip_anim:"fade";
+  const tPos=["auto","top","bottom","left","right"].includes(p.tip_pos)?p.tip_pos:"auto";
+  const tFs=clp(p.tip_fs==null?12.5:+p.tip_fs,11,17);
+  const tMw=clp(p.tip_mw==null?350:+p.tip_mw,220,520);
+  const tDetail=p.tip_detail==="short"?"short":"detailed";
+  sv("--app-tip-fs",tFs+"px");sv("--app-tip-mw",tMw+"px");
+  root.dataset.tipOn=tOn?"1":"0";
+  root.dataset.tipDisp=tDisp;
+  root.dataset.tipAnim=tAnim;
+  root.dataset.tipPos=tPos;
+  root.dataset.tipDetail=tDetail;
  }
  bkApply(p,sv);const st=document.getElementById("st-dyn");if(st)st.textContent=c.join("\n");
  root.lang=p.lang;root.dataset.stTip=["grouped","icons","floating","dark","transparent","border","shadow"].includes(p.sbs)?"on":"off";root.dataset.stNan=p.nan;root.dataset.stNst=p.nst;root.dataset.stTbn=p.tbn;root.dataset.stTbpg=p.tbpg?"on":"off";root.dataset.consult=p.consultMode?"1":"0";if(typeof window.__onConsultModeChange==="function")try{window.__onConsultModeChange(!!p.consultMode)}catch(e){}top_();
@@ -3921,10 +3942,22 @@ function apply(){posFix(P);const p=effP(),sv=(k,x)=>root.style.setProperty(k,x),
  if(typeof window.__sbSyncFloatPos==="function")try{window.__sbSyncFloatPos();requestAnimationFrame(()=>window.__sbSyncFloatPos())}catch(e){}
  window.dispatchEvent(new Event("nv-update"));
  window.dispatchEvent(new Event("fab-update"));
+ window.dispatchEvent(new Event("tip-update"));
  document.dispatchEvent(new CustomEvent("st:change"))}
-window.__getFloatingBtnsCfg=()=>{const p=effP();return{
+window.__getTooltipCfg=()=>{const p=effP();return{
+ on:p.tip_on!==false,
+ disp:p.tip_disp==="icon_text"?"icon_text":"icon",
+ delay:clp(p.tip_delay==null?110:+p.tip_delay,0,1000),
+ dur:clp(p.tip_dur==null?0:+p.tip_dur,0,15000),
+ anim:["none","fade","slide"].includes(p.tip_anim)?p.tip_anim:"fade",
+ pos:["auto","top","bottom","left","right"].includes(p.tip_pos)?p.tip_pos:"auto",
+ fs:clp(p.tip_fs==null?12.5:+p.tip_fs,11,17),
+ mw:clp(p.tip_mw==null?350:+p.tip_mw,220,520),
+ detail:p.tip_detail==="short"?"short":"detailed"
+}};
+window.__getFloatingBtnsCfg=()=>{const p=effP();const omcPages=normOmcPages(p.omc_pages);const omcOn=p.omc_btn_on!==false&&p.omc_btn_scope!=="off";return{
  fab:{on:p.fab_on!==false,pos:["tr","tl","br","bl","free"].includes(p.fab_pos)?p.fab_pos:"tr",ox:clp(p.fab_ox==null?18:p.fab_ox,8,64),oy:clp(p.fab_oy==null?12:p.fab_oy,6,80),act:p.fab_act||"menu",ic:p.fab_ic||"bolt",disp:p.fab_disp==="icon_text"?"icon_text":"icon",lbl:String(p.fab_lbl||"Actions").trim()||"Actions",st:p.fab_st||"accent",sz:clp(p.fab_sz==null?44:p.fab_sz,34,60),r:clp(p.fab_r==null?12:p.fab_r,0,30),o:clp(p.fab_o==null?100:p.fab_o,40,100),bg:p.fab_bg||"",fg:p.fab_fg||"",mob:p.fab_mob!==false,items:{ord:p.fab_mi_ord!==false,deliv:p.fab_mi_deliv!==false,calc:p.fab_mi_calc!==false,search:p.fab_mi_search!==false,alerts:p.fab_mi_alerts!==false,bk:p.fab_mi_bk!==false,top:p.fab_mi_top!==false,set:p.fab_mi_set!==false}},
- omc:{disp:["icon","icon_text","icon_net"].includes(p.omc_btn_disp)?p.omc_btn_disp:"icon",lbl:String(p.omc_btn_lbl||"Calculateur marge").trim()||"Calculateur marge",scope:["ops","all","off"].includes(p.omc_btn_scope)?p.omc_btn_scope:"ops",pos:["br","tr","bl","tl","free"].includes(p.omc_btn_pos)?p.omc_btn_pos:"br",ox:clp(p.omc_btn_ox==null?18:p.omc_btn_ox,8,64),oy:clp(p.omc_btn_oy==null?18:p.omc_btn_oy,8,80),ic:p.omc_btn_ic||"calc",st:p.omc_btn_st||"surface",sz:clp(p.omc_btn_sz==null?42:p.omc_btn_sz,34,60),r:clp(p.omc_btn_r==null?11:p.omc_btn_r,0,30),o:clp(p.omc_btn_o==null?100:p.omc_btn_o,40,100),bg:p.omc_btn_bg||"",fg:p.omc_btn_fg||"",badge:p.omc_btn_badge!==false,always:!!p.omc_btn_always}
+ omc:{on:omcOn,disp:["icon","icon_text","icon_net"].includes(p.omc_btn_disp)?p.omc_btn_disp:"icon",lbl:String(p.omc_btn_lbl||"Calculateur de marge").trim()||"Calculateur de marge",scope:omcOn?(["ops","all","custom"].includes(p.omc_btn_scope)?p.omc_btn_scope:"ops"):"off",pages:omcPages,pos:["br","tr","bl","tl","free"].includes(p.omc_btn_pos)?p.omc_btn_pos:"br",drag:!!(p.omc_btn_drag||p.omc_btn_pos==="free"),ox:clp(p.omc_btn_ox==null?18:p.omc_btn_ox,8,64),oy:clp(p.omc_btn_oy==null?18:p.omc_btn_oy,8,80),ic:p.omc_btn_ic||"calc",st:p.omc_btn_st||"surface",sz:clp(p.omc_btn_sz==null?42:p.omc_btn_sz,34,60),r:clp(p.omc_btn_r==null?11:p.omc_btn_r,0,30),o:clp(p.omc_btn_o==null?100:p.omc_btn_o,40,100),bg:p.omc_btn_bg||"",fg:p.omc_btn_fg||"",badge:p.omc_btn_badge!==false,always:!!p.omc_btn_always}
 }};
 window.__stApply=apply;
 window.isConsultMode=()=>!!(P&&P.consultMode);
@@ -4246,7 +4279,7 @@ function sbCSS(p){posFix(p);const B=p.sbd=="bottom",R=p.sbd=="right",TP=p.sbd=="
 {const X={"Position de la sidebar":["Toeran’ny sidebar","Sidebar position"],"Hauteur de la navigation":["Haavon’ny fandehanana","Navigation height"],"Largeur de la navigation":["Sakan’ny fandehanana","Navigation width"],"Taille du texte de la navigation":["Habeny soratra fandehanana","Navigation text size"],"Navigation du bas":["Fandehanana any ambany","Bottom navigation"],"En haut de l’écran":["Eo an-tampon’ny efijery","At the top of the screen"],"Aperçu en direct":["Topimaso mivantana","Live preview"],"Couleurs et thème de l’interface.":["Couleurs et thème de l’interface.","Interface colors and theme."],"Police, taille et lisibilité du texte.":["Police, taille et lisibilité du texte.","Font, size and text readability."],"Coins, bordures et ombres des cartes.":["Coins, bordures et ombres des cartes.","Card corners, borders and shadows."],"Listes, densité et tableaux de l’application.":["Listes, densité et tableaux de l’application.","App lists, density and tables."],"En-tête, barre de navigation et sidebar.":["En-tête, barre de navigation et sidebar.","Header, navigation bar and sidebar."],"Contraste, focus et accessibilité.":["Contraste, focus et accessibilité.","Contrast, focus and accessibility."],"Badges et notifications.":["Badges et notifications.","Badges and notifications."],"Langue, dates, nombres et devise.":["Langue, dates, nombres et devise.","Language, dates, numbers and currency."],"Code de sécurité et compte.":["Code de sécurité et compte.","Security code and account."],"Réduire l’aperçu":["Hanafina ny topimaso","Collapse preview"],"Afficher l’aperçu":["Asehoy ny topimaso","Show preview"],"Rétablir la position flottante":["Avereno ny toerana mitsingevana","Reset floating position"],"Position flottante de la sidebar réinitialisée.":["Naverina ny toeran’ny sidebar mitsingevana.","Floating sidebar position reset."],"Maintenez le clic ou le doigt sur n’importe quelle zone de la sidebar pour la déplacer librement sur tout l’écran.":["Tsindrio maharitra na ahetsiketsika amin’ny rantsan-tanana ny sidebar hamindra azy malalaka.","Hold click or touch anywhere on the sidebar to drag it freely across the screen."]};for(const k in X)TR[k]=TR[k]||X[k]}
 /* ---------- contrôles ---------- */
 const dens=()=>false,shw=()=>P.sh!="none"&&P.sh!="def",cust=()=>P.cm=="custom";
-const TABS=[["ap","Apparence"],["id","Logo et marque"],["bk","Background"],["ty","Typographie"],["ca","Cartes et bordures"],["li","Listes et densité"],["fl","Affichage des filtres"],["en","En-tête et navigation"],["nv","Bouton précédent / suivant"],["st","Barre d’actions"],["fab","Boutons flottants"],["ct","Contraste et accessibilité"],["no","Notification, son et Badges"],["rg","Préférences régionales"],["cs","Compte et sécurité"]];
+const TABS=[["ap","Apparence"],["id","Logo et marque"],["bk","Background"],["ty","Typographie"],["ca","Cartes et bordures"],["li","Listes et densité"],["fl","Affichage des filtres"],["en","En-tête et navigation"],["nv","Bouton précédent / suivant"],["st","Barre d’actions"],["fab","Boutons flottants"],["tip","Infobulles et calculateur de marge"],["ct","Contraste et accessibilité"],["no","Notification, son et Badges"],["rg","Préférences régionales"],["cs","Compte et sécurité"]];
 const ENL=()=>{
  const hd=[["h","Header"],["hd"],["rm","hh","Hauteur",35,120,1,"px",()=>P.hdd=="top"||P.hdd=="bottom"],["rm","hdw","Largeur",400,1920,10,"px",()=>P.hdd=="top"||P.hdd=="bottom"],["rm","hdlw","Largeur",35,120,1,"px",()=>P.hdd!="top"&&P.hdd!="bottom"],["rm","hdfs","Taille du texte",60,160,1,"%"],["rm","hdbs","Taille des boutons",25,55,1,"px"],["rm","hdis","Taille des icônes",20,50,1,"px"],["rm","hdop","Opacité",20,100,1,"%"],["c","hbg","Couleur de fond"],["c","hfg","Couleur du texte"],["c","hdact","Couleur des éléments actifs"],["c","hdhov","Couleur au survol"],["rm","hdr","Rayon des coins",0,32,1,"px"],["s","hdpos","Position",[["fixed","Fixe"],["sticky","Collante"],["static","Statique"]]],["k","hdbd","Bordure"],["k","hdsh","Ombre"],["rm","hdshs","Étendue de l’ombre",0,80,1,"px"],["s","hdshm","Couleur de l’ombre",[["theme","Suivant le thème"],["custom","Personnalisée"]]],["c","hdshc","Couleur personnalisée de l’ombre",()=>P.hdshm=="custom"],["s","hdlab","Libellés",[["always","Toujours"],["hover","Au survol"],["never","Jamais"]]],["s","hdm","Comportement mobile",[["bar","Barre fixe"],["compact","Compacte (icônes)"],["overlay","Overlay"]],()=>true]];
  const sbHz=()=>P.sbd=="top"||P.sbd=="bottom";
@@ -4321,7 +4354,7 @@ fab:[
  ["h","Bouton flottant rapide (Haut-droite par défaut)"],
  ["k","fab_on","Afficher le bouton flottant rapide"],
  ["s","fab_pos","Position par défaut à l’écran",[["tr","Haut-droite (par défaut)"],["tl","Haut-gauche"],["br","Bas-droite"],["bl","Bas-gauche"],["free","Déplaçable librement (glisser-déposer)"]],()=>P.fab_on!==false],
- ["s","fab_act","Action principale au clic",[["menu","Menu d’actions rapides (recommandé)"],["new_ord","+ Nouvelle commande"],["new_deliv","+ Nouvelle livraison"],["calc","Ouvrir / masquer Calculateur marge"],["search","Recherche globale (Ctrl+K)"],["alerts","Centre d’alertes"],["top","Remonter en haut de la page"],["settings","Ouvrir les paramètres"]],()=>P.fab_on!==false],
+ ["s","fab_act","Action principale au clic",[["menu","Menu d’actions rapides (recommandé)"],["new_ord","+ Nouvelle commande"],["new_deliv","+ Nouvelle livraison"],["calc","Ouvrir / masquer Calculateur marge"],["search","Recherche globale (Ctrl+K)"],["alerts","Centre d’alertes"],["bk","Sauvegarde rapide"],["top","Remonter en haut de la page"],["settings","Ouvrir les paramètres"]],()=>P.fab_on!==false],
  ["s","fab_disp","Mode d’affichage",[["icon","Icône seule"],["icon_text","Icône + libellé"]],()=>P.fab_on!==false],
  ["t","fab_lbl","Libellé du bouton","Actions",24,()=>P.fab_on!==false&&P.fab_disp==="icon_text"],
  ["s","fab_ic","Icône du bouton",[["bolt","Éclair (Actions rapides)"],["plus","Plus (+)"],["compass","Boussole (Raccourcis)"],["grid","Grille d’outils"],["up","Flèche haut"]],()=>P.fab_on!==false],
@@ -4345,9 +4378,9 @@ fab:[
  ["k","fab_mi_set","Inclure : Personnaliser ces boutons",()=>P.fab_on!==false&&P.fab_act==="menu"],
  ["fabr"],
  ["h","Bouton Calculateur marge (Icône seule par défaut)"],
- ["s","omc_btn_scope","Visibilité du bouton",[["ops","Opérations uniquement (Commandes & Manutention)"],["all","Toutes les vues de l’application"],["off","Masqué (accessible via le menu rapide)"]]],
+ ["s","omc_btn_scope","Visibilité du bouton",[["ops","Opérations uniquement (Commandes & Manutention)"],["all","Toutes les vues de l’application"],["custom","Sélection de pages personnalisée"],["off","Masqué (accessible via le menu rapide)"]]],
  ["s","omc_btn_disp","Mode d’affichage",[["icon","Icône seule (par défaut)"],["icon_text","Icône + libellé"],["icon_net","Icône + marge nette en direct"]],()=>P.omc_btn_scope!=="off"],
- ["t","omc_btn_lbl","Libellé personnalisé","Calculateur marge",28,()=>P.omc_btn_scope!=="off"&&P.omc_btn_disp==="icon_text"],
+ ["t","omc_btn_lbl","Libellé personnalisé","Calculateur de marge",28,()=>P.omc_btn_scope!=="off"&&P.omc_btn_disp==="icon_text"],
  ["s","omc_btn_pos","Position à l’écran",[["br","Bas-droite (par défaut)"],["tr","Haut-droite"],["bl","Bas-gauche"],["tl","Haut-gauche"],["free","Déplaçable librement (glisser-déposer)"]],()=>P.omc_btn_scope!=="off"],
  ["s","omc_btn_ic","Icône du bouton",[["calc","Calculatrice"],["percent","Pourcentage (%)"],["trend","Courbe de marge"],["wallet","Portefeuille / Marge"]],()=>P.omc_btn_scope!=="off"],
  ["s","omc_btn_st","Style visuel",[["surface","Surface épurée (bordure 1 px)"],["accent","Accent principal"],["glass","Verre dépoli"],["outline","Contour fin"]],()=>P.omc_btn_scope!=="off"],
@@ -4360,6 +4393,29 @@ fab:[
  ["c","omc_btn_fg","Couleur d’icône / texte personnalisée",()=>P.omc_btn_scope!=="off"],
  ["k","omc_btn_badge","Afficher l’indicateur de marge (+ / −)",()=>P.omc_btn_scope!=="off"],
  ["k","omc_btn_always","Garder visible même quand le calculateur est ouvert (bascule rapide)",()=>P.omc_btn_scope!=="off"],
+ ["omcbr"]
+],
+tip:[
+ ["h","Infobulles (tooltips)"],
+ ["k","tip_on","Activer toutes les infobulles"],
+ ["s","tip_disp","Mode d’affichage",[["icon","Icône seule (titre au survol, focus ou tap)"],["icon_text","Icône avec texte (? Aide)"]],()=>P.tip_on!==false],
+ ["rm","tip_delay","Délai d’apparition",0,1000,20," ms",()=>P.tip_on!==false],
+ ["rm","tip_dur","Durée d’affichage (0 = tant que survolé/actif)",0,15000,500," ms",()=>P.tip_on!==false],
+ ["s","tip_anim","Animation",[["none","Aucune"],["fade","Fondu"],["slide","Glissement"]],()=>P.tip_on!==false],
+ ["s","tip_pos","Position préférée",[["auto","Automatique"],["top","Haut"],["bottom","Bas"],["left","Gauche"],["right","Droite"]],()=>P.tip_on!==false],
+ ["rm","tip_fs","Taille du texte",11,17,0.5," px",()=>P.tip_on!==false],
+ ["rm","tip_mw","Largeur maximale",220,520,10," px",()=>P.tip_on!==false],
+ ["s","tip_detail","Niveau de détail",[["short","Court (résumé rapide)"],["detailed","Détaillé (formule, exemple et règle)"]],()=>P.tip_on!==false],
+ ["tipr"],
+ ["h","Calculateur de marge flottant"],
+ ["k","omc_btn_on","Afficher le calculateur de marge flottant"],
+ ["s","omc_btn_disp","Mode d’affichage",[["icon","Icône seule (titre « Calculateur de marge » au survol)"],["icon_text","Bouton avec texte"],["icon_net","Icône + marge nette en direct"]],()=>P.omc_btn_on!==false],
+ ["t","omc_btn_lbl","Texte du bouton","Calculateur de marge",28,()=>P.omc_btn_on!==false&&P.omc_btn_disp==="icon_text"],
+ ["s","omc_btn_pos","Position à l’écran",[["br","Bas-droite"],["tr","Haut-droite"],["bl","Bas-gauche"],["tl","Haut-gauche"]],()=>P.omc_btn_on!==false],
+ ["rm","omc_btn_sz","Taille de l’icône et du bouton",34,60,1," px",()=>P.omc_btn_on!==false],
+ ["rm","omc_btn_o","Opacité",40,100,5," %",()=>P.omc_btn_on!==false],
+ ["k","omc_btn_drag","Rendre déplaçable librement (glisser-déposer)",()=>P.omc_btn_on!==false],
+ ["omcPages"],
  ["omcbr"]
 ],
 ap:[["w","ap_p","Couleur principale"],["w","ap_ac","Couleur d’accent"],["th"]],
@@ -4414,7 +4470,8 @@ id:()=>pv("Aperçu du logo et de la marque",brPrev()),
 fl:()=>{const st=window.__gfStockInfo?window.__gfStockInfo():{label:num(0,0)+" kg",empty:false,low:false};return pv("Aperçu des filtres",`<div class="gfb"><div class="gfh"><div class="gfh-info"><span class="gfh-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 5h18l-7 8v6l-4-2v-4z"/></svg></span><span class="gfh-title">${T("Filtre produits")}</span></div><div class="gfh-acts"><button type="button" class="gft" tabindex="-1"><span class="gft-stk" data-gf-stk data-empty="${st.empty?"1":"0"}" data-low="${st.low?"1":"0"}"><span class="gft-stk-lbl">${T("Stock")}</span><strong class="gft-stk-val" data-gf-stk-val>${esc(st.label)}</strong></span><span class="gft-sep" aria-hidden="true"></span><span class="gft-lbl">${T("Réduire le filtre")}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div></div><div class="gfw"><div class="gfi"><div class="seg"><button type="button" aria-pressed="true" aria-selected="true">${T("Tous les produits")}</button><button type="button">${T("Grains")}</button><button type="button">${T("Épices")}</button></div><div class="gfc"><button type="button" class="gfp" aria-pressed="true">${T("Tous")}</button><button type="button" class="gfp">${T("Riz")}</button></div></div></div></div>`)},
 nv:()=>`<div class="st-pv"><span class="st-ttl">${T("Aperçu du bouton")}</span><div class="st-mini st-nv-mini"><div class="st-nv-stage"><div class="nvg nvp" role="group" aria-label="${esc(T("Aperçu du bouton"))}"><button type="button" data-nvpv="0" class="${nvPvAct===0?"active":""}" aria-pressed="${nvPvAct===0}">${window.nvIc(P.nvic,-1)}<span class="nvt">${T("Précédent")}</span></button><button type="button" data-nvpv="1" class="${nvPvAct===1?"active":""}" aria-pressed="${nvPvAct===1}"><span class="nvt">${T("Suivant")}</span>${window.nvIc(P.nvic,1)}</button></div></div><p class="st-nv-hint mut">${T("Survolez, utilisez Tab ou cliquez un bouton pour tester :hover, :focus-visible et .active.")}</p></div></div>`,
 st:()=>{const pos=["top","right","bottom","left"].includes(P.stb_pos)?P.stb_pos:"top",on=P.stb_on!==false,t1=stbPvAct===0,t2=stbPvAct===1;return`<div class="st-pv"><span class="st-ttl">${T("Aperçu de la barre d’actions")}</span><div class="st-stb-stage" data-pos="${esc(pos)}"><div class="stbar stbar-pv${on?"":" is-off"}" role="tablist" aria-label="${esc(T("Aperçu de la barre d’actions"))}"><span class="stc${t1?" on":""}"><button type="button" role="tab" class="stt" data-stpv="0" aria-selected="${t1}" tabindex="${t1?0:-1}">${T("Stock")}</button></span><span class="stc${t2?" on":""}"><button type="button" role="tab" class="stt" data-stpv="1" aria-selected="${t2}" tabindex="${t2?0:-1}">${T("Détail · Riz")}</button><button type="button" class="stx" tabindex="-1" aria-hidden="true">×</button></span></div><div class="st-stb-body" aria-hidden="true"><i></i><i></i><i></i></div></div>${on?"":`<p class="st-stb-offnote">${T("Barre d’actions désactivée : les panneaux s’ouvrent en fenêtres flottantes.")}</p>`}</div>`},
-fab:()=>{const c=window.__getFloatingBtnsCfg?window.__getFloatingBtnsCfg():null;const f=c?c.fab:{on:true,pos:"tr",disp:"icon",lbl:"Actions",st:"accent",ic:"bolt"};const o=c?c.omc:{scope:"ops",disp:"icon",lbl:"Calculateur marge",pos:"br",st:"surface",ic:"calc",badge:true};const icF={bolt:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',plus:'<path d="M12 5v14M5 12h14"/>',compass:'<circle cx="12" cy="12" r="9"/><polygon points="15.5 8.5 13.5 13.5 8.5 15.5 10.5 10.5"/>',grid:'<rect x="4" y="4" width="6" height="6" rx="1.2"/><rect x="14" y="4" width="6" height="6" rx="1.2"/><rect x="4" y="14" width="6" height="6" rx="1.2"/><rect x="14" y="14" width="6" height="6" rx="1.2"/>',up:'<path d="M12 19V5M6 11l6-6 6 6"/>'};const icO={calc:'<rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="11" x2="10" y2="11"/><line x1="14" y1="11" x2="16" y2="11"/><line x1="8" y1="15" x2="10" y2="15"/><line x1="14" y1="15" x2="16" y2="15"/>',percent:'<line x1="19" y1="5" x2="5" y2="19"/><circle cx="7" cy="7" r="2.2"/><circle cx="17" cy="17" r="2.2"/>',trend:'<path d="M3 17l6-6 4 4 7-8"/><path d="M15 7h5v5"/>',wallet:'<path d="M3 7a2 2 0 0 1 2-2h14v4H5a2 2 0 0 0-2 2z"/><path d="M3 7v10a2 2 0 0 0 2 2h15V9H5"/><circle cx="16.5" cy="14" r="1"/>'};const same=(f.on&&o.scope!=="off"&&f.pos!=="free"&&f.pos===o.pos);const posSt=(pos,stack)=>{if(pos==="free")return"left:50%;top:50%;transform:translate(-50%,-50%)";const v=pos[0]==="t"?"top:"+(stack?60:10)+"px":"bottom:"+(stack?60:10)+"px";const h=pos[1]==="l"?"left:10px":"right:10px";return v+";"+h};const qHtml=f.on?`<span class="st-fab-pvbtn is-qfab st-${esc(f.st)}${f.disp==="icon_text"?" has-txt":""}" style="${posSt(f.pos,false)};border-radius:var(--qfab-r,12px);opacity:var(--qfab-o,1)"><svg viewBox="0 0 24 24" aria-hidden="true">${icF[f.ic]||icF.bolt}</svg>${f.disp==="icon_text"?`<span>${esc(f.lbl)}</span>`:""}</span>`:"";const oTxt=o.disp==="icon_text"?`<span>${esc(o.lbl)}</span>`:o.disp==="icon_net"?`<span>+185 000 Ar</span>`:"";const oHtml=o.scope!=="off"?`<span class="st-fab-pvbtn is-omc st-${esc(o.st)}${oTxt?" has-txt":""}" style="${posSt(o.pos,same)};border-radius:var(--omc-btn-r,11px);opacity:var(--omc-btn-o,1)"><svg viewBox="0 0 24 24" aria-hidden="true">${icO[o.ic]||icO.calc}</svg>${oTxt}${o.badge?'<i class="omc-pv-dot" aria-hidden="true"></i>':""}</span>`:"";return`<div class="st-pv"><span class="st-ttl">${T("Aperçu des boutons flottants")}</span><div class="st-fab-stage" aria-hidden="true"><div class="st-fab-hdr"><span>${esc(window.__brandLabel?window.__brandLabel():"Gros Grains")}</span><i></i></div><div class="st-fab-grid"><i></i><i></i></div>${qHtml}${oHtml}</div><p class="st-nv-hint mut">${esc(T(f.pos==="free"||o.pos==="free"?"Mode libre actif : maintenez et glissez le bouton directement sur l’écran.":"Survolez les boutons à l’écran pour consulter leurs raccourcis et l’indicateur de marge."))}</p></div>`},
+fab:()=>{const c=window.__getFloatingBtnsCfg?window.__getFloatingBtnsCfg():null;const f=c?c.fab:{on:true,pos:"tr",disp:"icon",lbl:"Actions",st:"accent",ic:"bolt"};const o=c?c.omc:{on:true,scope:"ops",disp:"icon",lbl:"Calculateur de marge",pos:"br",drag:false,st:"surface",ic:"calc",badge:true};const icF={bolt:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',plus:'<path d="M12 5v14M5 12h14"/>',compass:'<circle cx="12" cy="12" r="9"/><polygon points="15.5 8.5 13.5 13.5 8.5 15.5 10.5 10.5"/>',grid:'<rect x="4" y="4" width="6" height="6" rx="1.2"/><rect x="14" y="4" width="6" height="6" rx="1.2"/><rect x="4" y="14" width="6" height="6" rx="1.2"/><rect x="14" y="14" width="6" height="6" rx="1.2"/>',up:'<path d="M12 19V5M6 11l6-6 6 6"/>'};const icO={calc:'<rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="11" x2="10" y2="11"/><line x1="14" y1="11" x2="16" y2="11"/><line x1="8" y1="15" x2="10" y2="15"/><line x1="14" y1="15" x2="16" y2="15"/>',percent:'<line x1="19" y1="5" x2="5" y2="19"/><circle cx="7" cy="7" r="2.2"/><circle cx="17" cy="17" r="2.2"/>',trend:'<path d="M3 17l6-6 4 4 7-8"/><path d="M15 7h5v5"/>',wallet:'<path d="M3 7a2 2 0 0 1 2-2h14v4H5a2 2 0 0 0-2 2z"/><path d="M3 7v10a2 2 0 0 0 2 2h15V9H5"/><circle cx="16.5" cy="14" r="1"/>'};const oShow=o.on!==false&&o.scope!=="off";const same=(f.on&&oShow&&f.pos!=="free"&&f.pos===o.pos);const posSt=(pos,stack)=>{if(pos==="free")return"left:50%;top:50%;transform:translate(-50%,-50%)";const v=pos[0]==="t"?"top:"+(stack?60:10)+"px":"bottom:"+(stack?60:10)+"px";const h=pos[1]==="l"?"left:10px":"right:10px";return v+";"+h};const qHtml=f.on?`<span class="st-fab-pvbtn is-qfab st-${esc(f.st)}${f.disp==="icon_text"?" has-txt":""}" style="${posSt(f.pos,false)};border-radius:var(--qfab-r,12px);opacity:var(--qfab-o,1)"><svg viewBox="0 0 24 24" aria-hidden="true">${icF[f.ic]||icF.bolt}</svg>${f.disp==="icon_text"?`<span>${esc(f.lbl)}</span>`:""}</span>`:"";const oTxt=o.disp==="icon_text"?`<span>${esc(o.lbl)}</span>`:o.disp==="icon_net"?`<span>+185 000 Ar</span>`:"";const oHtml=oShow?`<span class="st-fab-pvbtn is-omc st-${esc(o.st)}${oTxt?" has-txt":""}" style="${posSt(o.pos,same)};border-radius:var(--omc-btn-r,11px);opacity:var(--omc-btn-o,1)"><svg viewBox="0 0 24 24" aria-hidden="true">${icO[o.ic]||icO.calc}</svg>${oTxt}${o.badge?'<i class="omc-pv-dot" aria-hidden="true"></i>':""}</span>`:"";return`<div class="st-pv"><span class="st-ttl">${T("Aperçu des boutons flottants")}</span><div class="st-fab-stage" aria-hidden="true"><div class="st-fab-hdr"><span>${esc(window.__brandLabel?window.__brandLabel():"Gros Grains")}</span><i></i></div><div class="st-fab-grid"><i></i><i></i></div>${qHtml}${oHtml}</div><p class="st-nv-hint mut">${esc(T(f.pos==="free"||o.pos==="free"||o.drag?"Mode libre actif : maintenez et glissez le bouton directement sur l’écran.":"Survolez les boutons à l’écran pour consulter leurs raccourcis et l’indicateur de marge."))}</p></div>`},
+tip:()=>{const tc=window.__getTooltipCfg?window.__getTooltipCfg():{on:true,disp:"icon",delay:110,dur:0,anim:"fade",pos:"auto",fs:12.5,mw:350,detail:"detailed"};const fc=window.__getFloatingBtnsCfg?window.__getFloatingBtnsCfg().omc:{on:true,disp:"icon",lbl:"Calculateur de marge",pos:"br",drag:false,st:"surface",ic:"calc",sz:42,o:100,badge:true,pages:["ord","mt"]};const posLbl={auto:"Automatique",top:"Haut",bottom:"Bas",left:"Gauche",right:"Droite"}[tc.pos]||"Automatique";const animLbl={none:"Aucune",fade:"Fondu",slide:"Glissement"}[tc.anim]||"Fondu";const durLbl=tc.dur>0?(Math.round(tc.dur/100)/10).toLocaleString("fr-FR")+" s":"Tant que survolé/actif";const icO={calc:'<rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="11" x2="10" y2="11"/><line x1="14" y1="11" x2="16" y2="11"/><line x1="8" y1="15" x2="10" y2="15"/><line x1="14" y1="15" x2="16" y2="15"/>',percent:'<line x1="19" y1="5" x2="5" y2="19"/><circle cx="7" cy="7" r="2.2"/><circle cx="17" cy="17" r="2.2"/>',trend:'<path d="M3 17l6-6 4 4 7-8"/><path d="M15 7h5v5"/>',wallet:'<path d="M3 7a2 2 0 0 1 2-2h14v4H5a2 2 0 0 0-2 2z"/><path d="M3 7v10a2 2 0 0 0 2 2h15V9H5"/><circle cx="16.5" cy="14" r="1"/>'};const cornerPos=(pos)=>{if(pos==="free")return"left:50%;top:50%;transform:translate(-50%,-50%)";return(pos[0]==="t"?"top:10px":"bottom:10px")+";"+(pos[1]==="l"?"left:10px":"right:10px")};const oTxt=fc.disp==="icon_text"?`<span>${esc(fc.lbl)}</span>`:fc.disp==="icon_net"?`<span>+185 000 Ar</span>`:"";const tipCard=tc.on?`<div class="app-tip app-tip-card st-tip-pvcard" data-anim="${esc(tc.anim)}"><div class="app-tip-hd"><strong>${esc(T("Poids net disponible"))}</strong><span class="app-tip-badge">${esc(T(tc.detail==="short"?"Court":"Détaillé"))}</span></div><p class="app-tip-desc">${esc(T("Poids utilisable après déduction de la freinte et des pertes."))}</p>${tc.detail==="detailed"?`<div class="app-tip-box"><div class="app-tip-k">${esc(T("Formule"))}</div><div class="app-tip-v">${esc("max(0, Poids reçu − Freinte − Pertes)")}</div></div><div class="app-tip-box"><div class="app-tip-k">${esc(T("Exemple"))}</div><div class="app-tip-v">${esc("6 800 − 200 − 100 = 6 500 kg")}</div></div>`:""}</div>`:`<div class="st-tip-offnote">${esc(T("Toutes les infobulles sont désactivées."))}</div>`;const dotPv=tc.on?`<button type="button" class="ui-help-dot" data-tip-pv-test="1" data-help-lbl="${esc(T("Aide"))}" aria-label="${esc(T("Tester l’infobulle"))}">?</button>`:`<span class="st-tip-mutedpill">${esc(T("Masquée"))}</span>`;const omcPv=fc.on?`<span class="st-fab-pvbtn is-omc st-${esc(fc.st)}${oTxt?" has-txt":""}" style="${cornerPos(fc.pos)};border-radius:var(--omc-btn-r,11px);opacity:var(--omc-btn-o,1);width:${oTxt?"auto":Math.round(fc.sz*0.72)+"px"};height:${Math.round(fc.sz*0.72)}px"><svg style="width:${Math.round(fc.sz*0.34)}px;height:${Math.round(fc.sz*0.34)}px" viewBox="0 0 24 24" aria-hidden="true">${icO[fc.ic]||icO.calc}</svg>${oTxt}${fc.badge?'<i class="omc-pv-dot" aria-hidden="true"></i>':""}</span>${fc.disp==="icon"?`<span class="st-tip-hoverhint" style="${fc.pos[0]==="t"?"top:48px":"bottom:48px"};${fc.pos[1]==="l"?"left:10px":"right:10px"}">${esc(T("Calculateur de marge"))}</span>`:""}`:`<span class="st-tip-stageoff">${esc(T("Bouton masqué"))}</span>`;const pageCount=Array.isArray(fc.pages)?fc.pages.length:0;const pageSummary=fc.scope==="all"?T("Toutes les pages"):pageCount+" "+(pageCount>1?T("pages sélectionnées"):T("page sélectionnée"));return`<div class="st-tip-pvg"><div class="st-pv"><span class="st-ttl">${T("Aperçu des infobulles")}</span><div class="st-mini st-tip-pvbox"><div class="st-tip-pvbar"><span>${esc(T("Poids net disponible"))}</span>${dotPv}<button type="button" class="btn g s" data-tip-pv-test="1"${tc.on?"":' disabled aria-disabled="true"'}>${esc(T("Tester"))}</button></div><div class="st-tip-meta"><span>${esc(posLbl)}</span><span>${tc.delay} ms</span><span>${esc(durLbl)}</span><span>${esc(animLbl)}</span></div>${tipCard}</div></div><div class="st-pv"><span class="st-ttl">${T("Aperçu du calculateur de marge")}</span><div class="st-fab-stage st-tip-omcstage" aria-hidden="true"><div class="st-fab-hdr"><span>${esc(pageSummary)}</span><i></i></div><div class="st-fab-grid"><i></i><i></i></div>${omcPv}</div><p class="st-nv-hint mut">${esc(fc.drag?T("Déplacement libre activé : glissez-déposez le bouton sur l’écran."):T("Maintenez ou survolez le bouton pour ouvrir l’infobulle « Calculateur de marge »."))}</p></div></div>`},
 bk:()=>pv("Aperçu de l’arrière-plan",bkMini()),
 ap:()=>pv("Aperçu des couleurs",`<div class="st-row"><button type="button" class="btn s" tabindex="-1">${T("Bouton")}</button><a href="#" tabindex="-1">${T("Lien")}</a><span class="st-badge">3</span><span class="st-dot" style="background:var(--ac)"></span></div><div class="st-prog"><i></i></div>`),
 ty:()=>pv("Aperçu de la typographie",`<h4 style="margin:0 0 4px">${T("Titre d’exemple")}</h4><p style="margin:0 0 8px">${T("Ceci est un paragraphe d’exemple pour juger la lisibilité du texte.")}</p><button type="button" class="btn s" tabindex="-1">${T("Bouton")}</button>`),
@@ -4432,6 +4489,7 @@ Object.assign(TR,{"Plein écran":["Sehatra feno","Full screen"],"Quitter le plei
 Object.assign(TR,{"Background":["Fototra","Background"],"Halos de couleur et comportement de l’arrière-plan.":["Hazavana misy loko sy fiasan’ny fototra.","Color glows and background behavior."],"Afficher les halos de couleur":["Aseho ny hazavana misy loko","Show color glows"],"Arrière-plan fixe lors du défilement":["Fototra raikitra rehefa mihodina","Fixed background while scrolling"],"Halo 1 (haut-droite)":["Hazavana 1 (ambony havanana)","Glow 1 (top right)"],"Halo 2 (bas-gauche)":["Hazavana 2 (ambany havia)","Glow 2 (bottom left)"],"Couleur du halo":["Lokon’ny hazavana","Glow color"],"Intensité":["Hatanjahana","Intensity"],"Position horizontale":["Toerana marindrano","Horizontal position"],"Position verticale":["Toerana mitsangana","Vertical position"],"Largeur du halo":["Sakan’ny hazavana","Glow width"],"Hauteur du halo":["Haavon’ny hazavana","Glow height"],"Étendue du dégradé":["Fanitarana ny dégradé","Gradient spread"],"Aperçu de l’arrière-plan":["Topimaso ny fototra","Background preview"],"Rétablir l’arrière-plan par défaut":["Averina ny fototra tany am-boalohany","Restore default background"]});
 Object.assign(TR,{"Logo et marque":["Logo sy marika","Logo and brand"],"Personnalisez le logo, la marque et l’intitulé.":["Amboary ny logo, ny marika ary ny lohateny kely.","Customize the logo, brand and subtitle."],"Aperçu du logo et de la marque":["Topimaso ny logo sy ny marika","Logo and brand preview"],"Logo":["Logo","Logo"],"Afficher le logo":["Aseho ny logo","Show logo"],"Afficher aussi le logo dans l’en-tête":["Aseho eo amin’ny loha-pejy koa ny logo","Also show logo in header"],"Icône ou image du logo":["Sary na logo","Logo icon or image"],"Image personnalisée du logo":["Sary manokana ho an’ny logo","Custom logo image"],"Choisir une image":["Hisafidy sary","Choose image"],"Supprimer l’image":["Fafao ny sary","Remove image"],"Couleur de fond du logo":["Lokon’ny fototry ny logo","Logo background color"],"Couleur de l’icône du logo":["Lokon’ny sary ao anatin’ny logo","Logo icon color"],"Taille du logo":["Haben’ny logo","Logo size"],"Rayon des coins du logo":["Fiolahan’ny zoron’ny logo","Logo corner radius"],"Marque":["Marika","Brand"],"Afficher la marque":["Aseho ny marika","Show brand"],"Intitulé":["Lohateny kely","Subtitle"],"Afficher l’intitulé":["Aseho ny lohateny kely","Show subtitle"],"Couleur de l’intitulé":["Lokon’ny lohateny kely","Subtitle color"],"Taille de l’intitulé":["Haben’ny lohateny kely","Subtitle size"],"Graisse de l’intitulé":["Hatevin’ny lohateny kely","Subtitle weight"],"Intitulé dans le header":["Lohateny kely ao amin’ny loha-pejy","Header subtitle"],"Affichage du titre dans le header":["Fampisehoana ny lohateny ao amin’ny loha-pejy","Header title visibility"],"Automatique (mobile et avec logo d’en-tête)":["Ho azy (finday sy miaraka amin’ny logo)","Automatic (mobile & with header logo)"],"Toujours afficher dans le header":["Aseho foana ao amin’ny loha-pejy","Always show in header"],"Masquer dans le header":["Afeno ao amin’ny loha-pejy","Hide in header"],"Position de l’intitulé dans le header":["Toeran’ny lohateny kely ao amin’ny loha-pejy","Position in header"],"À côté de la marque":["Eo anilan’ny marika","Next to brand"],"Avant la marque":["Alohan’ny marika","Before brand"],"Sous la marque":["Eo ambanin’ny marika","Below brand"],"Afficher uniquement l’intitulé":["Lohateny kely ihany no aseho","Show subtitle only"],"Masquer l’intitulé dans le header":["Afeno ny lohateny kely ao amin’ny loha-pejy","Hide subtitle in header"],"Intitulé spécifique au header (optionnel)":["Lohateny kely manokana ho an’ny loha-pejy (tsy voatery)","Header-specific subtitle (optional)"],"Séparateur avec la marque":["Mpanasaraka amin’ny marika","Separator with brand"],"Tiret ( — )":["Tsipika ( — )","Dash ( — )"],"Point médian ( · )":["Teboka afovoany ( · )","Middle dot ( · )"],"Barre verticale ( | )":["Tsipika mijoro ( | )","Vertical bar ( | )"],"Puce ( • )":["Teboka ( • )","Bullet ( • )"],"Deux-points ( : )":["Teboka roa ( : )","Colon ( : )"],"Espace simple":["Elanelana tsotra","Single space"],"Style de l’intitulé":["Endriky ny lohateny kely","Subtitle style"],"Texte simple":["Soratra tsotra","Plain text"],"Étiquette discrète":["Marika malefaka","Subtle tag"],"Étiquette colorée":["Marika misy loko","Accent tag"],"Couleur de fond de l’intitulé":["Lokon’ny fototry ny lohateny kely","Subtitle background color"],"Rayon des coins de l’étiquette":["Fiolahan’ny zoron’ny marika","Tag corner radius"],"Casse du texte":["Endrika litera","Text case"],"Majuscules":["Litera lehibe","Uppercase"],"Capitale initiale":["Litera voalohany lehibe","Capitalize"],"Italique":["Mandry","Italic"],"Opacité de l’intitulé":["Fahamaintsin’ny lohateny kely","Subtitle opacity"],"Sous-titre du header":["Zana-lohateny ao amin’ny loha-pejy","Header tagline"],"Afficher le sous-titre descriptif":["Aseho ny zana-lohateny fanazavana","Show descriptive tagline"],"Sous-titre affiché":["Zana-lohateny aseho","Displayed tagline"],"Couleur du sous-titre":["Lokon’ny zana-lohateny","Tagline color"],"Taille du sous-titre":["Haben’ny zana-lohateny","Tagline size"],"Aucun texte affiché":["Tsy misy soratra aseho","No text displayed"],"Réinitialiser le logo et la marque":["Averina amin’ny teo aloha ny logo sy ny marika","Reset logo and brand"]});
 Object.assign(TR,{"Taille du logo (px)":["Haben’ny logo (px)","Logo size (px)"],"Annuler":["Foano","Cancel"],"Confirmer ?":["Hamafisina ?","Confirm?"],"Chargement du logo…":["Mampiditra ny logo…","Loading logo…"],"Traitement d’image indisponible.":["Tsy afaka manamboatra sary.","Image processing unavailable."],"Image non prise en charge.":["Sary tsy ekena.","Unsupported image."],"Sélectionnez un fichier image valide.":["Misafidiana sary manan-kery.","Select a valid image file."],"Impossible de lire le fichier.":["Tsy afaka mamaky ny rakitra.","Unable to read file."],"Image vide.":["Sary foana.","Empty image."],"Erreur de traitement.":["Hadisoana teo am-panodinana.","Processing error."],"Impossible d’enregistrer cette image.":["Tsy afaka mitahiry io sary io.","Unable to save this image."],"Logo enregistré.":["Voatahiry ny logo.","Logo saved."],"Image supprimée.":["Voafafa ny sary.","Image removed."],"Thème supprimé.":["Voafafa ny lohahevitra.","Theme deleted."],"Thème renommé.":["Voaray ny anarana vaovao.","Theme renamed."],"Thème appliqué.":["Ampiharina ny lohahevitra.","Theme applied."],"Thème enregistré dans « Mes thèmes ».":["Voatahiry ao amin’ny « Ny lohahevitra nataoko ».","Theme saved to « My themes »."],"Préférences enregistrées.":["Voatahiry ny fanamboarana.","Preferences saved."],"Modifications enregistrées (ce thème existe déjà dans « Mes thèmes »).":["Voatahiry ny fanovana (efa ao amin’ny « Ny lohahevitra nataoko » io lohahevitra io).","Changes saved (this theme already exists in « My themes »)."],"Modifications annulées.":["Nofoanana ny fanovana.","Changes discarded."],"Paramètres réinitialisés par défaut.":["Naverina tamin’ny teo aloha ny fanamboarana.","Settings reset to defaults."],"Séparateurs ajustés pour éviter les doublons.":["Nahitsy ny mpanasaraka mba tsy hitovy.","Separators adjusted to avoid duplicates."],"Impossible d’enregistrer les préférences (stockage plein).":["Tsy afaka mitahiry ny fanamboarana (feno ny fitahirizana).","Unable to save preferences (storage full)."],"Cliquez à nouveau pour réinitialiser tous les paramètres.":["Tsindrio indray raha hamerina ny fanamboarana rehetra.","Click again to confirm full reset."],"Cliquez à nouveau sur Supprimer pour confirmer la suppression.":["Tsindrio indray raha hamafa ny lohahevitra.","Click Delete again to confirm removal."],"Couleurs réinitialisées par défaut.":["Naverina ny loko tany am-boalohany.","Default colors restored."],"Position du bouton réinitialisée.":["Naverina ny toeran’ny bokotra.","Button position reset."],"Arrière-plan réinitialisé.":["Naverina ny fototra.","Background reset."],"Logo et marque réinitialisés.":["Naverina ny logo sy ny marika.","Logo and brand reset."],"Conteneur du bouton réinitialisé.":["Naverina ny fototry ny bokotra.","Button container reset."],"Barre d’actions":["Baran’ny hetsika","Action bar"],"Activation et position":["Fampandehanana sy toerana","Activation and position"],"Activer la barre d’actions":["Ampandehano ny baran’ny hetsika","Enable action bar"],"Position de la barre":["Toeran’ny bara","Bar position"],"Typographie des boutons":["Soratry ny bokotra","Button typography"],"Police des boutons":["Karazan-tsoratry ny bokotra","Button font"],"Fond du conteneur des boutons":["Fototry ny boaty misy bokotra","Button container background"],"Couleur de fond du conteneur":["Lokon’ny fototry ny boaty","Container background color"],"Transparence du fond":["Fangaraharan’ny fototra","Background transparency"],"Flou d’arrière-plan (blur)":["Fanalefahana ny fototra (blur)","Background blur"],"Réinitialiser la barre d’actions":["Averina ny baran’ny hetsika","Reset action bar"],"Barre d’actions réinitialisée.":["Naverina ny baran’ny hetsika.","Action bar reset."],"Aperçu de la barre d’actions":["Topimaso ny baran’ny hetsika","Action bar preview"],"Détail · Riz":["Antsipiriany · Vary","Detail · Rice"],"Barre d’actions désactivée : les panneaux s’ouvrent en fenêtres flottantes.":["Tsy mandeha ny baran’ny hetsika : misokatra ho varavarankely mitsingevana ny takelaka.","Action bar disabled: panels open as floating windows."],"Boutons flottants":["Bokotra mitsingevana","Floating buttons"],"Aperçu des boutons flottants":["Topimaso ny bokotra mitsingevana","Floating buttons preview"],"Réinitialiser le bouton rapide":["Avereno ny bokotra haingana","Reset quick button"],"Réinitialiser le bouton Calculateur marge":["Avereno ny bokotra Kajy tombony","Reset Margin Calculator button"],"Bouton rapide réinitialisé.":["Naverina ny bokotra haingana.","Quick button reset."],"Bouton Calculateur marge réinitialisé.":["Naverina ny bokotra Kajy tombony.","Margin Calculator button reset."],"Réinitialisation et restauration":["Famerenana sy famerenana tahiry","Reset and restore"],"Réinitialiser le site":["Avereno amin’ny zero ny tranokala","Reset site"],"Restaurer":["Avereno","Restore"],"Aucun point de restauration disponible.":["Tsy misy teboka famerenana azo ampiasaina.","No restore point available."],"Dernier point de restauration":["Teboka famerenana farany","Latest restore point"]});
+Object.assign(TR,{"Infobulles et calculateur de marge":["Fanazavana sy kajy tombony","Tooltips and margin calculator"],"Infobulles (tooltips)":["Fanazavana (tooltips)","Tooltips"],"Activer toutes les infobulles":["Ampandehano ny fanazavana rehetra","Enable all tooltips"],"Icône seule (titre au survol, focus ou tap)":["Kisary ihany (lohateny rehefa lalovana, focus na tap)","Icon only (title on hover, focus or tap)"],"Icône avec texte (? Aide)":["Kisary sy soratra (? Fanampiana)","Icon with text (? Help)"],"Délai d’apparition":["Fotoana fiandrasana","Appearance delay"],"Durée d’affichage (0 = tant que survolé/actif)":["Faharetan’ny fisehoana (0 = mandra-piala)","Display duration (0 = while hovered/active)"],"Aucune":["Tsy misy","None"],"Fondu":["Fanjary malefaka","Fade"],"Glissement":["Fikosohana","Slide"],"Position préférée":["Toerana tiana","Preferred position"],"Automatique":["Ho azy","Auto"],"Haut":["Ambony","Top"],"Bas":["Ambany","Bottom"],"Gauche":["Havia","Left"],"Droite":["Havanana","Right"],"Largeur maximale":["Sakany farany ambony","Max width"],"Niveau de détail":["Haavon’ny antsipiriany","Detail level"],"Court (résumé rapide)":["Fohy (famintinana haingana)","Short (quick summary)"],"Détaillé (formule, exemple et règle)":["Amin’ny antsipiriany (raikipohy, ohatra sy fitsipika)","Detailed (formula, example and rule)"],"Réinitialiser les infobulles":["Avereno ny fanazavana","Reset tooltips"],"Infobulles réinitialisées.":["Naverina ny fanazavana.","Tooltips reset."],"Calculateur de marge flottant":["Kajy tombony mitsingevana","Floating margin calculator"],"Afficher le calculateur de marge flottant":["Aseho ny kajy tombony mitsingevana","Show floating margin calculator"],"Icône seule (titre « Calculateur de marge » au survol)":["Kisary ihany (lohateny « Kajy tombony » rehefa lalovana)","Icon only (« Margin calculator » title on hover)"],"Bouton avec texte":["Bokotra misy soratra","Button with text"],"Texte du bouton":["Soratry ny bokotra","Button text"],"Taille de l’icône et du bouton":["Haben’ny kisary sy bokotra","Icon and button size"],"Rendre déplaçable librement (glisser-déposer)":["Azo afindra malalaka (tarihina)","Make freely draggable (drag and drop)"],"Pages où afficher le bouton":["Pejy hanehoana ny bokotra","Pages where button appears"],"Opérations":["Asa","Operations"],"Toutes les pages":["Pejy rehetra","All pages"],"Aperçu des infobulles":["Topimaso ny fanazavana","Tooltips preview"],"Aperçu du calculateur de marge":["Topimaso ny kajy tombony","Margin calculator preview"],"Poids net disponible":["Lanja madio azo ampiasaina","Available net weight"],"Tester":["Andramo","Test"],"Tester l’infobulle":["Andramo ny fanazavana","Test tooltip"],"Aide":["Fanampiana","Help"],"Masquée":["Nafenina","Hidden"],"Bouton masqué":["Bokotra nafenina","Button hidden"],"Toutes les infobulles sont désactivées.":["Najanona avokoa ny fanazavana rehetra.","All tooltips are disabled."],"Déplacement libre activé : glissez-déposez le bouton sur l’écran.":["Fandefasana malalaka mandeha : tariho eo amin’ny efijery ny bokotra.","Free drag enabled: drag and drop the button on screen."],"Maintenez ou survolez le bouton pour ouvrir l’infobulle « Calculateur de marge ».":["Tazony na lalovy ny bokotra hanokafana ny fanazavana « Kajy tombony ».","Hold or hover the button to open the « Margin calculator » tooltip."],"Calculateur de marge":["Kajy tombony","Margin calculator"],"Sélection de pages personnalisée":["Safidy pejy manokana","Custom page selection"],"pages sélectionnées":["pejy voafidy","selected pages"],"page sélectionnée":["pejy voafidy","selected page"],"Configurez le comportement, l’apparence et le niveau de détail des infobulles ainsi que l’affichage et la position du calculateur de marge flottant.":["Amboary ny fiasa, endrika ary antsipirian’ny fanazavana miaraka amin’ny kajy tombony mitsingevana.","Configure tooltip behavior, appearance and detail level as well as floating margin calculator visibility and position."],"Libre (déplaçable)":["Malalaka (azo afindra)","Free (draggable)"]});
 const TNAME="Mon thème",snapOf=src=>{const o={};Object.keys(D).forEach(k=>{if(k!="win"&&k!="themes"&&k!="prv")o[k]=src[k]});return o};
 let openSnap=null,stMsg={text:"",tone:""},stMsgTimer=0,rsArmed=false,rsTimer=0,delArm=null,delTimer=0,logoErr="";
 function setStStatus(text,tone="",ms=4500){
@@ -4500,7 +4558,7 @@ function renameTheme(e){
 function thList(){const L_=P.themes||[];if(!L_.length)return"";const cur=JSON.stringify(snapOf(P)),pd=appDef("--p")||"#5B5CE6",ad=appDef("--ac")||"#FF8A5B";
  return`<h4 class="st-h">${T("Mes thèmes")}</h4><div class="st-thl">${L_.map(t=>{const on=JSON.stringify(t.s)==cur,arm=delArm===t.id;return`<div class="st-th${on?" on":""}"><span class="st-thc" aria-hidden="true"><i style="background:${esc(t.s.ap_p||pd)}"></i><i style="background:${esc(t.s.ap_ac||ad)}"></i></span><input type="text" class="st-tn" data-tn="${esc(t.id)}" value="${esc(t.name)}" maxlength="40" aria-label="${esc(T("Renommer le thème"))}">${on?`<span class="st-on">✓ ${T("Actif")}</span>`:`<button type="button" class="btn g s" data-thm="${esc(t.id)}">${T("Appliquer")}</button>`}<button type="button" class="btn g s ${arm?"":"ibt "}st-del" data-thd="${esc(t.id)}"${arm?' data-arm="1"':""} aria-label="${esc(arm?T("Confirmer ?"):T("Supprimer le thème"))}">${arm?esc(T("Confirmer ?")):'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>'}</button></div>`}).join("")}</div>`}
 function csHtml(){const a=(window.__acct&&window.__acct())||{},rp=(window.__resetPointInfo&&window.__resetPointInfo())||null,cm=!!P.consultMode,lk=cm?' disabled aria-disabled="true"':"";return`<div class="st-cs"><div class="st-cs-consult${cm?" is-on":""}"><div class="st-cs-consult-top"><div><h4 class="st-h" style="margin:0 0 4px;padding:0;border:0">${T("Mode Consultation (Lecture seule)")}</h4><p class="mut" style="margin:0">${T("Verrouille toute création, modification ou suppression de données pour consulter l’application en sécurité dans un environnement public ou partagé.")}</p></div><label class="st-cs-toggle" for="cs-consult-mode"><input id="cs-consult-mode" type="checkbox" data-k="consultMode"${cm?" checked":""}><span>${T(cm?"Activé":"Désactivé")}</span></label></div>${cm?`<div class="st-cs-consult-note" role="status">${T("Lecture seule active : l’ajout, la modification, la suppression, les encaissements et la réinitialisation sont bloqués. Les filtres, recherches, simulateurs et exports restent disponibles.")}</div>`:""}</div><h4 class="st-h">${T("Code de sécurité")}</h4><p class="mut">${T("Le code est demandé pour restaurer une sauvegarde, supprimer des données, modifier un rôle ou passer sur un compte administrateur.")}</p>${a.admin?`<button type="button" class="btn s" data-a="pin"${lk}>${T("Changer le code de sécurité")}</button>`:`<p class="mut">${T("Réservé aux administrateurs.")}</p>`}<h4 class="st-h">${T("Compte")}</h4><p>${esc(a.name||T("Non défini"))}${a.role?" · "+esc(a.role):""}</p><button type="button" class="btn g s" id="cs-user"${lk}>${T("Changer d’utilisateur")}</button><h4 class="st-h">${T("Sauvegarde")}</h4><p class="mut">${T("Enregistrez et restaurez rapidement vos données en local via localStorage, ou copiez-les pour les conserver hors de l’appareil.")}</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn s" data-a="qbk">${T("Sauvegarde & restauration rapide")}</button><button type="button" class="btn g s" data-a="bk"${lk}>${T("Copier / coller JSON")}</button></div><h4 class="st-h">${T("Réinitialisation et restauration")}</h4><div class="st-cs-reset"><p class="mut" style="margin:0">Vide les <b>stocks, commandes, livraisons, encaissements, l’historique d’audit et la trésorerie</b>. Un point de restauration est créé automatiquement juste avant la suppression.</p><div class="st-cs-rp">${rp?`<strong>${T("Dernier point de restauration")} : ${esc(rp.when)}</strong><small>${esc(rp.summary)}${rp.by?" · "+esc(rp.by):""}</small>`:`<span>${T("Aucun point de restauration disponible.")}</span>`}</div><div class="st-cs-acts"><button type="button" class="btn d s" id="cs-reset-site" data-a="siteReset"${lk}>${T("Réinitialiser le site")}</button><button type="button" class="btn g s" id="cs-restore-site" data-a="siteRestore"${rp&&!cm?"":' disabled aria-disabled="true"'}>${T("Restaurer")}</button></div></div></div>`}
-const ctl=c=>{if(c[0]=="toastSound")return window.__stToastSoundPanel?window.__stToastSoundPanel():"";if(c[0]=="emailAlerts")return window.__stEmailNotifPanel?window.__stEmailNotifPanel():"";if(c[0]=="cs")return csHtml();if(c[0]=="sbfr"){let hasPos=false;try{hasPos=!!localStorage.getItem("jcgs.sbPos")}catch(e){}return sbFree(P)||hasPos?`<div class="st-k" style="margin:6px 0 4px"><button type="button" class="btn g s" data-sbfr="1">${T("Rétablir la position flottante")}</button></div><p class="mut" style="margin:0 0 10px;font-size:12.5px">${T("Maintenez le clic ou le doigt sur n’importe quelle zone de la sidebar pour la déplacer librement sur tout l’écran.")}</p>`:""; }if(c[0]=="stbr")return`<div class="st-k" style="margin:8px 0 4px"><button type="button" class="btn g s" data-stbr="1">${T("Réinitialiser la barre d’actions")}</button></div>`;if(c[0]=="fabr")return`<div class="st-k" style="margin:8px 0 4px"><button type="button" class="btn g s" data-fabr="1">${T("Réinitialiser le bouton rapide")}</button></div>`;if(c[0]=="omcbr")return`<div class="st-k" style="margin:8px 0 4px"><button type="button" class="btn g s" data-omcbr="1">${T("Réinitialiser le bouton Calculateur marge")}</button></div>`;if(c[0]=="bkr")return`<div class="st-k" style="margin:2px 0 12px"><button type="button" class="btn g s" data-bkr="1">${T("Rétablir l’arrière-plan par défaut")}</button></div>`;if(c[0]=="brr")return`<div class="st-k" style="margin:10px 0 4px"><button type="button" class="btn g s" data-brr="1">${T("Réinitialiser le logo et la marque")}</button></div>`;if(c[0]=="logoimg"){if(P.br_logo_show===false)return"";return`<div class="st-logo-row"><span class="br-hlogo st-logo-thumb" aria-hidden="true">${brLogoInner(P)}</span><div class="st-logo-acts"><span class="st-logo-lbl">${T("Image personnalisée du logo")}</span><div class="st-logo-btns"><button type="button" class="btn g s" id="st-logo-pick">${T("Choisir une image")}</button>${P.br_logo_img?`<button type="button" class="btn g s" id="st-logo-del">${T("Supprimer l’image")}</button>`:""}</div>${logoErr?`<small class="st-logo-err" role="alert">${esc(logoErr)}</small>`:""}<input type="file" id="st-logo-file" accept="image/*" hidden></div></div>`}if(c[0]=="nvbr")return`<div class="st-k" style="margin:8px 0 4px"><button type="button" class="btn g s" data-nvbr="1">${T("Réinitialiser l’arrière-plan du conteneur")}</button></div>`;if(c[0]=="nvr")return P.nvp=="free"||localStorage.getItem("jcgs.nvgPos")?`<div class="st-k" style="margin:2px 0 12px"><button type="button" class="btn g s" data-nvr="1">${T("Rétablir la position par défaut (en bas à gauche)")}</button></div><p class="mut" style="margin:0 0 10px;font-size:12.5px">${T("Maintenez le clic sur n’importe quelle partie du bouton et glissez pour le positionner librement sur l’écran. Clic droit (ou flèches haut/bas) pour l’historique, Début pour réinitialiser.")}</p>`:"";if(c[0]=="h")return`<h4 class="st-h">${T(c[1])}</h4>`;
+const ctl=c=>{if(c[0]=="toastSound")return window.__stToastSoundPanel?window.__stToastSoundPanel():"";if(c[0]=="emailAlerts")return window.__stEmailNotifPanel?window.__stEmailNotifPanel():"";if(c[0]=="cs")return csHtml();if(c[0]=="sbfr"){let hasPos=false;try{hasPos=!!localStorage.getItem("jcgs.sbPos")}catch(e){}return sbFree(P)||hasPos?`<div class="st-k" style="margin:6px 0 4px"><button type="button" class="btn g s" data-sbfr="1">${T("Rétablir la position flottante")}</button></div><p class="mut" style="margin:0 0 10px;font-size:12.5px">${T("Maintenez le clic ou le doigt sur n’importe quelle zone de la sidebar pour la déplacer librement sur tout l’écran.")}</p>`:""; }if(c[0]=="stbr")return`<div class="st-k" style="margin:8px 0 4px"><button type="button" class="btn g s" data-stbr="1">${T("Réinitialiser la barre d’actions")}</button></div>`;if(c[0]=="fabr")return`<div class="st-k" style="margin:8px 0 4px"><button type="button" class="btn g s" data-fabr="1">${T("Réinitialiser le bouton rapide")}</button></div>`;if(c[0]=="tipr")return`<div class="st-k" style="margin:8px 0 4px"><button type="button" class="btn g s" data-tipr="1">${T("Réinitialiser les infobulles")}</button></div>`;if(c[0]=="omcPages"){if(P.omc_btn_on===false)return"";const sel=new Set(normOmcPages(P.omc_pages));return`<div class="st-omc-pages"><div class="st-omc-pages-hd"><span>${T("Pages où afficher le bouton")} <small class="mut">(${sel.size}/${OMC_PAGE_CHOICES.length})</small></span><div class="st-omc-pages-acts"><button type="button" class="btn g s" data-omc-pages-preset="ops">${T("Opérations")}</button><button type="button" class="btn g s" data-omc-pages-preset="all">${T("Toutes les pages")}</button><button type="button" class="btn g s" data-omc-pages-preset="none">${T("Aucune")}</button></div></div><div class="st-omc-pages-grid">${OMC_PAGE_CHOICES.map(([id,lbl])=>`<label class="st-omc-page-item"><input type="checkbox" data-omc-page="${esc(id)}"${sel.has(id)?" checked":""}><span>${esc(T(lbl))}</span></label>`).join("")}</div></div>`}if(c[0]=="omcbr")return`<div class="st-k" style="margin:8px 0 4px"><button type="button" class="btn g s" data-omcbr="1">${T("Réinitialiser le bouton Calculateur marge")}</button></div>`;if(c[0]=="bkr")return`<div class="st-k" style="margin:2px 0 12px"><button type="button" class="btn g s" data-bkr="1">${T("Rétablir l’arrière-plan par défaut")}</button></div>`;if(c[0]=="brr")return`<div class="st-k" style="margin:10px 0 4px"><button type="button" class="btn g s" data-brr="1">${T("Réinitialiser le logo et la marque")}</button></div>`;if(c[0]=="logoimg"){if(P.br_logo_show===false)return"";return`<div class="st-logo-row"><span class="br-hlogo st-logo-thumb" aria-hidden="true">${brLogoInner(P)}</span><div class="st-logo-acts"><span class="st-logo-lbl">${T("Image personnalisée du logo")}</span><div class="st-logo-btns"><button type="button" class="btn g s" id="st-logo-pick">${T("Choisir une image")}</button>${P.br_logo_img?`<button type="button" class="btn g s" id="st-logo-del">${T("Supprimer l’image")}</button>`:""}</div>${logoErr?`<small class="st-logo-err" role="alert">${esc(logoErr)}</small>`:""}<input type="file" id="st-logo-file" accept="image/*" hidden></div></div>`}if(c[0]=="nvbr")return`<div class="st-k" style="margin:8px 0 4px"><button type="button" class="btn g s" data-nvbr="1">${T("Réinitialiser l’arrière-plan du conteneur")}</button></div>`;if(c[0]=="nvr")return P.nvp=="free"||localStorage.getItem("jcgs.nvgPos")?`<div class="st-k" style="margin:2px 0 12px"><button type="button" class="btn g s" data-nvr="1">${T("Rétablir la position par défaut (en bas à gauche)")}</button></div><p class="mut" style="margin:0 0 10px;font-size:12.5px">${T("Maintenez le clic sur n’importe quelle partie du bouton et glissez pour le positionner librement sur l’écran. Clic droit (ou flèches haut/bas) pour l’historique, Début pour réinitialiser.")}</p>`:"";if(c[0]=="h")return`<h4 class="st-h">${T(c[1])}</h4>`;
  if(c[0]=="th")return thList();
  if(c[0]=="sb"||c[0]=="hd"){const lockSvg='<svg class="sbd-lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';const g=(lg,L,k,cx,pp)=>`<fieldset class="st-fs"><legend>${T(lg)}</legend><div class="sbd-grid${cx?" "+cx:" sbd-pos"}"${pp?` data-p="${pp}"`:""} role="radiogroup" aria-label="${esc(T(lg))}">${L.map(([id,n])=>{const isPos=k=="hdd"||k=="sbd";const occ=isPos&&((k=="hdd"&&sbSide(P)==id)||(k=="sbd"&&SB2[id]==P.hdd));const occMsg=k=="hdd"?"Déjà utilisée par le sidebar":"Déjà utilisée par le header";const occId=`sbd-occ-${k}-${id}`;const chk=P[k]==id&&!occ;return`<button type="button" role="radio" class="sbd" aria-checked="${chk}" tabindex="${chk?0:-1}" data-rk="${k}" data-rv="${id}"${occ?` disabled aria-disabled="true" data-occ="1" aria-describedby="${occId}" title="${esc(T(occMsg))}"`:""}><span class="sbt ${id}" aria-hidden="true"><i></i></span><small>${T(n)}</small>${occ?`<em class="sbd-occ" id="${occId}">${lockSvg}<span>${esc(T(occMsg))}</span></em>`:""}</button>`}).join("")}</div></fieldset>`;return c[0]=="hd"?g("Position du header",POS4,"hdd")+g("Style de header",SBSTY,"hds","sg",P.hdd):g("Position de la sidebar",SBPOS,"sbd")+g("Style de sidebar",SBSTY_SB,"sbs","sg",sbSide(P))}
  const[ty,k,lb,a,b,s,u,cd]=c,mn=(ty=="rm"||ty=="rmg")?a:0,f=typeof(ty[0]=="r"?cd:ty=="s"?c[4]:ty=="t"?c[5]:c[3])=="function"?(ty[0]=="r"?cd:ty=="s"?c[4]:ty=="t"?c[5]:c[3]):null;if(f&&!f())return"";const id="st_"+k;
@@ -4513,7 +4571,7 @@ const ctl=c=>{if(c[0]=="toastSound")return window.__stToastSoundPanel?window.__s
  if(ty=="t")return`<label for="${id}">${T(lb)}<input id="${id}" data-k="${k}" type="text" maxlength="${b||40}" placeholder="${esc(a||"")}" value="${esc(P[k]??"")}"></label>`;
  return`<label for="${id}">${T(lb)}<select id="${id}" data-k="${k}">${O(typeof c[3]=="function"?c[3]():c[3]).map(([v,t])=>`<option value="${esc(v)}"${String(P[k])==v?" selected":""}>${esc(T(t))}</option>`).join("")}</select></label>`};
 const pvt=()=>`<div class="st-ph"><i class="st-live" aria-hidden="true"></i><b>${T("Aperçu en direct")}</b><button type="button" class="btn g s st-pt" id="st-pt" aria-expanded="${!P.prv}" aria-controls="stp">${P.prv?"▸ ":"▾ "}${T(P.prv?"Afficher l’aperçu":"Réduire l’aperçu")}</button></div>`;
-const TDESC={ap:"Couleurs et thème de l’interface.",id:"Personnalisez le logo, la marque et l’intitulé.",ty:"Police, taille et lisibilité du texte.",ca:"Coins, bordures et ombres des cartes.",li:"Listes, densité et tableaux de l’application.",en:"En-tête, barre de navigation et sidebar.",fl:"Affichage, taille et position du filtre par genre et par produit.",nv:"Style, couleurs des boutons, arrière-plan du conteneur (dégradé, verre dépoli, motif, bordure, ombre, marges), application globale et emplacement.",st:"Activation par défaut, police des boutons, fond (couleur, transparence, flou) et position de la barre d’actions.",fab:"Personnalisez le bouton flottant rapide (haut-droite par défaut) et le bouton Calculateur marge (icône seule par défaut).",ct:"Contraste, focus et accessibilité.",no:"Sons et affichage des toasts et alertes, alertes automatiques par e-mail (stock bas et budgets), service SMS automatique, badges et notifications.",rg:"Langue, dates, nombres et devise.",cs:"Code de sécurité, compte, sauvegarde, réinitialisation et restauration.",bk:"Halos de couleur et comportement de l’arrière-plan."};
+const TDESC={ap:"Couleurs et thème de l’interface.",id:"Personnalisez le logo, la marque et l’intitulé.",ty:"Police, taille et lisibilité du texte.",ca:"Coins, bordures et ombres des cartes.",li:"Listes, densité et tableaux de l’application.",en:"En-tête, barre de navigation et sidebar.",fl:"Affichage, taille et position du filtre par genre et par produit.",nv:"Style, couleurs des boutons, arrière-plan du conteneur (dégradé, verre dépoli, motif, bordure, ombre, marges), application globale et emplacement.",st:"Activation par défaut, police des boutons, fond (couleur, transparence, flou) et position de la barre d’actions.",fab:"Personnalisez le bouton flottant rapide (haut-droite par défaut) et le bouton Calculateur marge (icône seule par défaut).",tip:"Configurez le comportement, l’apparence et le niveau de détail des infobulles ainsi que l’affichage et la position du calculateur de marge flottant.",ct:"Contraste, focus et accessibilité.",no:"Sons et affichage des toasts et alertes, alertes automatiques par e-mail (stock bas et budgets), service SMS automatique, badges et notifications.",rg:"Langue, dates, nombres et devise.",cs:"Code de sécurité, compte, sauvegarde, réinitialisation et restauration.",bk:"Halos de couleur et comportement de l’arrière-plan."};
 const hd=()=>`<div class="st-hd"><h3>${T((TABS.find(x=>x[0]==tab)||[0,""])[1])}</h3><p>${T(TDESC[tab]||"")}</p></div>`;
 const grpS=L=>{const o=[];let c=null;L.forEach(x=>{if(x[0]=="h"||!c){c=[];o.push(c)}c.push(x)});return o.map(g=>`<section class="st-sec">${g.map(ctl).join("")}</section>`).join("")};
 const body=()=>`<div id="stp" role="tabpanel" aria-labelledby="stt_${tab}" data-stab="${tab}">${hd()}<div class="st-prev${P.prv&&PV[tab]?" min":""}">${PV[tab]?pvt()+PV[tab]():""}</div>${grpS(CT[tab])}</div><div role="tablist" class="st-tabs" aria-label="${esc(T("Paramètres du site"))}">${TABS.map(([i,t])=>`<button type="button" role="tab" id="stt_${i}" aria-selected="${i==tab}" aria-controls="stp" data-stt="${i}" tabindex="${i==tab?0:-1}">${T(t)}</button>`).join("")}</div><div class="st-ft"><button type="button" class="btn g s" id="st-rs"${rsArmed?' data-arm="1"':""}>${T(rsArmed?"Confirmer ?":"Réinitialiser")}</button><button type="button" class="btn g s" id="st-cn">${T("Annuler")}</button><button type="button" class="btn s" id="st-sv">${T("Enregistrer")}</button><small class="mut" role="status"${stMsg.text?` data-tone="${esc(stMsg.tone||"ok")}"`:""}>${esc(stMsg.text||T("Les modifications sont appliquées automatiquement."))}</small></div>`;
@@ -4559,6 +4617,10 @@ function onChange(e){const t=e.target,k=t.dataset&&t.dataset.k;if(!k)return;let 
  if(k=="nfmt")[P.cths,P.cds]=NF[v];if(k=="cur"){P.cdec=v=="EUR"||v=="USD"?2:0;P.cpos=v=="EUR"||v=="USD"?"before":"after"}
  if((k=="cths"||k=="cds")&&P.cths===P.cds){if(k=="cths")P.cds=v==","?".":",";else P.cths=(v==","||v==".")?" ":",";setStStatus(T("Séparateurs ajustés pour éviter les doublons."),"wa",3500)}
  if(k=="den")Object.assign(P,DENS[v]);if(k=="tbd")Object.assign(P,TBD[v]);
+ if(k=="omc_btn_on"){const pg=normOmcPages(P.omc_pages);P.omc_btn_scope=v?(pg.length===OMC_ALL_PAGE_IDS.length?"all":(pg.length===2&&pg.includes("ord")&&pg.includes("mt")?"ops":"custom")):"off"}
+ if(k=="omc_btn_scope"){if(v==="off"){P.omc_btn_on=false}else{P.omc_btn_on=true;if(v==="ops")P.omc_pages=["ord","mt"];else if(v==="all")P.omc_pages=OMC_ALL_PAGE_IDS.slice()}}
+ if(k=="omc_btn_pos"){if(v==="free"){P.omc_btn_drag=true}else{try{localStorage.removeItem("jcgs.omcBtnPos")}catch(er){}}}
+ if(k=="omc_btn_drag"){if(!v&&P.omc_btn_pos==="free")P.omc_btn_pos="br"}
  if(t.type=="color"){const cg=t.closest(".color-swatches");if(cg)cg.querySelectorAll('[data-rk][aria-checked="true"]').forEach(el=>{el.setAttribute("aria-checked","false");el.tabIndex=-1});const s=t.closest(".swatch");if(s){s.style.setProperty("--swatch",v);s.classList.add("on")}const b=t.closest(".st-c")?.querySelector("[data-clr]");if(b)b.hidden=false}
  if(!save()){Object.assign(P,prev);setStStatus(T("Impossible d’enregistrer les préférences (stockage plein)."),"no");return}
  apply();if(REG.has(k))appRefresh();
@@ -4585,11 +4647,13 @@ function wire(){const h=WN.querySelector("#stwh");let st=null;
  const up=e=>{if(!st||e.pointerId!=st.id)return;st=null;save()};
  [h,...hs].forEach(el=>{el.addEventListener("pointermove",move);el.addEventListener("pointerup",up);el.addEventListener("pointercancel",up)});
  WN.addEventListener("pointerdown",()=>{if(typeof zRaise==="function")zRaise(WN);else{window.__winZ=Math.max(window.__winZ||75,75)+1;WN.style.zIndex=window.__winZ}},true);
- WN.addEventListener("input",onChange);WN.addEventListener("change",e=>{const f=e.target;if(f&&f.id=="st-logo-file"){const file=f.files&&f.files[0];if(!file)return;if(!window.__resizeImg){logoErr=T("Traitement d’image indisponible.");setStStatus(logoErr,"no");render("#st-logo-pick");return}logoErr="";setStStatus(T("Chargement du logo…"),"",0);const prevImg=P.br_logo_img,prevType=P.br_logo_type;window.__resizeImg(file,128,true,out=>{P.br_logo_img=out;P.br_logo_type="custom";if(!save()){P.br_logo_img=prevImg;P.br_logo_type=prevType;logoErr=T("Impossible d’enregistrer les préférences (stockage plein).");setStStatus(logoErr,"no");render("#st-logo-pick");return}apply();logoErr="";setStStatus(T("Logo enregistré."),"ok");render("#st-logo-pick")},err=>{logoErr=T(err||"Image non prise en charge.");setStStatus(logoErr,"no");render("#st-logo-pick")});return}onChange(e);renameTheme(e)});
+ WN.addEventListener("input",onChange);WN.addEventListener("change",e=>{const f=e.target;if(f&&f.dataset&&f.dataset.omcPage){const pgId=f.dataset.omcPage;const curSet=new Set(normOmcPages(P.omc_pages));if(f.checked)curSet.add(pgId);else curSet.delete(pgId);const next=[...OMC_ALL_PAGE_IDS].filter(id=>curSet.has(id));const prevPages=P.omc_pages,prevScope=P.omc_btn_scope;P.omc_pages=next;if(P.omc_btn_on!==false)P.omc_btn_scope=next.length===OMC_ALL_PAGE_IDS.length?"all":(next.length===2&&next.includes("ord")&&next.includes("mt")?"ops":"custom");if(!save()){P.omc_pages=prevPages;P.omc_btn_scope=prevScope;setStStatus(T("Impossible d’enregistrer les préférences (stockage plein)."),"no");return}apply();render(`[data-omc-page="${pgId}"]`);return}if(f&&f.id=="st-logo-file"){const file=f.files&&f.files[0];if(!file)return;if(!window.__resizeImg){logoErr=T("Traitement d’image indisponible.");setStStatus(logoErr,"no");render("#st-logo-pick");return}logoErr="";setStStatus(T("Chargement du logo…"),"",0);const prevImg=P.br_logo_img,prevType=P.br_logo_type;window.__resizeImg(file,128,true,out=>{P.br_logo_img=out;P.br_logo_type="custom";if(!save()){P.br_logo_img=prevImg;P.br_logo_type=prevType;logoErr=T("Impossible d’enregistrer les préférences (stockage plein).");setStStatus(logoErr,"no");render("#st-logo-pick");return}apply();logoErr="";setStStatus(T("Logo enregistré."),"ok");render("#st-logo-pick")},err=>{logoErr=T(err||"Image non prise en charge.");setStStatus(logoErr,"no");render("#st-logo-pick")});return}onChange(e);renameTheme(e)});
  WN.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
   if(b.dataset.sttick){const[k,val]=b.dataset.sttick.split(":"),inp=WN.querySelector(`input[type=range][data-k="${k}"]`);if(inp){inp.value=val;inp.dispatchEvent(new Event("input",{bubbles:true}));inp.dispatchEvent(new Event("change",{bubbles:true}))}return}
   if(b.dataset.stpv!=null){stbPvAct=+b.dataset.stpv;render();return}
   if(b.dataset.nvpv!=null){const i=+b.dataset.nvpv;nvPvAct=nvPvAct===i?-1:i;b.closest(".nvg").querySelectorAll("[data-nvpv]").forEach(el=>{const on=+el.dataset.nvpv===nvPvAct;el.classList.toggle("active",on);el.setAttribute("aria-pressed",String(on))});return}
+  if(b.dataset.tipPvTest!=null){if(window.__AppTooltip&&typeof window.__AppTooltip.show==="function"){window.__AppTooltip.show(b,{source:"preview",preview:true,kicker:"Aperçu en direct",title:"Poids net disponible",desc:"Poids utilisable après déduction de la freinte et des pertes (jamais négatif).",formula:"max(0, Poids reçu − Freinte − Pertes)",example:"Reçu 6 800 kg − Freinte 200 kg − Pertes 100 kg = 6 500 kg",note:"Réglages appliqués immédiatement selon votre thème actif."})}return}
+  if(b.dataset.omcPagesPreset){const pr=b.dataset.omcPagesPreset,prevPages=P.omc_pages,prevScope=P.omc_btn_scope;P.omc_pages=pr==="all"?OMC_ALL_PAGE_IDS.slice():pr==="ops"?["ord","mt"]:[];if(P.omc_btn_on!==false)P.omc_btn_scope=pr==="all"?"all":pr==="ops"?"ops":"custom";if(!save()){P.omc_pages=prevPages;P.omc_btn_scope=prevScope;setStStatus(T("Impossible d’enregistrer les préférences (stockage plein)."),"no");return}apply();render(`[data-omc-pages-preset="${pr}"]`);return}
   if(b.id=="st-logo-pick"){const f=WN.querySelector("#st-logo-file");if(f){f.value="";f.click()}return}
   if(b.id=="st-logo-del"){const prevImg=P.br_logo_img,prevType=P.br_logo_type;logoErr="";P.br_logo_img="";if(P.br_logo_type=="custom")P.br_logo_type="cube";if(!save()){P.br_logo_img=prevImg;P.br_logo_type=prevType;setStStatus(T("Impossible d’enregistrer les préférences (stockage plein)."),"no");return}apply();setStStatus(T("Image supprimée."),"ok");render("#st-logo-pick");return}
   if(b.dataset.stt){setTab(b.dataset.stt)}
@@ -4600,15 +4664,16 @@ function wire(){const h=WN.querySelector("#stwh");let st=null;
    else if(b.dataset.nvbr!=null){NVBG_KEYS.forEach(k=>{P[k]=D[k]});save();apply();setStStatus(T("Conteneur du bouton réinitialisé."),"ok",2500);render()}
    else if(b.dataset.stbr!=null){STB_KEYS.forEach(k=>{P[k]=D[k]});save();apply();setStStatus(T("Barre d’actions réinitialisée."),"ok",2500);render()}
    else if(b.dataset.fabr!=null){FAB_KEYS.forEach(k=>{P[k]=D[k]});try{localStorage.removeItem("jcgs.qfabPos")}catch(e){}save();apply();setStStatus(T("Bouton rapide réinitialisé."),"ok",2500);render()}
-   else if(b.dataset.omcbr!=null){OMC_BTN_KEYS.forEach(k=>{P[k]=D[k]});try{localStorage.removeItem("jcgs.omcBtnPos")}catch(e){}save();apply();setStStatus(T("Bouton Calculateur marge réinitialisé."),"ok",2500);render()}
+   else if(b.dataset.tipr!=null){TIP_KEYS.forEach(k=>{P[k]=D[k]});save();apply();setStStatus(T("Infobulles réinitialisées."),"ok",2500);render()}
+   else if(b.dataset.omcbr!=null){OMC_BTN_KEYS.forEach(k=>{P[k]=Array.isArray(D[k])?D[k].slice():D[k]});try{localStorage.removeItem("jcgs.omcBtnPos")}catch(e){}save();apply();setStStatus(T("Bouton Calculateur marge réinitialisé."),"ok",2500);render()}
   else if(b.dataset.sbfr!=null){try{localStorage.removeItem("jcgs.sbPos")}catch(e){}if(typeof window.__sbSyncFloatPos==="function")window.__sbSyncFloatPos();setStStatus(T("Position flottante de la sidebar réinitialisée."),"ok",2500);render()}
   else if(b.dataset.nvr!=null){try{localStorage.removeItem("jcgs.nvgPos")}catch(e){}if(P.nvp=="free"){P.nvp="float";save();apply();setStStatus(T("Position du bouton réinitialisée."),"ok",2500);render('[data-k="nvp"]')}else{window.dispatchEvent(new Event("nv-update"));setStStatus(T("Position du bouton réinitialisée."),"ok",2500)}}
    else if(b.dataset.clr){P[b.dataset.clr]="";save();apply();setStStatus(T("Couleurs réinitialisées par défaut."),"ok",2500);render(`[data-k="${b.dataset.clr}"]`)}
   else if(b.id=="st-pt"){P.prv=!P.prv;save();render('[id="st-pt"]')}
-  else if(b.id=="st-rs"){if(!rsArmed){rsArmed=true;clearTimeout(rsTimer);rsTimer=setTimeout(()=>{if(rsArmed){rsArmed=false;render()}},4500);setStStatus(T("Cliquez à nouveau pour réinitialiser tous les paramètres."),"wa",4500);render("#st-rs");return}clearTimeout(rsTimer);rsArmed=false;delArm=null;logoErr="";const prev=P,w=P.win,th=P.themes,pv=P.prv;P=Object.assign({},D);P.win=w;P.themes=th;P.prv=pv;try{localStorage.removeItem("jcgs.nvgPos");localStorage.removeItem("jcgs.sbPos");localStorage.removeItem("jcgs.qfabPos");localStorage.removeItem("jcgs.omcBtnPos")}catch(e){}if(!save()){P=prev;save();setStStatus(T("Impossible d’enregistrer les préférences (stockage plein)."),"no");return}if(window.__toastSoundApi&&typeof window.__toastSoundApi.reset==="function")window.__toastSoundApi.reset();openSnap=snapOf(P);apply();if([...REG].some(k=>P[k]!==prev[k]))appRefresh();setStStatus(T("Paramètres réinitialisés par défaut."),"ok");render("#st-rs")}
+  else if(b.id=="st-rs"){if(!rsArmed){rsArmed=true;clearTimeout(rsTimer);rsTimer=setTimeout(()=>{if(rsArmed){rsArmed=false;render()}},4500);setStStatus(T("Cliquez à nouveau pour réinitialiser tous les paramètres."),"wa",4500);render("#st-rs");return}clearTimeout(rsTimer);rsArmed=false;delArm=null;logoErr="";const prev=P,w=P.win,th=P.themes,pv=P.prv;P=Object.assign({},D,{omc_pages:D.omc_pages.slice()});P.win=w;P.themes=th;P.prv=pv;try{localStorage.removeItem("jcgs.nvgPos");localStorage.removeItem("jcgs.sbPos");localStorage.removeItem("jcgs.qfabPos");localStorage.removeItem("jcgs.omcBtnPos")}catch(e){}if(!save()){P=prev;save();setStStatus(T("Impossible d’enregistrer les préférences (stockage plein)."),"no");return}if(window.__toastSoundApi&&typeof window.__toastSoundApi.reset==="function")window.__toastSoundApi.reset();openSnap=snapOf(P);apply();if([...REG].some(k=>P[k]!==prev[k]))appRefresh();setStStatus(T("Paramètres réinitialisés par défaut."),"ok");render("#st-rs")}
   else if(b.id=="st-cn"){clearTimeout(rsTimer);clearTimeout(delTimer);rsArmed=false;delArm=null;logoErr="";const prev=P;if(openSnap){const dirty=JSON.stringify(snapOf(P))!==JSON.stringify(openSnap),w=P.win,th=P.themes,pv=P.prv;P=Object.assign({},D,openSnap);P.win=w;P.themes=th;P.prv=pv;repairPos(P);save();apply();if([...REG].some(k=>P[k]!==prev[k]))appRefresh();if(dirty&&typeof window.saasToast==="function")window.saasToast(T("Modifications annulées."),"")}closeSettings()}
   else if(b.id=="st-sv"){const prevTh=P.themes,res=saveTheme();if(!save()){P.themes=prevTh;setStStatus(T("Impossible d’enregistrer les préférences (stockage plein)."),"no");return}openSnap=snapOf(P);rsArmed=false;delArm=null;clearTimeout(rsTimer);clearTimeout(delTimer);const msg=res=="saved"?T("Thème enregistré dans « Mes thèmes »."):res=="duplicate"?T("Modifications enregistrées (ce thème existe déjà dans « Mes thèmes »)."):T("Préférences enregistrées.");if(typeof window.saasToast==="function")window.saasToast(msg,res=="duplicate"?"wa":"ok");closeSettings()}else if(b.id=="stwf")toggleFs(b);else if(b.id=="stwx")closeSettings()});
- const stFindIdx=(()=>{const fold=s=>String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();const out=[];TABS.forEach(([id,lbl])=>{out.push({tab:id,tabLbl:lbl,title:lbl,sub:TDESC[id]||"",sel:"",kw:fold(lbl+" "+(TDESC[id]||"")+" "+id)});(CT[id]||[]).forEach(c=>{if(c[0]==="h")out.push({tab:id,tabLbl:lbl,title:c[1],sub:lbl,sel:"",kw:fold(lbl+" "+c[1])});else if(c[2])out.push({tab:id,tabLbl:lbl,title:c[2],sub:lbl,sel:`[data-k="${c[1]}"]`,kw:fold(lbl+" "+c[2]+" "+c[1])})})});[["Toasts et alertes","Sons des toasts, mode silencieux, volume, durée, position, max toasts","#st-ts-mod","toasts alertes sons audio mode silencieux volume duree position nombre maximal reinitialiser"],["Mode silencieux / couper tous les sons","Toasts et alertes — interrupteur général","#st-ts-master","mode silencieux couper tous les sons muet mute audio toast"],["Volume général des sons","Toasts et alertes — curseur 0 à 100 %","#st-ts-vol-rng","volume curseur niveau sonore audio toast alerte"],["Son Succès · Tester","Toasts et alertes — choix du son et bouton Tester",'[data-ts-type-snd="ok"]',"son succes tester melodie toast ok"],["Son Erreur · Tester","Toasts et alertes — choix du son et bouton Tester",'[data-ts-type-snd="no"]',"son erreur tester alerte toast"],["Son Avertissement · Tester","Toasts et alertes — choix du son et bouton Tester",'[data-ts-type-snd="wa"]',"son avertissement tester warning toast"],["Son Information · Tester","Toasts et alertes — choix du son et bouton Tester",'[data-ts-type-snd="in"]',"son information tester info toast"],["Son Alerte critique · Tester","Toasts et alertes — choix du son et bouton Tester",'[data-ts-type-snd="crit"]',"son alerte critique tester urgent toast"],["Durée d’affichage des toasts","Toasts et alertes — 2 s à 10 s",'[data-ts-k="durationMs"]',"duree affichage toast alerte secondes"],["Position à l’écran des toasts","Toasts et alertes — bas, haut, gauche, centre, droite",'[data-ts-k="position"]',"position ecran toast coin bas haut gauche droite centre"],["Toasts max. affichés simultanément","Toasts et alertes — 1 à 8 toasts",'[data-ts-k="maxToasts"]',"nombre maximal toasts affiches pile simultanement"],["Notifications par e-mail et SMS automatiques","Stock, budgets et rappels SMS","#st-em-mod","email mail sms stock budgets rappel notification"]].forEach(([title,sub,sel,kw])=>out.push({tab:"no",tabLbl:"Notification, son et Badges",title,sub,sel,kw:fold("Notification, son et Badges "+title+" "+sub+" "+kw)}));out.push({tab:"cs",tabLbl:"Compte et sécurité",title:"Mode Consultation (Lecture seule)",sub:"Verrouiller l’édition des données",sel:"#cs-consult-mode",kw:fold("Mode Consultation lecture seule verrouiller compte securite")});[["Bouton flottant haut-droite","Bouton rapide personnalisable, icône, actions, position","[data-k=\"fab_on\"]","bouton flottant rapide haut droite fab actions menu raccourcis"],["Bouton Calculateur marge (icône seule)","Icône seule par défaut, visibilité, style, indicateur de marge","[data-k=\"omc_btn_disp\"]","calculateur marge icone seule bouton flottant rentabilite"]].forEach(([title,sub,sel,kw])=>out.push({tab:"fab",tabLbl:"Boutons flottants",title,sub,sel,kw:fold("Boutons flottants "+title+" "+sub+" "+kw)}));return out})();
+ const stFindIdx=(()=>{const fold=s=>String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();const out=[];TABS.forEach(([id,lbl])=>{out.push({tab:id,tabLbl:lbl,title:lbl,sub:TDESC[id]||"",sel:"",kw:fold(lbl+" "+(TDESC[id]||"")+" "+id)});(CT[id]||[]).forEach(c=>{if(c[0]==="h")out.push({tab:id,tabLbl:lbl,title:c[1],sub:lbl,sel:"",kw:fold(lbl+" "+c[1])});else if(c[2])out.push({tab:id,tabLbl:lbl,title:c[2],sub:lbl,sel:`[data-k="${c[1]}"]`,kw:fold(lbl+" "+c[2]+" "+c[1])})})});[["Toasts et alertes","Sons des toasts, mode silencieux, volume, durée, position, max toasts","#st-ts-mod","toasts alertes sons audio mode silencieux volume duree position nombre maximal reinitialiser"],["Mode silencieux / couper tous les sons","Toasts et alertes — interrupteur général","#st-ts-master","mode silencieux couper tous les sons muet mute audio toast"],["Volume général des sons","Toasts et alertes — curseur 0 à 100 %","#st-ts-vol-rng","volume curseur niveau sonore audio toast alerte"],["Son Succès · Tester","Toasts et alertes — choix du son et bouton Tester",'[data-ts-type-snd="ok"]',"son succes tester melodie toast ok"],["Son Erreur · Tester","Toasts et alertes — choix du son et bouton Tester",'[data-ts-type-snd="no"]',"son erreur tester alerte toast"],["Son Avertissement · Tester","Toasts et alertes — choix du son et bouton Tester",'[data-ts-type-snd="wa"]',"son avertissement tester warning toast"],["Son Information · Tester","Toasts et alertes — choix du son et bouton Tester",'[data-ts-type-snd="in"]',"son information tester info toast"],["Son Alerte critique · Tester","Toasts et alertes — choix du son et bouton Tester",'[data-ts-type-snd="crit"]',"son alerte critique tester urgent toast"],["Durée d’affichage des toasts","Toasts et alertes — 2 s à 10 s",'[data-ts-k="durationMs"]',"duree affichage toast alerte secondes"],["Position à l’écran des toasts","Toasts et alertes — bas, haut, gauche, centre, droite",'[data-ts-k="position"]',"position ecran toast coin bas haut gauche droite centre"],["Toasts max. affichés simultanément","Toasts et alertes — 1 à 8 toasts",'[data-ts-k="maxToasts"]',"nombre maximal toasts affiches pile simultanement"],["Notifications par e-mail et SMS automatiques","Stock, budgets et rappels SMS","#st-em-mod","email mail sms stock budgets rappel notification"]].forEach(([title,sub,sel,kw])=>out.push({tab:"no",tabLbl:"Notification, son et Badges",title,sub,sel,kw:fold("Notification, son et Badges "+title+" "+sub+" "+kw)}));out.push({tab:"cs",tabLbl:"Compte et sécurité",title:"Mode Consultation (Lecture seule)",sub:"Verrouiller l’édition des données",sel:"#cs-consult-mode",kw:fold("Mode Consultation lecture seule verrouiller compte securite")});[["Bouton flottant haut-droite","Bouton rapide personnalisable, icône, actions, position","[data-k=\"fab_on\"]","bouton flottant rapide haut droite fab actions menu raccourcis"],["Bouton Calculateur marge (icône seule)","Icône seule par défaut, visibilité, style, indicateur de marge","[data-k=\"omc_btn_disp\"]","calculateur marge icone seule bouton flottant rentabilite"]].forEach(([title,sub,sel,kw])=>out.push({tab:"fab",tabLbl:"Boutons flottants",title,sub,sel,kw:fold("Boutons flottants "+title+" "+sub+" "+kw)}));[["Pages du calculateur de marge","Choisir les pages où le bouton apparaît",".st-omc-pages","calculateur marge flottant pages visibilite selection"]].forEach(([title,sub,sel,kw])=>out.push({tab:"tip",tabLbl:"Infobulles et calculateur de marge",title,sub,sel,kw:fold("Infobulles et calculateur de marge "+title+" "+sub+" "+kw)}));return out})();
  const stFindInp=WN.querySelector("#st-find-q"),stFindClr=WN.querySelector("#st-find-clr"),stFindRes=WN.querySelector("#st-find-res");
  const runStFind=()=>{if(!stFindInp||!stFindRes)return;const q=stFindInp.value.trim().normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();stFindClr.hidden=!stFindInp.value.length;if(!q){stFindRes.hidden=true;stFindRes.innerHTML="";return}const toks=q.split(/\s+/).filter(Boolean);const hits=stFindIdx.filter(it=>toks.every(tk=>it.kw.includes(tk))).slice(0,10);stFindRes.hidden=false;if(!hits.length){stFindRes.innerHTML=`<div class="st-find-empty">${esc(T("Aucun paramètre trouvé"))}</div>`;return}stFindRes.innerHTML=hits.map((h,i)=>`<button type="button" class="st-find-item" data-stf-i="${i}" data-stf-tab="${esc(h.tab)}" data-stf-sel="${esc(h.sel)}"><b>${esc(T(h.title))}</b><small>${esc(T(h.tabLbl))}${h.sub&&h.sub!==h.tabLbl?" · "+esc(h.sub):""}</small></button>`).join("")};
  if(stFindInp){stFindInp.addEventListener("input",runStFind);stFindInp.addEventListener("keydown",e=>{if(e.key==="Escape"&&stFindInp.value){e.stopPropagation();stFindInp.value="";runStFind()}else if(e.key==="Enter"){const first=stFindRes&&stFindRes.querySelector(".st-find-item");if(first){e.preventDefault();first.click()}}})}
@@ -4918,6 +4983,33 @@ html #app-hd.site-main-header #th.ib[aria-pressed="true"]:hover,html #app-hd.sit
 @container (min-width:760px){
  #stp[data-stab="fab"] .st-sec{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;align-items:start}
  #stp[data-stab="fab"] .st-sec>.st-h,#stp[data-stab="fab"] .st-sec>.st-k:has([data-fabr],[data-omcbr]){grid-column:1/-1}
+}
+/* ===== Onglet tip (Infobulles et calculateur de marge) : aperçu live + grille pages ===== */
+#stp[data-stab="tip"]{overflow-x:hidden;overscroll-behavior-x:contain}
+.st-tip-pvg{display:grid;gap:12px}
+.st-tip-pvbox{display:grid;gap:10px}
+.st-tip-pvbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 10px;border-radius:9px;border:1px solid var(--ln);background:var(--sf);font-size:12.5px;font-weight:600;color:var(--ink)}
+.st-tip-pvbar>button:last-child{margin-left:auto}
+.st-tip-meta{display:flex;flex-wrap:wrap;gap:6px}
+.st-tip-meta span{padding:2px 8px;border-radius:6px;border:1px solid var(--ln);background:var(--sf);color:var(--mut);font-size:11px;font-weight:600}
+.st-tip-pvcard{position:static!important;width:100%!important;max-width:var(--app-tip-mw,350px)!important;opacity:1!important;transform:none!important;pointer-events:auto!important;margin:0}
+.st-tip-offnote,.st-tip-stageoff{padding:10px 12px;border-radius:9px;border:1px dashed var(--ln);color:var(--mut);font-size:12px;text-align:center}
+.st-tip-stageoff{position:absolute;inset:34px 12px 12px;display:grid;place-items:center}
+.st-tip-mutedpill{padding:2px 7px;border-radius:6px;border:1px solid var(--ln);font-size:11px;color:var(--mut)}
+.st-tip-hoverhint{position:absolute;z-index:3;padding:4px 8px;border-radius:7px;border:1px solid color-mix(in srgb,var(--p) 26%,var(--ln));background:var(--dlg,var(--sf));color:var(--ink);font-size:10.5px;font-weight:700;box-shadow:0 4px 12px rgba(15,23,42,.12);white-space:nowrap;pointer-events:none}
+.st-omc-pages{grid-column:1/-1;margin:4px 0 12px;padding:12px;border-radius:11px;border:1px solid var(--ln);background:var(--inp)}
+.st-omc-pages-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px;font-size:12.5px;font-weight:600;color:var(--ink)}
+.st-omc-pages-acts{display:flex;gap:6px;flex-wrap:wrap}
+.st-omc-pages-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:6px}
+#stp label.st-omc-page-item{display:flex;align-items:center;gap:8px;margin:0;padding:7px 9px;border-radius:8px;border:1px solid var(--ln);background:var(--sf);font-size:12px;font-weight:500;color:var(--ink);cursor:pointer;transition:border-color .15s,background-color .15s}
+#stp label.st-omc-page-item:hover{border-color:color-mix(in srgb,var(--p) 45%,var(--ln))}
+#stp label.st-omc-page-item:has(input:checked){border-color:color-mix(in srgb,var(--p) 55%,var(--ln));background:color-mix(in srgb,var(--p) 8%,var(--sf))}
+#stp label.st-omc-page-item input{width:15px;height:15px;margin:0;flex:none;accent-color:var(--p)}
+#stp label.st-omc-page-item span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@container (min-width:760px){
+ .st-tip-pvg{grid-template-columns:1.15fr .85fr;align-items:start}
+ #stp[data-stab="tip"] .st-sec{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;align-items:start}
+ #stp[data-stab="tip"] .st-sec>.st-h,#stp[data-stab="tip"] .st-sec>.st-omc-pages,#stp[data-stab="tip"] .st-sec>.st-k:has([data-tipr],[data-omcbr]){grid-column:1/-1}
 }
 `;
 document.head.append(bs);
@@ -6233,7 +6325,7 @@ const TCL=[["3,5 – 7,5 t",12,18],["12 – 19 t",20,28],["40 t (autoroute / ter
 fuelPair=o=>{const c=TCL[+o.tcl||0]||TCL[0];return[o.tlo>0?+o.tlo:c[1],o.thi>0?+o.thi:c[2]]},fuelCs=o=>fuelPair(o)[o.tcs=="low"?0:1],fuelPx=o=>o.tfp>0?+o.tfp:(S.p.fuel||4860),fuelRt=o=>o.tar=="oui"?2:1,fuelL=o=>o.tkm*fuelCs(o)/100*fuelRt(o),fuelC=o=>fuelL(o)*fuelPx(o);
 const trc=(o,m)=>m=="own"?(o.tm=="dist"&&o.tkm>0&&o.tkmr>0?o.tkm*o.tkmr:o.tm=="fuel"&&o.tkm>0?fuelC(o):o.tm=="man"&&o.tman!=null?+o.tman:null):(o.th=="man"?(o.thm>0?+o.thm:null):o.tkg>0?o.tkg*tbase(o):null),
 tr=(o,m=o.mode)=>{const c=trc(o,m);return c!=null?c:m=="own"?S.p.own:S.p.hire*o.kg};
-const triC=o=>o.ttri?Math.round(net(o)*(+o.trc||0)):0,cost=(o,m)=>o.kg*(o.price+o.decor)+tr(o,m)+triC(o)+procDockerTot(o)+procExtraCostTot(o);
+const triC=o=>o.ttri?Math.round(net(o)*(+o.trc||0)):0,cost=(o,m)=>o.kg*((+o.price||0)+(decOff(o)?0:(+o.decor||0)))+tr(o,m)+triC(o)+procDockerTot(o)+procExtraCostTot(o);
 const cpk=(o,m)=>net(o)>0?cost(o,m)/net(o):0;
 function calcLotBreakeven(o){
  if(!o)return null;
@@ -7280,7 +7372,8 @@ return`<div class="bar"><h2>Procédures et checklists</h2><span class="mut">${d}
 plan(){return`<div class="bar"><h2>Plan d’action 90 jours</h2></div><div class="two">${[["Jours 1 à 30","Observer les prix, choisir 2 ou 3 produits, premiers contacts fournisseurs et clients.","Marché compris, premiers liens établis"],["Jours 31 à 60","Achats tests, mise en place des contrôles qualité et du suivi de stock.","Procédures opérationnelles en place"],["Jours 61 à 90","Calculs de rentabilité, suivi de trésorerie et ajustements.","Activité sous contrôle et rentable"]].map(p=>`<div class="card"><h3>${p[0]}</h3><p>${p[1]}</p><p class="mut">Résultat attendu : ${p[2]}</p></div>`).join("")}</div>
 <div class="card tw"><h3>Formules de gestion utilisées</h3><table><tr><th>Indicateur</th><th>Calcul</th></tr><tr><td>Freinte de route</td><td>Perte de poids enregistrée sur l’étape ou le trajet (kg), déduite du poids reçu</td></tr><tr><td>Poids net disponible</td><td>max(0 ; Poids reçu − Freinte − Pertes) (jamais négatif · ex. 6 800 − 200 − 100 = 6 500 kg)</td></tr><tr><td>Marge brute</td><td>CA − coût des marchandises vendues</td></tr><tr><td>Taux de marge brute</td><td>(CA − CMV) ÷ CA, objectif 15 % ou plus</td></tr><tr><td>Prix de revient</td><td>(achat + décorticage + transport + triage + manutention) ÷ net disponible</td></tr><tr><td>Seuil de rentabilité (lot / mois)</td><td>Coût total lot ÷ (Prix vente/kg − Frais livr./kg) · ou Charges fixes ÷ Taux de marge brute</td></tr><tr><td>Créances</td><td>Montant facturé − encaissé</td></tr><tr><td>Bénéfice net</td><td>Marge brute − frais de livraison</td></tr><tr><td>Trésorerie estimée</td><td>Départ + encaissements − paiements fournisseurs − frais de livraison</td></tr></table></div>
 <div class="card tw" style="margin-top:12px"><h3>Ajustement prix des lots (modes &amp; arrondi)</h3><table><tr><th>Option</th><th>Rôle, formule et exemple avant / après</th></tr><tr><td><b>Mode · Variation en % (marché)</b></td><td>Hausse ou baisse proportionnelle selon le marché. <code>Nouveau prix = Prix actuel × (1 + Variation % ÷ 100)</code>. Ex. : 1 500 Ar/kg avec +10 % → <b>1 650 Ar/kg</b> (avec −10 % → <b>1 350 Ar/kg</b>).</td></tr><tr><td><b>Mode · Variation fixe (Ar/kg)</b></td><td>Ajoute ou retranche un écart fixe en Ar/kg. <code>Nouveau prix = max(0 ; Prix actuel + Écart)</code>. Ex. : 1 500 Ar/kg avec +150 Ar/kg → <b>1 650 Ar/kg</b> (avec −200 → <b>1 300 Ar/kg</b>).</td></tr><tr><td><b>Mode · Nouveau prix unitaire (Ar/kg)</b></td><td>Remplace le prix actuel par un tarif unique cible. <code>Nouveau prix = max(0 ; Prix cible)</code>. Ex. : lots à 1 420 et 1 580 Ar/kg avec cible 1 500 → tous à <b>1 500 Ar/kg</b>.</td></tr><tr><td><b>Arrondi · Exact (1 Ar)</b></td><td>Conserve le prix calculé à l’ariary près. <code>round(Prix brut ÷ 1) × 1</code>. Ex. : 1 280,29 Ar/kg → <b>1 280 Ar/kg</b>.</td></tr><tr><td><b>Arrondi · Palier de 5 Ar</b></td><td>Arrondit au multiple de 5 Ar le plus proche. <code>round(Prix brut ÷ 5) × 5</code>. Ex. : 1 283 Ar/kg → <b>1 285 Ar/kg</b> ; 1 282 Ar/kg → <b>1 280 Ar/kg</b>.</td></tr><tr><td><b>Arrondi · Palier de 10 Ar</b></td><td>Arrondit au multiple de 10 Ar le plus proche. <code>round(Prix brut ÷ 10) × 10</code>. Ex. : 1 524 Ar/kg → <b>1 520 Ar/kg</b> ; 1 526 Ar/kg → <b>1 530 Ar/kg</b>.</td></tr><tr><td><b>Arrondi · Palier de 50 Ar</b></td><td>Arrondit au multiple de 50 Ar le plus proche. <code>round(Prix brut ÷ 50) × 50</code>. Ex. : 1 520 Ar/kg → <b>1 500 Ar/kg</b> ; 1 530 Ar/kg → <b>1 550 Ar/kg</b>.</td></tr><tr><td><b>Arrondi · Palier de 100 Ar</b></td><td>Arrondit au multiple de 100 Ar le plus proche. <code>round(Prix brut ÷ 100) × 100</code>. Ex. : 1 540 Ar/kg → <b>1 500 Ar/kg</b> ; 1 560 Ar/kg → <b>1 600 Ar/kg</b>.</td></tr></table></div>
-<div class="card tw" style="margin-top:12px"><div class="bar" style="margin-bottom:8px"><h3>Notification, son et Badges › Toasts et alertes</h3><button type="button" class="btn g s" data-go="@settings|no">Ouvrir Notification, son et Badges</button></div><table><tr><th>Réglage</th><th>Rôle et comportement</th></tr><tr><td><b>Interrupteur général (Mode silencieux)</b></td><td>Active ou coupe immédiatement tous les sons des toasts et alertes. Même en mode silencieux, chaque toast conserve son texte, son icône et sa couleur sémantique.</td></tr><tr><td><b>Curseur de volume</b></td><td>Règle le niveau sonore de 0 % à 100 % avec application immédiate et enregistrement dans le navigateur.</td></tr><tr><td><b>Son par type &amp; bouton « Tester »</b></td><td>Choisit un signal distinct (3 variantes) pour chacun des 5 types : <b>Succès</b>, <b>Erreur</b>, <b>Avertissement</b>, <b>Information</b> et <b>Alerte critique</b>, avec écoute et aperçu instantané via « Tester ».</td></tr><tr><td><b>Interrupteurs par type</b></td><td>Active ou coupe individuellement le son d’une catégorie (ex. garder Erreur et Alerte critique actifs tout en coupant Information).</td></tr><tr><td><b>Durée d’affichage</b></td><td>Définit combien de temps chaque toast reste affiché à l’écran (de 2 s à 10 s).</td></tr><tr><td><b>Position à l’écran</b></td><td>Place la pile de toasts en bas ou en haut (droite, gauche ou centré), adaptée automatiquement aux écrans mobiles.</td></tr><tr><td><b>Toasts max. affichés</b></td><td>Limite le nombre maximal de toasts visibles simultanément (1 à 8) ; les plus anciens sont fermés automatiquement.</td></tr><tr><td><b>Réinitialiser</b></td><td>Rétablit en un clic les valeurs par défaut de la section Toasts et alertes.</td></tr><tr><td><b>Autoplay &amp; anti-chevauchement</b></td><td>L’audio s’active après la première interaction utilisateur ; lors d’alertes groupées, les doublons sont filtrés et une seule voix sonore joue proprement sans chevauchement.</td></tr></table></div>`}};
+<div class="card tw" style="margin-top:12px"><div class="bar" style="margin-bottom:8px"><h3>Notification, son et Badges › Toasts et alertes</h3><button type="button" class="btn g s" data-go="@settings|no">Ouvrir Notification, son et Badges</button></div><table><tr><th>Réglage</th><th>Rôle et comportement</th></tr><tr><td><b>Interrupteur général (Mode silencieux)</b></td><td>Active ou coupe immédiatement tous les sons des toasts et alertes. Même en mode silencieux, chaque toast conserve son texte, son icône et sa couleur sémantique.</td></tr><tr><td><b>Curseur de volume</b></td><td>Règle le niveau sonore de 0 % à 100 % avec application immédiate et enregistrement dans le navigateur.</td></tr><tr><td><b>Son par type &amp; bouton « Tester »</b></td><td>Choisit un signal distinct (3 variantes) pour chacun des 5 types : <b>Succès</b>, <b>Erreur</b>, <b>Avertissement</b>, <b>Information</b> et <b>Alerte critique</b>, avec écoute et aperçu instantané via « Tester ».</td></tr><tr><td><b>Interrupteurs par type</b></td><td>Active ou coupe individuellement le son d’une catégorie (ex. garder Erreur et Alerte critique actifs tout en coupant Information).</td></tr><tr><td><b>Durée d’affichage</b></td><td>Définit combien de temps chaque toast reste affiché à l’écran (de 2 s à 10 s).</td></tr><tr><td><b>Position à l’écran</b></td><td>Place la pile de toasts en bas ou en haut (droite, gauche ou centré), adaptée automatiquement aux écrans mobiles.</td></tr><tr><td><b>Toasts max. affichés</b></td><td>Limite le nombre maximal de toasts visibles simultanément (1 à 8) ; les plus anciens sont fermés automatiquement.</td></tr><tr><td><b>Réinitialiser</b></td><td>Rétablit en un clic les valeurs par défaut de la section Toasts et alertes.</td></tr><tr><td><b>Autoplay &amp; anti-chevauchement</b></td><td>L’audio s’active après la première interaction utilisateur ; lors d’alertes groupées, les doublons sont filtrés et une seule voix sonore joue proprement sans chevauchement.</td></tr></table></div>
+<div class="card tw" style="margin-top:12px"><div class="bar" style="margin-bottom:8px"><h3>Paramètres › Infobulles et calculateur de marge</h3><button type="button" class="btn g s" data-go="@settings|tip">Ouvrir Infobulles et calculateur de marge</button></div><table><tr><th>Réglage</th><th>Rôle et comportement immédiat</th></tr><tr><td><b>Infobulles · Interrupteur général</b></td><td>Active ou désactive immédiatement toutes les infobulles de l’application (composant unique <code>#app-tip</code>, icônes <code>?</code> et infobulles du calculateur).</td></tr><tr><td><b>Infobulles · Mode d’affichage</b></td><td>Affiche uniquement l’icône <code>?</code> (titre affiché au survol, au focus clavier ou au tap sur mobile) ou l’icône accompagnée du texte <code>? Aide</code>.</td></tr><tr><td><b>Infobulles · Délai, durée et animation</b></td><td>Règle le délai d’apparition au survol (0 à 1 000 ms), la durée avant fermeture automatique (0 = tant que survolé/actif, sinon 500 à 15 000 ms) et l’animation (Aucune, Fondu, Glissement), en respectant le thème actif et <code>prefers-reduced-motion</code>.</td></tr><tr><td><b>Infobulles · Position, taille et largeur max.</b></td><td>Choisit le côté préféré (Automatique, Haut, Bas, Gauche, Droite), la taille du texte (11 à 17 px) et la largeur maximale (220 à 520 px), avec aperçu en direct et bouton « Réinitialiser ».</td></tr><tr><td><b>Infobulles · Niveau de détail</b></td><td>Bascule entre « Court » (résumé rapide limité à 3 lignes clés) et « Détaillé » (formule complète, exemple chiffré et règle métier). Accessible à la souris, au clavier (Tab + Entrée/Espace) et au toucher sur mobile.</td></tr><tr><td><b>Calculateur flottant · Interrupteur &amp; affichage</b></td><td>Affiche ou masque le calculateur de marge flottant et bascule entre icône seule (l’infobulle affiche « Calculateur de marge » au survol/focus/tap), bouton avec texte personnalisable, ou icône + marge nette en direct.</td></tr><tr><td><b>Calculateur flottant · Position, taille, opacité &amp; glisser-déposer</b></td><td>Place le bouton dans le coin choisi (Bas-droite, Haut-droite, Bas-gauche, Haut-gauche), ajuste la taille de l’icône et du bouton (34 à 60 px), l’opacité (40 % à 100 %) et active le déplacement libre par glisser-déposer.</td></tr><tr><td><b>Calculateur flottant · Pages d’affichage &amp; sauvegarde</b></td><td>Permet de cocher précisément les pages où le bouton apparaît (Opérations, Tableau de bord, Stock, Livraisons, Finances, etc.) avec raccourcis rapides et sauvegarde immédiate dans <code>localStorage</code> sans rechargement.</td></tr></table></div>`}};
 /* rendu */
 let dashHypsOpen=false;
 window.__renderNav=function(){const nav=document.getElementById("nav");if(!nav)return;const isGrouped=(document.documentElement.dataset.sbs||"grouped")==="grouped";if(isGrouped&&typeof window.tsbRender==="function"){window.tsbRender();if(typeof syncActiveLinks==="function")syncActiveLinks();return}document.body.classList.remove("tsb-ready");nav.classList.remove("tsb");nav.dataset.navMode="flat";const pop=document.getElementById("tsb-pop");if(pop){pop.hidden=true;pop.innerHTML=""}const mb=document.getElementById("tsb-mob-nav");if(mb)mb.innerHTML="";const brandHtml=typeof window.__brandFlatHtml==="function"?window.__brandFlatHtml():'<div class="nbrand" role="presentation"><span class="nbrand-logo" aria-hidden="true"></span><span class="nbrand-txt"></span></div>';nav.innerHTML=brandHtml+TABS.filter(t=>tabOk(t[0])).map(t=>`<button role="tab" data-tab="${t[0]}" aria-label="${t[1]}" aria-selected="${t[0]==tab}"${t[0]==tab?' aria-current="page" class="is-active"':""}><svg class="ni" viewBox="0 0 24 24">${IC[t[0]]||""}</svg><span>${t[1]}</span></button>`).join("");if(typeof audBadge==="function")audBadge();if(typeof window.syncStkNavBadge==="function")window.syncStkNavBadge();if(typeof window.__brandSync==="function")window.__brandSync();if(typeof syncActiveLinks==="function")syncActiveLinks();window.dispatchEvent(new Event("nv-update"))};
@@ -9204,7 +9297,9 @@ GL.push(
 ["Filtres globaux et recherche rapide (Ctrl+K)","Barre de filtres transversale (catégorie Grains/Épices, produit, niveau de stock, période personnalisée) appliquée en temps réel aux vues, couplée à la recherche rapide (Ctrl+K) dans toute l’application.",["Utiliser la barre de filtres sous l’en-tête pour isoler une catégorie, un produit ou une période","Appuyer sur Ctrl+K (ou cliquer sur la loupe) pour chercher un lot, client, fournisseur ou terme du glossaire","Réinitialiser les filtres d’un clic pour revenir à la vue globale"],()=>"Filtre actif : "+(gf&&gf!="all"?gf:"Tous produits"),"dash||"],
 ["Ajustement prix des lots (modes & arrondi)","Outil de la vue Commandes / Opérations permettant de réévaluer en masse le prix d’achat unitaire (Ar/kg) de lots non encore livrés selon deux réglages : (1) Mode d’ajustement : « Variation en % (marché) » applique Prix × (1 + % ÷ 100) (ex. 1 500 Ar/kg avec +10 % → 1 650 Ar/kg) ; « Variation fixe (Ar/kg) » applique max(0 ; Prix + Écart) (ex. 1 500 + 150 → 1 650 Ar/kg) ; « Nouveau prix unitaire (Ar/kg) » remplace directement par max(0 ; Prix cible) (ex. 1 420 et 1 580 → 1 500 Ar/kg). (2) Arrondir le prix : applique round(Prix brut ÷ Palier) × Palier : Exact (1 Ar : 1 280,29 → 1 280 Ar), Palier de 5 Ar (1 283 → 1 285 Ar), Palier de 10 Ar (1 524 → 1 520 Ar), Palier de 50 Ar (1 530 → 1 550 Ar), ou Palier de 100 Ar (1 560 → 1 600 Ar).",["Ouvrir Commandes puis cliquer sur « Ajustement prix des lots »","Choisir le Mode d’ajustement et consulter l’infobulle (?) ou l’aperçu immédiat sur le prix","Choisir le palier d’arrondi (1, 5, 10, 50 ou 100 Ar) puis cocher les lots non livrés à réévaluer","Valider avec « Appliquer » après vérification du delta de revient et de valorisation"],()=>{const ul=(S.orders||[]).filter(o=>typeof dl==="function"&&dl(o).length===0).length;return ul+" lot(s) non livré(s) éligible(s)"},"ord||"],
 ["Thème personnalisé, mode clair/sombre et paramètres","Personnalisation visuelle complète : palette HSL (teinte, saturation, luminosité du site et du fond), bascule mode clair / mode sombre dans la barre supérieure et Paramètres du site (navigation, en-tête, typographie, accessibilité, Notification, son et Badges, langue).",["Cliquer sur l’icône Palette (Thème personnalisé) pour choisir une palette ou ajuster les curseurs HSL","Cliquer sur le bouton Mode clair / Mode sombre dans la barre supérieure pour basculer instantanément","Ouvrir le menu utilisateur › Paramètres du site pour configurer l’interface, les sons et l’accessibilité"],()=>((S.th&&S.th.bl<50)?"Mode sombre":"Mode clair")+" · Teinte "+(S.th&&S.th.h!=null?S.th.h:212)+"°","@t"],
-["Notification, son et Badges : toasts et alertes","Onglet des Paramètres du site regroupant les sons et l’affichage des toasts et alertes, les notifications automatiques par e-mail (Stock & Budgets), le service SMS automatique et l’apparence des badges. Réglages de la section « Toasts et alertes » : (1) Interrupteur général (Mode silencieux) : active ou coupe tous les sons ; les toasts conservent toujours leur texte, icône et couleur sémantique. (2) Curseur de volume : règle l’intensité sonore de 0 % à 100 %. (3) Choix du son par type et bouton « Tester » : attribue une tonalité Web Audio distincte (3 variantes) à chacun des 5 types (Succès, Erreur, Avertissement, Information, Alerte critique) sans doublon ni chevauchement lors d’alertes simultanées, activée après la première interaction utilisateur. (4) Interrupteurs par type : active ou coupe séparément chaque catégorie de son. (5) Durée d’affichage : choisit la durée de visibilité à l’écran (2 s à 10 s). (6) Position à l’écran : place les toasts (bas/haut, gauche/centre/droite). (7) Nombre maximal de toasts affichés : limite la file visible simultanément (1 à 8). (8) Bouton « Réinitialiser » : restaure les réglages par défaut. Tous ces paramètres sont enregistrés localement et appliqués immédiatement, en respectant prefers-reduced-motion et le thème actif.",["Ouvrir Menu utilisateur › Paramètres du site › onglet « Notification, son et Badges »","Ajuster l’interrupteur général (ou Mode silencieux) et le curseur de volume","Choisir un son et cliquer sur « Tester » pour Succès, Erreur, Avertissement, Information et Alerte critique","Régler durée, position et nombre maximal de toasts, ou cliquer sur « Réinitialiser »"],()=>{const ts=window.__toastSoundApi&&window.__toastSoundApi.get();if(!ts)return"Paramètres actifs";return(!ts.enabled||ts.volume<=0)?"Mode silencieux · "+ts.maxToasts+" toasts max":"Volume "+ts.volume+" % · "+Math.round(ts.durationMs/100)/10+" s · "+ts.maxToasts+" toasts max"},"@settings|no"]
+["Notification, son et Badges : toasts et alertes","Onglet des Paramètres du site regroupant les sons et l’affichage des toasts et alertes, les notifications automatiques par e-mail (Stock & Budgets), le service SMS automatique et l’apparence des badges. Réglages de la section « Toasts et alertes » : (1) Interrupteur général (Mode silencieux) : active ou coupe tous les sons ; les toasts conservent toujours leur texte, icône et couleur sémantique. (2) Curseur de volume : règle l’intensité sonore de 0 % à 100 %. (3) Choix du son par type et bouton « Tester » : attribue une tonalité Web Audio distincte (3 variantes) à chacun des 5 types (Succès, Erreur, Avertissement, Information, Alerte critique) sans doublon ni chevauchement lors d’alertes simultanées, activée après la première interaction utilisateur. (4) Interrupteurs par type : active ou coupe séparément chaque catégorie de son. (5) Durée d’affichage : choisit la durée de visibilité à l’écran (2 s à 10 s). (6) Position à l’écran : place les toasts (bas/haut, gauche/centre/droite). (7) Nombre maximal de toasts affichés : limite la file visible simultanément (1 à 8). (8) Bouton « Réinitialiser » : restaure les réglages par défaut. Tous ces paramètres sont enregistrés localement et appliqués immédiatement, en respectant prefers-reduced-motion et le thème actif.",["Ouvrir Menu utilisateur › Paramètres du site › onglet « Notification, son et Badges »","Ajuster l’interrupteur général (ou Mode silencieux) et le curseur de volume","Choisir un son et cliquer sur « Tester » pour Succès, Erreur, Avertissement, Information et Alerte critique","Régler durée, position et nombre maximal de toasts, ou cliquer sur « Réinitialiser »"],()=>{const ts=window.__toastSoundApi&&window.__toastSoundApi.get();if(!ts)return"Paramètres actifs";return(!ts.enabled||ts.volume<=0)?"Mode silencieux · "+ts.maxToasts+" toasts max":"Volume "+ts.volume+" % · "+Math.round(ts.durationMs/100)/10+" s · "+ts.maxToasts+" toasts max"},"@settings|no"],
+["Infobulles (tooltips)","Système unifié d’aide contextuelle (#app-tip) suivant le thème actif (clair, sombre ou personnalisé), accessible au survol, au focus clavier (Tab, Entrée/Espace) et au tap sur mobile. Réglages disponibles dans Paramètres du site › Infobulles et calculateur de marge : (1) Interrupteur général : active ou désactive toutes les infobulles. (2) Mode d’affichage : icône seule (?) ou icône avec texte (? Aide). (3) Délai d’apparition (0 à 1 000 ms), Durée d’affichage (0 = tant que survolé/actif, sinon jusqu’à 15 s) et Animation (Aucune, Fondu, Glissement). (4) Position préférée (Automatique, Haut, Bas, Gauche, Droite), Taille du texte (11 à 17 px) et Largeur maximale (220 à 520 px). (5) Niveau de détail : Court (résumé concis) ou Détaillé (formule, exemple et note métier). Aperçu en direct, bouton « Réinitialiser » et sauvegarde immédiate dans localStorage.",["Ouvrir Menu utilisateur › Paramètres du site › Infobulles et calculateur de marge","Configurer l’interrupteur, le mode d’affichage, les délais, l’animation, la position, la taille, la largeur et le niveau de détail","Cliquer sur « Tester » dans l’aperçu en direct ou sur « Réinitialiser les infobulles »"],()=>{const tc=window.__getTooltipCfg&&window.__getTooltipCfg();if(!tc)return"Infobulles actives";return tc.on?(tc.disp==="icon_text"?"Icône + Aide":"Icône seule")+" · "+tc.delay+" ms · "+(tc.detail==="short"?"Court":"Détaillé"):"Désactivées"},"@settings|tip"],
+["Calculateur de marge flottant","Bouton et panneau flottants de simulation de marge nette par lot en direct (prix de vente, transport, décorticage et charges inclus), configurables dans Paramètres du site › Infobulles et calculateur de marge : (1) Interrupteur pour l’afficher ou le masquer. (2) Mode d’affichage : icône seule (le titre « Calculateur de marge » apparaît au survol/focus/tap dans une infobulle), bouton avec texte personnalisable, ou icône + marge nette. (3) Position à l’écran (coin Bas-droite, Haut-droite, Bas-gauche ou Haut-gauche), Taille de l’icône et du bouton (34 à 60 px), Opacité (40 % à 100 %) et option Déplaçable librement par glisser-déposer. (4) Sélection multi-pages (Opérations, Tableau de bord, Stock, Livraisons, Finances, etc.) avec enregistrement localStorage et application immédiate sans rechargement.",["Ouvrir Menu utilisateur › Paramètres du site › Infobulles et calculateur de marge","Activer ou masquer le calculateur de marge flottant et choisir icône seule ou avec texte","Définir le coin, la taille, l’opacité, le glisser-déposer et cocher les pages souhaitées"],()=>{const fc=window.__getFloatingBtnsCfg&&window.__getFloatingBtnsCfg().omc;if(!fc)return"Actif";return fc.on!==false?(fc.disp==="icon"?"Icône seule":"Avec texte")+" · "+fc.sz+" px · "+(Array.isArray(fc.pages)?fc.pages.length:2)+" page(s)":"Masqué"},"@settings|tip"]
 );
 
 /* ===== Onglet Trésorerie (détail, scénarios, graphique interactif) ===== */
@@ -9935,7 +10030,8 @@ e.preventDefault()},{passive:false});
     TABS.forEach(t=>H.push(["Page",t[1],"Ouvrir l’onglet "+t[1],t[0]+"||",t[1]+" "+t[0]]));
     [["Notification, son et Badges","Toasts et alertes, sons, mode silencieux, volume, e-mails, SMS et badges","@settings|no","parametre settings notification son badges toast alerte volume silencieux duree position max email sms"],
      ["Toasts et alertes (Notification, son et Badges)","Sons par type, mode silencieux, volume, durée, position, max toasts, réinitialiser","@settings|no","toasts alertes sons audio mode silencieux volume succes erreur avertissement information alerte critique tester duree position reinitialiser"],
-     ["Paramètres du site","Apparence, logo, typographie, contraste, Notification, son et Badges, sécurité","@settings|ap","parametres site theme apparence logo typographie contraste accessibilite notification son badges regional securite mode consultation"]
+     ["Infobulles et calculateur de marge","Infobulles (tooltips), délai, durée, animation, position, détail et calculateur flottant","@settings|tip","infobulles tooltips calculateur marge flottant delai duree animation position detail largeur texte pages deplacable opacite reinitialiser"],
+     ["Paramètres du site","Apparence, logo, typographie, contraste, infobulles, calculateur de marge, Notification, son et Badges, sécurité","@settings|ap","parametres site theme apparence logo typographie contraste accessibilite infobulles calculateur marge notification son badges regional securite mode consultation"]
     ].forEach(([lbl,desc,go,kw])=>H.push(["Paramètre",lbl,desc,go,lbl+" "+desc+" "+kw]));
     const toks=fq.split(/\s+/).filter(Boolean);
     const matches=H.filter(h=>{const hay=fold(h[4]);return toks.every(tk=>hay.includes(tk))}).slice(0,30);
@@ -10234,7 +10330,8 @@ S.deliv.forEach(d=>H.push(["Livraison",d.client+" · "+n(d.kg)+" kg",d.date+" ·
 GL.forEach(g=>H.push(["Glossaire",g[0],g[1].slice(0,70)+"…","@g|"+g[0],g[0]+" "+g[1]+" "+g[2].join(" ")]));
 [["Notification, son et Badges","Toasts et alertes, sons, mode silencieux, volume, e-mails, SMS et badges","@settings|no","parametres notification son badges toasts alertes volume silencieux duree position email sms"],
  ["Toasts et alertes (Notification, son et Badges)","Sons par type, tester, mode silencieux, durée, position et nombre maximal","@settings|no","toasts alertes sons audio mode silencieux volume succes erreur avertissement information alerte critique tester duree position reinitialiser"],
- ["Paramètres du site","Ouvrir les paramètres de l’application","@settings|ap","parametres site theme apparence logo typographie contraste notification son badges securite"]
+ ["Infobulles et calculateur de marge","Infobulles (tooltips), délai, animation, position, niveau de détail et calculateur de marge flottant","@settings|tip","infobulles tooltips calculateur marge flottant delai duree animation position detail largeur pages deplacable opacite reinitialiser"],
+ ["Paramètres du site","Ouvrir les paramètres de l’application","@settings|ap","parametres site theme apparence logo typographie contraste infobulles calculateur marge notification son badges securite"]
 ].forEach(([lbl,desc,go,kw])=>H.push(["Paramètre",lbl,desc,go,lbl+" "+desc+" "+kw]));
 const r=H.filter(h=>h[4].toLowerCase().includes(q)).slice(0,40);return r.map(h=>`<div class="al lk" role="link" tabindex="0" data-go="${esc(h[3])}"><span class="pill">${h[0]}</span><span style="flex:1"><b>${esc(h[1])}</b><br><span class="mut">${esc(h[2])}</span></span></div>`).join("")||'<p class="mut">Aucun résultat pour « '+esc(q)+' ».</p>'}
 $("#bm").onclick=()=>togglePn("m");$("#ba").onclick=()=>togglePn("a");$("#bg").onclick=()=>togglePn("g");
@@ -10476,7 +10573,24 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>document.q
   document.body.appendChild(tip);
   const bodyEl=tip.querySelector(".app-tip-body");
 
-  let curCfg=null,curAnchor=null,curSource="",curInstanceId="",curVia="hover",curOnHide=null,hoverTimer=0,hideTimer=0,lastPtr="mouse",touchStartXY=null;
+  let curCfg=null,curAnchor=null,curSource="",curInstanceId="",curVia="hover",curOnHide=null,hoverTimer=0,hideTimer=0,durTimer=0,lastPtr="mouse",touchStartXY=null;
+
+  function getTipCfg(){
+    const c=typeof window.__getTooltipCfg==="function"?window.__getTooltipCfg():null;
+    return c||{on:true,disp:"icon",delay:110,dur:0,anim:"fade",pos:"auto",fs:12.5,mw:350,detail:"detailed"};
+  }
+
+  function armDuration(){
+    clearTimeout(durTimer);
+    if(tip.hidden||!curCfg)return;
+    const tc=getTipCfg();
+    const ms=+tc.dur||0;
+    if(ms<=0)return;
+    durTimer=setTimeout(()=>{
+      if(tip.matches&&tip.matches(":hover"))return;
+      hide();
+    },ms);
+  }
 
   function getVpBox(){
     const vv=window.visualViewport;
@@ -10534,6 +10648,7 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>document.q
   function place(anchor,cfg){
     if(tip.hidden)return;
     const c=cfg||curCfg||{};
+    const tc=getTipCfg();
     const vp=getVpBox();
     const pad=8,gap=10;
     let ar=null;
@@ -10544,7 +10659,8 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>document.q
       if(!ar.width&&!ar.height){hide();return}
     }else{hide();return}
 
-    const maxW=Math.min(c.maxWidth||350,Math.max(200,vp.width-pad*2));
+    const baseMw=Math.max(200,(tc.mw||c.maxWidth||350));
+    const maxW=Math.min(baseMw,Math.max(200,vp.width-pad*2));
     tip.style.maxWidth=maxW+"px";
     bodyEl.style.maxHeight=Math.max(120,vp.height-pad*2)+"px";
     tip.style.left="0px";tip.style.top="0px";
@@ -10572,7 +10688,7 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>document.q
         y=Math.max(vp.top+pad,mr.top-th-8);
       }
     }else{
-      const pref=c.preferredSide||"auto";
+      const pref=(tc.pos&&tc.pos!=="auto")?tc.pos:(c.preferredSide||"auto");
       const spB=vp.bottom-ar.bottom-gap-pad,spA=ar.top-gap-(vp.top+pad),spR=vp.right-ar.right-gap-pad,spL=ar.left-gap-(vp.left+pad);
       if(pref==="right"||pref==="left"){
         side=pref==="right"?(spR>=Math.min(tw,180)||spR>=spL?"right":"left"):(spL>=Math.min(tw,180)||spL>=spR?"left":"right");
@@ -10608,14 +10724,16 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>document.q
 
   function renderHtml(c){
     if(c.html!=null)return c.html;
-    const rowsHtml=(c.rows&&c.rows.length)?'<div class="app-tip-box">'+c.rows.map(r=>{
+    const isShort=getTipCfg().detail==="short";
+    const visibleRows=(c.rows&&c.rows.length)?(isShort?c.rows.slice(0,3):c.rows):[];
+    const rowsHtml=visibleRows.length?'<div class="app-tip-box">'+visibleRows.map(r=>{
       const dotCol=r.color||r.dotColor||"";
       return'<div class="app-tip-row'+(r.separator?" app-tip-row-sep":"")+'">'+
         '<span class="app-tip-nm'+(r.muted?" mut":"")+'">'+(dotCol?'<i style="background:'+escT(dotCol)+'" aria-hidden="true"></i>':"")+escT(r.label)+'</span>'+
         '<b class="'+(r.tone||"")+'">'+escT(r.value)+'</b>'+
       '</div>';
     }).join("")+'</div>':"";
-    const fxHtml=(c.formula||c.example)?'<div class="app-tip-box">'+
+    const fxHtml=(!isShort&&(c.formula||c.example))?'<div class="app-tip-box">'+
       (c.formula?'<div><span class="mut">Formule :</span> <code>'+escT(c.formula)+'</code></div>':"")+
       (c.example?'<div><span class="mut">Exemple :</span> '+escT(c.example)+'</div>':"")+
     '</div>':"";
@@ -10627,14 +10745,14 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>document.q
         :"")+
       (c.desc?'<p class="app-tip-desc">'+escT(c.desc)+'</p>':"")+
       fxHtml+rowsHtml+
-      (c.note?'<p class="app-tip-note">'+escT(c.note)+'</p>':"")+
-      (c.extraHtml||"")+
+      (!isShort&&c.note?'<p class="app-tip-note">'+escT(c.note)+'</p>':"")+
+      (isShort?"":(c.extraHtml||""))+
       actBtn
     );
   }
 
   function hide(){
-    clearTimeout(hoverTimer);clearTimeout(hideTimer);
+    clearTimeout(hoverTimer);clearTimeout(hideTimer);clearTimeout(durTimer);
     if(!tip.hidden){
       tip.classList.remove("is-on","has-actions");
       tip.hidden=true;
@@ -10656,7 +10774,9 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>document.q
 
   function show(cfg){
     if(!cfg)return;
-    clearTimeout(hoverTimer);clearTimeout(hideTimer);
+    const tc=getTipCfg();
+    if(!tc.on&&!cfg.forceShow){hide();return}
+    clearTimeout(hoverTimer);clearTimeout(hideTimer);clearTimeout(durTimer);
     const nextSrc=cfg.source||"generic";
     const keepVisible=!tip.hidden&&(curSource===nextSrc&&(nextSrc==="rechart"||nextSrc==="pie"||nextSrc==="tre"));
     if(curOnHide&&curAnchor!==cfg.anchor){
@@ -10682,7 +10802,7 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>document.q
 
     tip.hidden=false;
     mountLayer(curAnchor);
-    if(keepVisible){
+    if(keepVisible||tc.anim==="none"){
       tip.classList.add("is-on");
       place(curAnchor,cfg);
     }else{
@@ -10692,6 +10812,7 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>document.q
         if(!tip.hidden&&curCfg===cfg)tip.classList.add("is-on");
       });
     }
+    armDuration();
   }
 
   function parseTextTip(raw,opts){
@@ -10890,17 +11011,20 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>document.q
 
   document.addEventListener("pointerover",e=>{
     if(lastPtr==="touch"||e.pointerType==="touch")return;
-    if(e.target.closest&&e.target.closest("#app-tip")){clearTimeout(hideTimer);return}
+    const tc=getTipCfg();
+    if(!tc.on)return;
+    if(e.target.closest&&e.target.closest("#app-tip")){clearTimeout(hideTimer);clearTimeout(durTimer);return}
     const cfg=resolveBuiltinTip(e.target);
     if(!cfg)return;
     if(cfg.anchor===curAnchor&&!tip.hidden){clearTimeout(hideTimer);return}
     clearTimeout(hoverTimer);clearTimeout(hideTimer);
-    hoverTimer=setTimeout(()=>show(Object.assign({},cfg,{via:"hover"})),75);
+    hoverTimer=setTimeout(()=>show(Object.assign({},cfg,{via:"hover"})),Math.max(0,+tc.delay||0));
   });
 
   document.addEventListener("pointerout",e=>{
     if(lastPtr==="touch"||e.pointerType==="touch")return;
     if(tip.hidden||!curAnchor)return;
+    if(e.target.closest&&e.target.closest("#app-tip")&&!(e.relatedTarget&&e.relatedTarget.closest&&e.relatedTarget.closest("#app-tip")))armDuration();
     if(curSource!=="sxs"&&curSource!=="gw"&&curSource!=="app-attr"&&curSource!=="icon"&&curSource!=="title")return;
     const rel=e.relatedTarget;
     if(rel&&rel.closest&&(rel.closest("#app-tip")||rel===curAnchor||(curAnchor.contains&&curAnchor.contains(rel))))return;
@@ -10908,9 +11032,11 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>document.q
   });
 
   document.addEventListener("focusin",e=>{
+    const tc=getTipCfg();
+    if(!tc.on)return;
     const t=e.target;
     if(!t||!t.closest)return;
-    if(t.closest("#app-tip")){clearTimeout(hideTimer);return}
+    if(t.closest("#app-tip")){clearTimeout(hideTimer);clearTimeout(durTimer);return}
     const cfg=resolveBuiltinTip(t);
     if(!cfg)return;
     if((t.matches&&t.matches(":focus-visible"))||cfg.source==="sxs"||cfg.source==="gw"||cfg.source==="app-attr"){
@@ -10929,6 +11055,8 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>document.q
     if(e.target.closest&&e.target.closest("#app-tip"))return;
     if(touchStartXY&&Math.hypot(e.clientX-touchStartXY[0],e.clientY-touchStartXY[1])>12){touchStartXY=null;return}
     touchStartXY=null;
+    const tc=getTipCfg();
+    if(!tc.on){hide();return}
     const cfg=resolveBuiltinTip(e.target);
     if(!cfg){
       if(e.target.closest&&e.target.closest(".recharts-wrapper,.ana-pie-stage,.ana-pie-row,[data-ti]:not(.gwb),.ui-help-dot,.bulk-dd-opt-info,.bulk-dd-opt-main"))return;
@@ -10946,8 +11074,34 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>document.q
       e.stopPropagation();
       window.__lastAppTipEscTs=Date.now();
       hide();
+      return;
+    }
+    if((e.key==="Enter"||e.key===" ")&&e.target&&e.target.closest){
+      const tc=getTipCfg();
+      if(!tc.on)return;
+      const t=e.target;
+      if(t.matches("button,a,input,select,textarea,summary,[role='button']"))return;
+      const cfg=resolveBuiltinTip(t);
+      if(cfg){
+        e.preventDefault();
+        if(!tip.hidden&&curAnchor===cfg.anchor)hide();
+        else show(Object.assign({},cfg,{via:"key"}));
+      }
     }
   },true);
+  addEventListener("tip-update",()=>{
+    const tc=getTipCfg();
+    if(!tc.on){hide();return}
+    if(!tip.hidden&&curCfg){
+      bodyEl.innerHTML=renderHtml(curCfg);
+      const xBtn=bodyEl.querySelector(".app-tip-x");
+      if(xBtn)xBtn.onclick=ev=>{ev.preventDefault();ev.stopPropagation();hide()};
+      const moreBtn=bodyEl.querySelector(".app-tip-more");
+      if(moreBtn&&typeof curCfg.onAction==="function")moreBtn.onclick=ev=>{ev.preventDefault();ev.stopPropagation();curCfg.onAction(tip,bodyEl)};
+      place(curAnchor,curCfg);
+      armDuration();
+    }
+  });
   addEventListener("scroll",e=>{
     if(tip.hidden)return;
     if(e.target&&e.target.closest&&e.target.closest("#app-tip"))return;
@@ -11202,7 +11356,9 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>document.q
     {t:"Traçabilité des lots, seuils personnalisés et notifications",m:["date de peremption","peremption"]},
     {t:"Alertes prix marché (grains & épices)",m:["alertes prix marche","cours marche","surveillance des prix marche","plafond max","plancher min"]},
     {t:"Ajustement prix des lots (modes & arrondi)",m:["ajustement groupe des prix","ajustement prix des lots","mode d'ajustement","arrondi du prix","arrondir le prix","variation en %","variation fixe"]},
-    {t:"Notification, son et Badges : toasts et alertes",m:["notification, son et badges","toasts et alertes","mode silencieux","volume general des sons","toasts max. affiches","duree d'affichage","position a l'ecran"]}
+    {t:"Notification, son et Badges : toasts et alertes",m:["notification, son et badges","toasts et alertes","mode silencieux","volume general des sons","toasts max. affiches","duree d'affichage","position a l'ecran"]},
+    {t:"Infobulles (tooltips)",m:["infobulles (tooltips)","activer toutes les infobulles","delai d'apparition","niveau de detail","largeur maximale","reinitialiser les infobulles"]},
+    {t:"Calculateur de marge flottant",m:["calculateur de marge flottant","afficher le calculateur de marge flottant","rendre deplacable librement","pages ou afficher le bouton","calculateur de marge"]}
   ];
 
   function extractLabelText(el){
@@ -11487,6 +11643,7 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>document.q
 
   let curEl=null,curEntry=null,curUiTip=null,hoverT=0,lastPtr="mouse";
   const TApi=()=>window.__AppTooltip;
+  const tipCfg=()=>(typeof window.__getTooltipCfg==="function"?window.__getTooltipCfg():null)||{on:true,disp:"icon",delay:110,dur:0,anim:"fade",pos:"auto",fs:12.5,mw:350,detail:"detailed"};
   const isGlOpen=()=>{const api=TApi();return !!(api&&api.isOpen()&&api.getCurrentSource()==="gl")};
 
   function hideTip(){
@@ -11500,6 +11657,7 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>document.q
   function showTip(anchor,via){
     const api=TApi();
     if(!api||!anchor||!anchor.isConnected)return;
+    if(!tipCfg().on){hideTip();return}
     api.cancelHide();
     const uiKey=anchor.getAttribute("data-ui-help");
     const uiTip=uiKey?UI_HELP_TIPS[uiKey]:null;
@@ -11594,13 +11752,15 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>document.q
 
   document.addEventListener("pointerover",e=>{
     if(lastPtr==="touch"||e.pointerType==="touch")return;
+    const tc=tipCfg();
+    if(!tc.on)return;
     const api=TApi();
     if(e.target.closest&&e.target.closest("#app-tip")){if(api)api.cancelHide();return}
     const trig=findGlTrigger(e.target);
     if(!trig)return;
     if(trig===curEl&&isGlOpen()){if(api)api.cancelHide();return}
     clearTimeout(hoverT);if(api)api.cancelHide();
-    hoverT=setTimeout(()=>showTip(trig,"hover"),110);
+    hoverT=setTimeout(()=>showTip(trig,"hover"),Math.max(0,+tc.delay||0));
   });
 
   document.addEventListener("pointerout",e=>{
@@ -11614,6 +11774,7 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>document.q
   });
 
   document.addEventListener("focusin",e=>{
+    if(!tipCfg().on)return;
     const t=e.target;
     if(!t||!t.closest)return;
     const api=TApi();
@@ -11634,11 +11795,24 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>document.q
     if(api&&api.getCurrentSource()==="gl")schedHide(120);
   });
 
+  document.addEventListener("keydown",e=>{
+    if(e.key!=="Enter"&&e.key!==" ")return;
+    if(!tipCfg().on)return;
+    const t=e.target;
+    if(!t||!t.closest||t.matches("button,a,input,select,textarea,summary,[role='button']"))return;
+    const trig=findGlTrigger(t);
+    if(!trig)return;
+    e.preventDefault();
+    if(isGlOpen()&&curEl===trig)hideTip();
+    else showTip(trig,"key");
+  });
+
   document.addEventListener("click",e=>{
     const dot=e.target.closest&&e.target.closest(".ui-help-dot[data-ui-help],.ui-help-dot[data-gl]");
     if(!dot)return;
     e.preventDefault();
     e.stopPropagation();
+    if(!tipCfg().on){hideTip();return}
     if(isGlOpen()&&curEl===dot)hideTip();
     else showTip(dot,"click");
   },true);
@@ -11649,6 +11823,7 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>document.q
     if(e.target.closest&&e.target.closest(".ui-help-dot[data-ui-help],.ui-help-dot[data-gl]"))return;
     if(touchStartXY&&Math.hypot(e.clientX-touchStartXY[0],e.clientY-touchStartXY[1])>12){touchStartXY=null;return}
     touchStartXY=null;
+    if(!tipCfg().on){hideTip();return}
     const trig=findGlTrigger(e.target);
     if(!trig){if(isGlOpen())hideTip();return}
     if(e.target.closest("button,a,input,select,textarea,summary,[role='button'],[data-go],[data-a],[data-ord-costbtn],[data-ord-cost-detail]"))return;
@@ -11962,6 +12137,7 @@ function ui(){let g=document.getElementById("nvg");if(document.getElementById("h
  if(!g){g=document.createElement("div");g.id="nvg";g.className="nvg";g.setAttribute("role","group");g.setAttribute("aria-label","Navigation précédent / suivant");
   g.innerHTML='<button type="button" id="nvprev" data-d="-1" aria-haspopup="menu" aria-expanded="false">'+(window.nvIc?window.nvIc(document.documentElement.dataset.nvic,-1):"")+'<span class="nvt">Précédent</span></button><button type="button" id="nvnext" data-d="1" aria-haspopup="menu" aria-expanded="false"><span class="nvt">Suivant</span>'+(window.nvIc?window.nvIc(document.documentElement.dataset.nvic,1):"")+'</button>';document.body.appendChild(g);nvRO&&nvRO.observe(g);const mn=document.getElementById("tsb-mob-nav");if(mn&&nvRO)nvRO.observe(mn)}
  const p=H[st.i-1],n=H[st.i+1],bp=g.children[0],bn=g.children[1];
+ if(!bp||!bn)return;
  bp.setAttribute("aria-disabled",String(!p));bn.setAttribute("aria-disabled",String(!n));
  bp.title=p?"Précédent : "+p.lab+" — maintenir pour déplacer ou afficher l’historique":"Aucun historique précédent — maintenir pour déplacer ou voir l’historique";bn.title=n?"Suivant : "+n.lab+" — maintenir pour déplacer ou afficher l’historique":"Aucune vue suivante — maintenir pour déplacer ou voir l’historique";
  bp.setAttribute("aria-label",p?"Précédent : "+p.lab:"Précédent (aucun historique)");bn.setAttribute("aria-label",n?"Suivant : "+n.lab:"Suivant (aucune vue suivante)");place()}
@@ -16625,7 +16801,7 @@ html[data-t=d] .sp{
   box-shadow:var(--fl2,0 16px 38px -10px rgba(15,23,42,.26));
   font-family:inherit;
   font-weight:400;
-  font-size:calc(12.5px*var(--font-scale,1));
+  font-size:calc(var(--app-tip-fs,12.5px)*var(--font-scale,1));
   line-height:1.45;
   text-align:left;
   white-space:normal;
@@ -16633,8 +16809,12 @@ html[data-t=d] .sp{
 }
 .app-tip.app-tip-card{
   padding:12px 14px;
-  max-width:min(350px,calc(100vw - 16px));
+  max-width:min(var(--app-tip-mw,350px),calc(100vw - 16px));
   animation:appTipPopIn .14s cubic-bezier(.16,1,.3,1);
+}
+html[data-tip-anim="none"] .app-tip.app-tip-card,
+html[data-st-ra="1"] .app-tip.app-tip-card{
+  animation:none;
 }
 #app-tip.app-tip{
   position:fixed;
@@ -16645,11 +16825,24 @@ html[data-t=d] .sp{
   top:0;
   z-index:2660;
   width:max-content;
-  max-width:min(350px,calc(100vw - 16px));
+  max-width:min(var(--app-tip-mw,350px),calc(100vw - 16px));
   overflow:visible;
   opacity:0;
   transform:translateY(3px) scale(.985);
-  transition:opacity .14s cubic-bezier(.16,1,.3,1),transform .14s cubic-bezier(.16,1,.3,1);
+  transition:opacity .15s cubic-bezier(.16,1,.3,1),transform .15s cubic-bezier(.16,1,.3,1);
+}
+html[data-tip-anim="none"] #app-tip.app-tip,
+html[data-st-ra="1"] #app-tip.app-tip{
+  transform:none!important;
+  transition:none!important;
+}
+html[data-tip-anim="fade"] #app-tip.app-tip,
+html[data-tip-anim="fade"] #app-tip.app-tip[data-side]{
+  transform:none!important;
+  transition:opacity .16s ease;
+}
+html[data-tip-anim="slide"] #app-tip.app-tip{
+  transition:opacity .16s cubic-bezier(.16,1,.3,1),transform .16s cubic-bezier(.16,1,.3,1);
 }
 #app-tip.app-tip::backdrop{display:none}
 #app-tip.app-tip[hidden]{display:none!important}
@@ -16720,7 +16913,7 @@ html[data-t=d] .sp{
 .app-tip-hd strong,.app-tip-t{
   flex:1;
   min-width:0;
-  font-size:calc(13px*var(--font-scale,1));
+  font-size:1.05em;
   font-weight:700;
   color:var(--ink,#142134);
   line-height:1.3;
@@ -16730,7 +16923,7 @@ html[data-t=d] .sp{
   flex:none;
   padding:2px 6px;
   border-radius:6px;
-  font-size:calc(11px*var(--font-scale,1));
+  font-size:.88em;
   font-weight:700;
   background:color-mix(in srgb,var(--p,#2b88ce) 12%,transparent);
   color:var(--p,#2b88ce);
@@ -16743,7 +16936,7 @@ html[data-t=d] .sp{
 .app-tip-desc,.app-tip-d{
   margin:0 0 8px;
   color:var(--mut,#475569);
-  font-size:calc(12px*var(--font-scale,1));
+  font-size:.96em;
   line-height:1.45;
   overflow-wrap:anywhere;
   white-space:pre-line;
@@ -16753,7 +16946,7 @@ html[data-t=d] .sp{
   border-radius:8px;
   background:color-mix(in srgb,var(--p,#2b88ce) 7%,var(--hd));
   border:1px solid color-mix(in srgb,var(--p,#2b88ce) 18%,var(--ln));
-  font-size:calc(11.5px*var(--font-scale,1));
+  font-size:.92em;
   line-height:1.42;
   color:var(--ink,#142134);
   display:flex;
@@ -16763,7 +16956,7 @@ html[data-t=d] .sp{
 }
 .app-tip-box code{
   font-family:var(--saas-mono,ui-monospace,SFMono-Regular,Menlo,monospace);
-  font-size:11px;
+  font-size:.92em;
   color:var(--p,#2b88ce);
   background:color-mix(in srgb,var(--p,#2b88ce) 10%,transparent);
   padding:2px 5px;
@@ -23552,6 +23745,31 @@ dialog {
 .ui-help-dot:focus-visible{
   box-shadow:0 0 0 2px color-mix(in srgb,var(--p,#2b88ce) 35%,transparent);
 }
+html[data-tip-on="0"] .ui-help-dot{
+  display:none!important;
+}
+html[data-tip-on="0"] [data-gl]:not(input):not(select):not(textarea):not(button):not(a):not(.pill):not(.bd):not(.saas-st):not(.saas-al-badge):not(.saas-be-badge){
+  text-decoration:none;
+  cursor:inherit;
+}
+html[data-tip-disp="icon_text"] .ui-help-dot{
+  width:auto;
+  min-width:18px;
+  height:22px;
+  padding:0 7px;
+  gap:4px;
+  font-size:11px;
+}
+html[data-tip-disp="icon_text"] .ui-help-dot::before{
+  content:attr(data-help-lbl);
+  order:2;
+  font-size:10.5px;
+  font-weight:600;
+  letter-spacing:.01em;
+}
+html[data-tip-disp="icon_text"] .ui-help-dot:not([data-help-lbl])::before{
+  content:"Aide";
+}
 .wf-lbl-hd{
   display:inline-flex;
   align-items:center;
@@ -23805,7 +24023,7 @@ dialog {
   position:fixed;
   right:18px;
   bottom:18px;
-  z-index:1180;
+  z-index:43;
   width:min(368px,calc(100vw - 24px));
   border-radius:12px;
   border:1px solid color-mix(in srgb,var(--p,#2b88ce) 28%,var(--ln,rgba(15,23,42,.16)));
@@ -23971,7 +24189,7 @@ dialog {
 }
 .omc-reopen-btn{
   position:fixed;
-  z-index:1175;
+  z-index:41;
   display:inline-flex;
   align-items:center;
   justify-content:center;
@@ -23998,8 +24216,8 @@ dialog {
   width:var(--omc-btn-sz,42px);
 }
 .omc-reopen-btn svg{
-  width:18px;
-  height:18px;
+  width:var(--omc-ic-sz,18px);
+  height:var(--omc-ic-sz,18px);
   flex:none;
 }
 .omc-reopen-btn.st-accent{
@@ -24029,8 +24247,8 @@ dialog {
   outline:var(--focus-width,2.5px) solid var(--fcc,var(--ac,#f59e0b));
   outline-offset:2px;
 }
-.omc-reopen-btn.pos-free{touch-action:none;user-select:none;cursor:grab}
-.omc-reopen-btn.pos-free.is-drag{cursor:grabbing;transform:scale(1.04)}
+.omc-reopen-btn.pos-free,html[data-omc-btn-drag="1"] .omc-reopen-btn{touch-action:none;user-select:none;cursor:grab}
+.omc-reopen-btn.pos-free.is-drag,html[data-omc-btn-drag="1"] .omc-reopen-btn.is-drag{cursor:grabbing;transform:scale(1.04)}
 .omc-btn-dot{
   position:absolute;
   top:-3px;
@@ -24050,7 +24268,7 @@ dialog {
 /* ===== Top-Right Default Quick Floating Action Button & Menu ===== */
 #quick-fab{
   position:fixed;
-  z-index:1178;
+  z-index:42;
   display:inline-flex;
   align-items:center;
   justify-content:center;
@@ -24121,7 +24339,7 @@ dialog {
 
 #quick-fab-menu{
   position:fixed;
-  z-index:1179;
+  z-index:44;
   width:min(264px,calc(100vw - 24px));
   padding:6px;
   border-radius:12px;
@@ -39257,10 +39475,11 @@ body.is-dash-dragging-any *{
         sellPrices: r.sellPrices && typeof r.sellPrices === "object" ? r.sellPrices : {},
         min: typeof r.min === "boolean" ? r.min : window.innerWidth < 900,
         closed: !!r.closed,
+        forceTab: typeof r.forceTab === "string" ? r.forceTab : "",
         pos: r.pos && Number.isFinite(r.pos.x) && Number.isFinite(r.pos.y) ? r.pos : null
       };
     } catch (_) {
-      return { lotId: null, sellPrices: {}, min: window.innerWidth < 900, closed: false, pos: null };
+      return { lotId: null, sellPrices: {}, min: window.innerWidth < 900, closed: false, forceTab: "", pos: null };
     }
   }
   let calcState = loadCalcState();
@@ -39352,8 +39571,15 @@ body.is-dash-dragging-any *{
     if (typeof window.__getFloatingBtnsCfg === "function") return window.__getFloatingBtnsCfg();
     return {
       fab: { on: true, pos: "tr", ox: 18, oy: 12, act: "menu", ic: "bolt", disp: "icon", lbl: "Actions", st: "accent", sz: 44, r: 12, o: 100, mob: true, items: { ord: true, deliv: true, calc: true, search: true, alerts: true, bk: true, top: true, set: true } },
-      omc: { disp: "icon", lbl: "Calculateur marge", scope: "ops", pos: "br", ox: 18, oy: 18, ic: "calc", st: "surface", sz: 42, r: 11, o: 100, badge: true, always: false }
+      omc: { on: true, disp: "icon", lbl: "Calculateur de marge", scope: "ops", pages: ["ord", "mt"], pos: "br", ox: 18, oy: 18, ic: "calc", st: "surface", sz: 42, r: 11, o: 100, badge: true, always: false, drag: false }
     };
+  }
+
+  function isOmcAllowedOnTab(tId, oCfg) {
+    if (!oCfg || oCfg.on === false || oCfg.scope === "off") return false;
+    if (oCfg.scope === "all") return true;
+    if (Array.isArray(oCfg.pages)) return oCfg.pages.includes(tId);
+    return OPS_TABS.has(tId);
   }
 
   function readSavedBtnPos(key) {
@@ -39445,14 +39671,16 @@ body.is-dash-dragging-any *{
     };
   }
 
-  function applyFloatingBtnPlacement(el, pos, ox, oy, freeKey, stackExtraY) {
+  function applyFloatingBtnPlacement(el, pos, ox, oy, freeKey, stackExtraY, allowDrag) {
     if (!el || el.hidden) return;
-    el.classList.toggle("pos-free", pos === "free");
-    if (pos === "free") {
+    const isDrag = !!(allowDrag || pos === "free");
+    el.classList.toggle("pos-free", isDrag);
+    if (isDrag) {
       const saved = readSavedBtnPos(freeKey);
       const w = el.offsetWidth || 44;
       const h = el.offsetHeight || 44;
-      const def = computeCornerCoords(el, freeKey === QFAB_POS_KEY ? "tr" : "br", ox, oy, 0);
+      const fallbackCorner = pos !== "free" ? pos : (freeKey === QFAB_POS_KEY ? "tr" : "br");
+      const def = computeCornerCoords(el, fallbackCorner, ox, oy, stackExtraY || 0);
       const x = saved ? Math.max(8, Math.min(window.innerWidth - w - 8, saved.x)) : def.x;
       const y = saved ? Math.max(8, Math.min(window.innerHeight - h - 8, saved.y)) : def.y;
       el.style.left = Math.round(x) + "px";
@@ -39485,13 +39713,16 @@ body.is-dash-dragging-any *{
       reopen.type = "button";
       reopen.className = "omc-reopen-btn";
       reopen.hidden = true;
-      reopen.setAttribute("aria-label", "Calculateur marge nette");
-      bindFloatingBtnDrag(reopen, OMC_BTN_POS_KEY, () => getFloatingCfg().omc.pos === "free");
+      reopen.setAttribute("aria-label", "Calculateur de marge");
+      bindFloatingBtnDrag(reopen, OMC_BTN_POS_KEY, () => {
+        const c = getFloatingCfg().omc;
+        return !!(c.drag || c.pos === "free");
+      });
       reopen.addEventListener("click", () => {
         if (reopen.dataset.justDragged && Date.now() - +reopen.dataset.justDragged < 240) return;
         const cfg = getFloatingCfg().omc;
         const curTab = typeof tab !== "undefined" ? tab : "";
-        if (cfg.always && !calcState.closed && (OPS_TABS.has(curTab) || cfg.scope === "all" || calcState.forceTab === curTab)) {
+        if (cfg.always && !calcState.closed && (isOmcAllowedOnTab(curTab, cfg) || calcState.forceTab === curTab)) {
           calcState.closed = true;
         } else {
           calcState.closed = false;
@@ -39548,20 +39779,22 @@ body.is-dash-dragging-any *{
     box.addEventListener("pointercancel", endDrag);
 
     box.addEventListener("click", e => {
-      if (e.target.closest("[data-omc-toggle]")) {
+      const t = e.target;
+      if (!t || !t.closest) return;
+      if (t.closest("[data-omc-toggle]")) {
         calcState.min = !calcState.min;
         saveCalcState();
         renderOpsMarginCalc(typeof tab !== "undefined" ? tab : "");
         return;
       }
-      if (e.target.closest("[data-omc-close]")) {
+      if (t.closest("[data-omc-close]")) {
         calcState.closed = true;
         calcState.forceTab = "";
         saveCalcState();
         renderOpsMarginCalc(typeof tab !== "undefined" ? tab : "");
         return;
       }
-      if (e.target.closest("[data-omc-reset-px]")) {
+      if (t.closest("[data-omc-reset-px]")) {
         delete calcState.sellPrices[String(calcState.lotId)];
         saveCalcState();
         renderOpsMarginCalc(typeof tab !== "undefined" ? tab : "");
@@ -39628,6 +39861,45 @@ body.is-dash-dragging-any *{
     syncOmcReopenButton();
   }
 
+  function placeOmcReopenButton(reopen, cfg) {
+    if (!reopen || reopen.hidden) return;
+    const oCfg = cfg.omc;
+    const isDraggable = !!(oCfg.drag || oCfg.pos === "free");
+    const qfabEl = document.getElementById("quick-fab");
+    const qfabVisible = cfg.fab.on && !(window.innerWidth < 900 && !cfg.fab.mob) && qfabEl && !qfabEl.hidden;
+    const sameCorner = qfabVisible && cfg.fab.pos !== "free" && !isDraggable && cfg.fab.pos === oCfg.pos;
+    const stackExtra = sameCorner ? ((qfabEl.offsetHeight || cfg.fab.sz || 44) + 10) : 0;
+    applyFloatingBtnPlacement(reopen, oCfg.pos, oCfg.ox, oCfg.oy, OMC_BTN_POS_KEY, stackExtra, oCfg.drag);
+
+    const box = document.getElementById("ops-margin-calc");
+    if (box && !box.hidden && !isDraggable) {
+      const br = box.getBoundingClientRect();
+      const rr = reopen.getBoundingClientRect();
+      const overlaps = !(rr.right < br.left - 4 || rr.left > br.right + 4 || rr.bottom < br.top - 4 || rr.top > br.bottom + 4);
+      if (overlaps) {
+        const vw = window.innerWidth;
+        const vh = window.innerHeight;
+        const rw = reopen.offsetWidth || 42;
+        const rh = reopen.offsetHeight || 42;
+        let nx = rr.left;
+        let ny = rr.top;
+        if (oCfg.pos[1] === "r" && br.left - rw - 10 >= 8) {
+          nx = br.left - rw - 10;
+          ny = oCfg.pos[0] === "b" ? Math.min(vh - rh - 8, br.bottom - rh) : Math.max(8, br.top);
+        } else if (oCfg.pos[1] === "l" && br.right + rw + 10 <= vw - 8) {
+          nx = br.right + 10;
+          ny = oCfg.pos[0] === "b" ? Math.min(vh - rh - 8, br.bottom - rh) : Math.max(8, br.top);
+        } else if (oCfg.pos[0] === "b" && br.top - rh - 10 >= 8) {
+          ny = br.top - rh - 10;
+        } else if (oCfg.pos[0] === "t" && br.bottom + rh + 10 <= vh - 8) {
+          ny = br.bottom + 10;
+        }
+        reopen.style.left = Math.max(8, Math.min(vw - rw - 8, Math.round(nx))) + "px";
+        reopen.style.top = Math.max(8, Math.min(vh - rh - 8, Math.round(ny))) + "px";
+      }
+    }
+  }
+
   function syncOmcReopenButton(activeTabOverride) {
     const reopen = document.getElementById("omc-reopen-btn");
     if (!reopen) return;
@@ -39638,8 +39910,8 @@ body.is-dash-dragging-any *{
       ? window.__gfAllOrders
       : (typeof S !== "undefined" && Array.isArray(S.orders) ? S.orders : []);
 
-    const inScope = oCfg.scope === "all" || (oCfg.scope === "ops" && OPS_TABS.has(curTab));
-    const shouldShow = oCfg.scope !== "off" && inScope && orders.length > 0 && (calcState.closed || oCfg.always);
+    const inScope = isOmcAllowedOnTab(curTab, oCfg);
+    const shouldShow = oCfg.on !== false && oCfg.scope !== "off" && inScope && orders.length > 0 && (calcState.closed || oCfg.always);
     reopen.hidden = !shouldShow;
     if (!shouldShow) return;
 
@@ -39652,7 +39924,7 @@ body.is-dash-dragging-any *{
 
     let txtHtml = "";
     if (oCfg.disp === "icon_text") {
-      txtHtml = "<span>" + escTxt(oCfg.lbl || "Calculateur marge") + "</span>";
+      txtHtml = "<span>" + escTxt(oCfg.lbl || "Calculateur de marge") + "</span>";
     } else if (oCfg.disp === "icon_net" && m) {
       txtHtml = "<span>" + escTxt(fmt(m.netProfit)) + "</span>";
     }
@@ -39662,8 +39934,10 @@ body.is-dash-dragging-any *{
       dotHtml = '<i class="omc-btn-dot ' + tone + '" aria-hidden="true"></i>';
     }
 
-    reopen.className = "omc-reopen-btn st-" + (oCfg.st || "surface") + (txtHtml ? " has-txt" : "") + (oCfg.pos === "free" ? " pos-free" : "");
-    reopen.setAttribute("aria-label", oCfg.lbl || "Calculateur marge nette");
+    const isDraggable = !!(oCfg.drag || oCfg.pos === "free");
+    const tipTitle = oCfg.disp === "icon" ? "Calculateur de marge" : (oCfg.lbl || "Calculateur de marge");
+    reopen.className = "omc-reopen-btn st-" + (oCfg.st || "surface") + (txtHtml ? " has-txt" : "") + (isDraggable ? " pos-free" : "");
+    reopen.setAttribute("aria-label", tipTitle);
     reopen.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + svgPath + "</svg>" + txtHtml + dotHtml;
 
     const rows = [];
@@ -39671,25 +39945,22 @@ body.is-dash-dragging-any *{
       rows.push(["Lot actif", lotLabel(lot) + " · " + (lot.product || "")]);
       rows.push(["Marge estimée", fmt(m.netProfit) + " (" + (m.marginPct >= 0 ? "+" : "") + m.marginPct.toFixed(1) + " %)"]);
     }
-    rows.push(["Affichage", oCfg.disp === "icon" ? "Icône seule" : (oCfg.disp === "icon_text" ? "Icône + libellé" : "Icône + marge nette")]);
+    rows.push(["Affichage", oCfg.disp === "icon" ? "Icône seule" : (oCfg.disp === "icon_text" ? "Bouton avec texte" : "Icône + marge nette")]);
     reopen.setAttribute("data-app-tip", JSON.stringify({
-      title: oCfg.lbl || "Calculateur marge nette",
+      title: tipTitle,
       badge: calcState.closed ? "Ouvrir" : "Ouvert",
-      desc: "Simulez la marge nette par lot en direct (transport, décorticage et charges inclus). Personnalisable dans Paramètres du site → Boutons flottants.",
+      desc: "Simulez la marge nette par lot en direct (transport, décorticage et charges inclus). Personnalisable dans Paramètres du site → Infobulles et calculateur de marge.",
       rows,
-      preferredSide: oCfg.pos[1] === "l" ? "right" : "left"
+      preferredSide: isDraggable ? "auto" : (oCfg.pos[1] === "l" ? "right" : "left")
     }));
 
-    const qfabVisible = cfg.fab.on && !(window.innerWidth < 900 && !cfg.fab.mob);
-    const sameCorner = qfabVisible && cfg.fab.pos !== "free" && oCfg.pos !== "free" && cfg.fab.pos === oCfg.pos;
-    const stackExtra = sameCorner ? (cfg.fab.sz + 10) : 0;
-    applyFloatingBtnPlacement(reopen, oCfg.pos, oCfg.ox, oCfg.oy, OMC_BTN_POS_KEY, stackExtra);
+    placeOmcReopenButton(reopen, cfg);
   }
 
   function renderOpsMarginCalc(activeTab) {
-    const { box, reopen } = ensureCalcNodes();
+    const { box } = ensureCalcNodes();
     const cfg = getFloatingCfg();
-    const allowOpenHere = OPS_TABS.has(activeTab) || cfg.omc.scope === "all" || calcState.forceTab === activeTab;
+    const allowOpenHere = (cfg.omc.on !== false && isOmcAllowedOnTab(activeTab, cfg.omc)) || (!calcState.closed && calcState.forceTab === activeTab);
     if (!allowOpenHere) {
       box.hidden = true;
       syncOmcReopenButton(activeTab);
@@ -39705,16 +39976,17 @@ body.is-dash-dragging-any *{
       return;
     }
     box.hidden = false;
-    syncOmcReopenButton(activeTab);
 
     if (!orders.length) {
       box.classList.toggle("is-min", !!calcState.min);
       box.innerHTML =
         '<div class="omc-hd">' +
           '<div class="omc-hd-l"><span class="omc-hd-t">Calculateur marge nette</span><button type="button" class="ui-help-dot" data-ui-help="ops_margin_calc" aria-label="Aide sur le calculateur de marge">?</button></div>' +
-          '<div class="omc-hd-r"><button type="button" class="omc-icon-btn" data-omc-close="1" aria-label="Fermer">×</button></div>' +
+          '<div class="omc-hd-r"><button type="button" class="omc-icon-btn popup-close popup-close--sm" data-omc-close="1" aria-label="Fermer le calculateur" title="Fermer">' + CLOSE_SVG + '</button></div>' +
         '</div>' +
         '<div class="omc-body"><p class="mut" style="margin:0;font-size:12.5px">Ajoutez d’abord une commande ou un lot pour estimer automatiquement sa marge nette.</p></div>';
+      if (calcState.pos) clampCalcPos(box);
+      syncOmcReopenButton(activeTab);
       return;
     }
 
@@ -39784,6 +40056,7 @@ body.is-dash-dragging-any *{
 
     if (calcState.pos) clampCalcPos(box);
     if (typeof window.__annotateGlossaryTooltips === "function") window.__annotateGlossaryTooltips(box);
+    syncOmcReopenButton(activeTab);
   }
 
   /* ==========================================================================
@@ -39807,7 +40080,9 @@ body.is-dash-dragging-any *{
       else document.querySelector('[data-a="dnew"]')?.click();
     } else if (act === "calc") {
       const curTab = typeof tab !== "undefined" ? tab : "";
-      if (calcState.closed || (!OPS_TABS.has(curTab) && getFloatingCfg().omc.scope !== "all" && calcState.forceTab !== curTab)) {
+      const oCfg = getFloatingCfg().omc;
+      const allowedHere = oCfg.on !== false && isOmcAllowedOnTab(curTab, oCfg);
+      if (calcState.closed || (!allowedHere && calcState.forceTab !== curTab)) {
         calcState.closed = false;
         calcState.min = false;
         calcState.forceTab = curTab;
@@ -39863,7 +40138,7 @@ body.is-dash-dragging-any *{
       menu.setAttribute("aria-label", "Actions rapides");
       menu.hidden = true;
       menu.addEventListener("click", e => {
-        const item = e.target.closest("[data-qfab-act]");
+        const item = e.target && e.target.closest ? e.target.closest("[data-qfab-act]") : null;
         if (!item) return;
         const act = item.dataset.qfabAct;
         closeQuickFabMenu();
@@ -39887,7 +40162,7 @@ body.is-dash-dragging-any *{
       });
       document.body.appendChild(menu);
       document.addEventListener("click", e => {
-        if (!menu.hidden && !e.target.closest("#quick-fab,#quick-fab-menu")) closeQuickFabMenu();
+        if (!menu.hidden && !(e.target && e.target.closest && e.target.closest("#quick-fab,#quick-fab-menu"))) closeQuickFabMenu();
       });
       document.addEventListener("keydown", e => {
         if (e.key === "Escape" && !menu.hidden) {
@@ -39972,6 +40247,7 @@ body.is-dash-dragging-any *{
     calc: "Calculateur marge",
     search: "Rechercher (Ctrl+K)",
     alerts: "Centre d’alertes",
+    bk: "Sauvegarde rapide",
     top: "Haut de page",
     settings: "Paramètres des boutons"
   };
@@ -40001,7 +40277,7 @@ body.is-dash-dragging-any *{
       desc: fCfg.act === "menu"
         ? "Accédez en un clic aux créations, recherche, alertes, sauvegarde ou calculateur de marge."
         : "Déclenche directement l’action configurée. Modifiable dans Paramètres du site → Boutons flottants.",
-      preferredSide: fCfg.pos[1] === "l" ? "right" : "left"
+      preferredSide: fCfg.pos === "free" ? "auto" : (fCfg.pos[1] === "l" ? "right" : "left")
     }));
     applyFloatingBtnPlacement(btn, fCfg.pos, fCfg.ox, fCfg.oy, QFAB_POS_KEY, 0);
     if (!menu.hidden) {
@@ -40010,6 +40286,20 @@ body.is-dash-dragging-any *{
         renderQuickFabMenuContent();
         positionQuickFabMenu();
       }
+    }
+  }
+
+  function repositionFloatingButtons() {
+    const cfg = getFloatingCfg();
+    const btn = document.getElementById("quick-fab");
+    if (btn && !btn.hidden && cfg.fab.pos !== "free") {
+      applyFloatingBtnPlacement(btn, cfg.fab.pos, cfg.fab.ox, cfg.fab.oy, QFAB_POS_KEY, 0);
+      const menu = document.getElementById("quick-fab-menu");
+      if (menu && !menu.hidden) positionQuickFabMenu();
+    }
+    const reopen = document.getElementById("omc-reopen-btn");
+    if (reopen && !reopen.hidden) {
+      placeOmcReopenButton(reopen, cfg);
     }
   }
 
@@ -40033,7 +40323,7 @@ body.is-dash-dragging-any *{
       if (scRaf) return;
       scRaf = requestAnimationFrame(() => {
         scRaf = 0;
-        syncAllFloatingButtons();
+        repositionFloatingButtons();
       });
     }, { passive: true });
   }
@@ -41632,7 +41922,10 @@ body.is-dash-dragging-any *{
     bulkTipAnchorEl = null;
   }
 
+  let bulkTipHoverTimer = 0;
+
   function hideBulkTip() {
+    clearTimeout(bulkTipHoverTimer);
     if (bulkTipHideTimer) {
       clearTimeout(bulkTipHideTimer);
       bulkTipHideTimer = null;
@@ -41646,6 +41939,8 @@ body.is-dash-dragging-any *{
   }
 
   function showBulkTip(key, anchor) {
+    const tc = typeof window.__getTooltipCfg === "function" ? window.__getTooltipCfg() : null;
+    if (tc && !tc.on) { hideBulkTip(); return; }
     const info = BULK_HELP_DATA[key];
     const api = window.__AppTooltip;
     if (!info || !anchor || !anchor.isConnected || !api) return;
@@ -41959,6 +42254,8 @@ body.is-dash-dragging-any *{
 
   document.addEventListener("pointerover", (e) => {
     if (e.pointerType === "touch") return;
+    const tc = typeof window.__getTooltipCfg === "function" ? window.__getTooltipCfg() : null;
+    if (tc && !tc.on) return;
     const t = e.target;
     if (!t || !t.closest) return;
     if (t.closest("#app-tip") && window.__AppTooltip && window.__AppTooltip.getCurrentSource() === "bulk") {
@@ -41966,11 +42263,15 @@ body.is-dash-dragging-any *{
       return;
     }
     const genBtn = t.closest(".ui-help-dot[data-bulk-tip]");
-    if (genBtn) { showBulkTip(genBtn.dataset.bulkTip, genBtn); return; }
     const infoBtn = t.closest(".bulk-dd-opt-info[data-bulk-tip]");
-    if (infoBtn) { showBulkTip(infoBtn.dataset.bulkTip, infoBtn); return; }
     const optRow = t.closest("#bulk-dd-menu .bulk-dd-opt[data-bulk-tip-key]");
-    if (optRow) { showBulkTip(optRow.dataset.bulkTipKey, optRow); }
+    const targetAnchor = genBtn || infoBtn || optRow;
+    if (!targetAnchor) return;
+    const key = genBtn ? genBtn.dataset.bulkTip : infoBtn ? infoBtn.dataset.bulkTip : optRow.dataset.bulkTipKey;
+    const delay = tc ? Math.max(0, +tc.delay || 0) : 0;
+    clearTimeout(bulkTipHoverTimer);
+    if (delay <= 0) showBulkTip(key, targetAnchor);
+    else bulkTipHoverTimer = setTimeout(() => showBulkTip(key, targetAnchor), delay);
   });
 
   document.addEventListener("pointerout", (e) => {
@@ -41982,6 +42283,7 @@ body.is-dash-dragging-any *{
     if (leaving.id === "app-tip" && (!window.__AppTooltip || window.__AppTooltip.getCurrentSource() !== "bulk")) return;
     const to = e.relatedTarget;
     if (to && to.closest && to.closest("#app-tip, .ui-help-dot[data-bulk-tip], #bulk-dd-menu .bulk-dd-opt[data-bulk-tip-key]")) return;
+    clearTimeout(bulkTipHoverTimer);
     scheduleBulkTipHide();
   });
 
